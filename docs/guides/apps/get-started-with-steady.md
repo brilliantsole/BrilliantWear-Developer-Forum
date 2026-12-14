@@ -38,6 +38,13 @@ Steady is a web app from BrilliantWear. It turns insole readings into everyday w
 9. Look at the card titled **Getting started** on Today. It has four items that tick themselves off: **Add your name**, **Connect your insoles**, **Wear them for a week** and **Invite someone to look out for you**. Items you have not done have a **Go** button. **Hide** removes the card.
 10. Go about your day wearing the insoles. Steady measures while they are connected.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/steady-hello-dark.svg">
+  <img alt="A person stands and presses their toes into the floor three times; the toe sensors of the insole light up" src="../../assets/illustrations/steady-hello.svg" width="720">
+</picture>
+
+*Say hello to your feet: press your toes into the floor three times, standing or sitting. The toe sensors take the press.*
+
 ## Result
 
 You are on **Today**, signed in or using **Start now**. **Your insoles** says **Streaming** while you wear them. Until Steady has seven days of wear to compare with, the readout says **Learning your usual**. After that it compares each day with your own usual; see [Understand your Steady readout](understand-your-steady-readout.md).

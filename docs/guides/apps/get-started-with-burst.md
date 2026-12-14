@@ -35,6 +35,13 @@ Burst measures athletic performance for training and fun. Its own note says: "It
 8. On **Save it. Get ranked.**, choose **Continue with BrilliantWear**, **Email me a code**, or **Later**. With an email code, type the 6-digit code on **Enter your 6-digit code**. If you choose **Later**, Burst shows **Saved on this device only · Save to account** on your results. Select **Save to account** to keep them.
 9. After you sign in, Burst asks **What should we call you?** Type a name or select **Skip for now**.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/burst-vertical-dark.svg">
+  <img alt="The Vertical jump in four poses: hold still, a quick dip, straight up with the arms high, and a landing on the same spot" src="../../assets/illustrations/burst-vertical.svg" width="720">
+</picture>
+
+*The Vertical jump: hold still, dip, explode straight up, land where you took off. Burst measures the height off the floor.*
+
 ## Result
 
 You are on **Home**. Five tabs run along the bottom or side: **Home**, **Progress**, **Test**, **Compete** and **Crew**. Home says **Start here** and "Your first number takes about 2 minutes." After your first test, Progress, Compete and Crew fill in with your results.
