@@ -340,7 +340,8 @@ async function runHttp(b, target) {
   return `${res.status}`;
 }
 
-const ctx = () => ({ vars, tokens, responses, outputs, TARGET, BASES, fill, sh, ensureMock, signIn });
+const cleanups = []; // async functions the hooks leave to run at the end of the run, last in first out
+const ctx = () => ({ vars, tokens, responses, outputs, cleanups, TARGET, BASES, fill, sh, ensureMock, signIn });
 
 /** Every code line of the snippet appears in `file`, in the same order (comments and spacing ignored). */
 function excerpt(body, file) {
@@ -551,6 +552,7 @@ async function main() {
     }
     if (!args.includes('--keep-services')) await stopServices();
   }
+  for (const fn of cleanups.reverse()) { try { await fn(); } catch (e) { console.log(`failed       cleanup: ${e.message}`); results.push({ where: 'cleanup', lang: '-', kind: '-', status: 'failed', note: e.message }); } }
   await stopServices();
   rmSync(join(ROOT, '.doctest-tmp'), { recursive: true, force: true });
   rmSync(join(ROOT, 'examples', '.doctest-tmp'), { recursive: true, force: true });

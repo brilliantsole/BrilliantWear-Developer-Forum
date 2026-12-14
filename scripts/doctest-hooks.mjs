@@ -146,12 +146,18 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
   'activate-brand': {
     async before(req, c) {
       if (!c.tokens.admin) throw new Error('needs DOCTEST_ADMIN_EMAIL/_PASSWORD: a platform admin sets the brand active');
-      const id = c.vars.get('brand-id');
-      const res = await fetch(`${c.BASES.stack.api}/v1/brands/${id}`, {
-        method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${c.tokens.admin.access}` },
-        body: JSON.stringify({ status: 'active', reason: 'doc test' }),
-      });
-      if (!res.ok) throw new Error(`the admin could not set ${id} active: ${res.status} ${(await res.text()).slice(0, 200)}`);
+      // The brand the request reads, so the hook can only change the brand the page is about.
+      const id = /\/v1\/brands\/([^/?#]+)/.exec(req.target)?.[1];
+      if (!id) throw new Error(`no brand id in ${req.target}`);
+      const set = async (status) => {
+        const res = await fetch(`${c.BASES.stack.api}/v1/brands/${id}`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${c.tokens.admin.access}` },
+          body: JSON.stringify({ status, reason: 'doc test' }),
+        });
+        if (!res.ok) throw new Error(`the admin could not set ${id} ${status}: ${res.status} ${(await res.text()).slice(0, 200)}`);
+      };
+      await set('active');
+      c.cleanups.push(() => set('draft')); // leave the stack as found, so a second run starts from a draft
       return req;
     },
   },
