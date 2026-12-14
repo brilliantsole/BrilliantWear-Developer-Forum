@@ -12,6 +12,131 @@
     "run": "People who run devices for others",
     "build": "People who build on BrilliantWear"
   },
+  "checklists": {
+    "wear": {
+      "title": "Get started",
+      "for_group": "wear",
+      "steps": [
+        {
+          "n": 1,
+          "feature": "portal.account.create",
+          "label": "Create your account",
+          "done_when": "signed in with a verified email",
+          "to": "/login"
+        },
+        {
+          "n": 2,
+          "feature": "portal.devices.setup",
+          "label": "Connect your first device",
+          "done_when": "account has at least one registered device",
+          "to": "/devices?setup=1"
+        },
+        {
+          "n": 3,
+          "feature": "portal.devices.record",
+          "label": "Make your first recording",
+          "done_when": "recordings total > 0",
+          "to": "/devices"
+        },
+        {
+          "n": 4,
+          "feature": "portal.recordings.view",
+          "label": "See your recording",
+          "done_when": "a recording page has been opened",
+          "to": "/recordings"
+        },
+        {
+          "n": 5,
+          "feature": "privacy.access",
+          "label": "Check who can see your data",
+          "done_when": "the Access page has been opened",
+          "to": "/access"
+        }
+      ]
+    },
+    "run": {
+      "title": "Set up your organization",
+      "for_group": "run",
+      "steps": [
+        {
+          "n": 1,
+          "feature": "portal.account.create",
+          "label": "Create your account",
+          "done_when": "signed in with a verified email",
+          "to": "/login"
+        },
+        {
+          "n": 2,
+          "feature": "portal.org.create",
+          "label": "Create your organization",
+          "done_when": "belongs to at least one organization",
+          "to": "/organizations"
+        },
+        {
+          "n": 3,
+          "feature": "portal.devices.setup",
+          "label": "Connect a device to test your kit",
+          "done_when": "account has at least one registered device",
+          "to": "/devices?setup=1"
+        },
+        {
+          "n": 4,
+          "feature": "portal.org.fleet",
+          "label": "Share your devices with your team",
+          "done_when": "organization fleet is not empty",
+          "to": "/organizations/:id?tab=fleet"
+        },
+        {
+          "n": 5,
+          "feature": "portal.org.invite",
+          "label": "Invite colleagues",
+          "done_when": "another member joined or an invitation is waiting",
+          "to": "/organizations/:id?tab=members"
+        },
+        {
+          "n": 6,
+          "feature": "privacy.access",
+          "label": "Check who can see your data",
+          "done_when": "the Access page has been opened",
+          "to": "/access"
+        }
+      ]
+    },
+    "build": {
+      "title": "Start building",
+      "for_group": "build",
+      "steps": [
+        {
+          "n": 1,
+          "feature": "portal.account.create",
+          "label": "Create your account",
+          "done_when": "signed in with a verified email",
+          "to": "/login"
+        },
+        {
+          "n": 2,
+          "feature": "portal.developer.mode",
+          "label": "Turn on Developer mode",
+          "done_when": "user.isDeveloper",
+          "to": "/settings"
+        },
+        {
+          "n": 3,
+          "feature": "portal.developer.mode",
+          "label": "Register an app and create an API key",
+          "done_when": "an app registration exists",
+          "to": "/develop"
+        },
+        {
+          "n": 4,
+          "feature": "portal.docs",
+          "label": "Run the quickstart",
+          "done_when": "first recording ingested through the API",
+          "to": "/docs/quickstart"
+        }
+      ]
+    }
+  },
   "features": [
     {
       "id": "portal.account.create",
