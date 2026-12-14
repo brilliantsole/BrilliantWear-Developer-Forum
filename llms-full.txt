@@ -582,6 +582,15 @@ Steady compares you only with your own usual, never with other people. It needs 
 
 **What Steady measures.** While you wear your insoles, Steady measures your walks, how steady you stand when you stand still, and each time you rise from a chair. From these it keeps a daily summary and compares it with your usual. Walking speed and stride length are estimates.
 
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../assets/illustrations/steady-measures-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="../../assets/illustrations/steady-measures-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/steady-measures-dark.svg">
+  <img alt="Three people wearing insoles, the insoles marked in teal inside their shoes: one walking, one standing still, and one half-way up from a chair" src="../../assets/illustrations/steady-measures.svg" width="720">
+</picture>
+
+*What Steady measures while you wear your insoles: your walks, standing still, and rising from a chair.*
+
 **Your usual.** Your usual is built from your own recent days of wear. Steady never compares you with other people.
 
 **Building it.** Until Steady has enough days of wear, the readout says **Learning your usual** and tells you about how many more days it needs. The **Getting started** item **Wear them for a week** counts "Day 1 of 7" and up. When that count reaches 7, Steady starts comparing you with your usual.
