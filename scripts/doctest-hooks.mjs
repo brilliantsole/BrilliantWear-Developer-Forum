@@ -44,6 +44,14 @@ function typecheckDeviceSdk(body) {
   return { status: 'passed', note: 'types check against brilliantwear@0.0.10' };
 }
 
+// "10 minutes", "60 seconds", "1 hour", "minute" -> seconds.
+function windowSeconds(text) {
+  const m = /(?:(\d+)\s*)?(second|minute|hour)/i.exec(text);
+  return m ? Number(m[1] ?? 1) * { second: 1, minute: 60, hour: 3600 }[m[2].toLowerCase()] : 0;
+}
+// The rate-limit headers of an answer, as numbers.
+const rateHeaders = (r) => ({ limit: Number(r.headers.get('x-ratelimit-limit')), remaining: Number(r.headers.get('x-ratelimit-remaining')), reset: Number(r.headers.get('x-ratelimit-reset')) });
+
 // An app a check made: deleted (switched off) when the run ends, also after a failure or Ctrl+C.
 function throwaway(c, id) {
   c.cleanups.push(async () => {
@@ -193,6 +201,125 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
         throw new Error(`a reserved scope (CARE_READ) answered ${reserved.status}, expected 403 naming it: ${reserved.text.slice(0, 200)}`);
       }
       return { status: 'passed', note: `${listed.length} scopes accepted; a reserved one answers 403` };
+    },
+  },
+
+  // rate-limits.md. The default limit and window, the headers every answer carries, and the routes with a tighter
+  // limit are each read back from the headers of a real answer (the limit runs before validation, so a request the
+  // API refuses with 400 still carries them).
+  'rate-limit-default': {
+    async check(b, c) {
+      const rows = Object.fromEntries(c.tableRows(b.body).map(([k, v]) => [k.toLowerCase(), v]));
+      const limit = Number((rows.limit ?? '').replace(/[^\d]/g, ''));
+      const window = windowSeconds(rows.window ?? '');
+      if (!limit || !window) throw new Error(`could not read the limit and window from the table: ${JSON.stringify(rows)}`);
+      const r = await c.api('none', 'GET', '/v1/registry/apps');
+      const got = rateHeaders(r);
+      if (got.limit !== limit) throw new Error(`GET /v1/registry/apps carries x-ratelimit-limit ${got.limit}; the page says ${limit}`);
+      if (!(got.reset > 0 && got.reset <= window)) throw new Error(`x-ratelimit-reset is ${got.reset} s; the window is ${window} s`);
+      return { status: 'passed', note: `${limit} per ${window} s on an ordinary route` };
+    },
+  },
+  'rate-limit-headers': {
+    async check(b, c) {
+      const names = c.tableRows(b.body).map(([name]) => (name.match(/`([\w-]+)`/) ?? [])[1]?.toLowerCase()).filter(Boolean);
+      if (names.length < 4) throw new Error(`read only ${names.length} header names from the table`);
+      const ok = await c.api('none', 'GET', '/v1/registry/apps');
+      const missing = names.filter((n) => n !== 'retry-after' && !ok.headers.has(n));
+      if (missing.length) throw new Error(`an answer lacks the documented header(s) ${missing.join(', ')}`);
+      // The 400 case: the limit runs before validation, so the headers are on errors too.
+      const bad = await c.api('none', 'POST', '/v1/auth/login', {});
+      if (bad.status !== 400 || !bad.headers.has('x-ratelimit-limit')) throw new Error(`an error answer (${bad.status}) has no x-ratelimit-limit`);
+      return { status: 'passed', note: `${names.length} headers; present on a 200 and on a 400` };
+    },
+  },
+  'rate-limit-routes': {
+    async check(b, c) {
+      // An organization the developer runs: the one register-an-app.md makes, or else the personal one every account has.
+      let orgId = c.vars.get('org-id');
+      if (!orgId) {
+        const list = await c.api('dev', 'GET', '/v1/organizations');
+        const first = Array.isArray(list.json) ? list.json[0] : null;
+        orgId = first?.id ?? first?.orgId;
+        if (!orgId) throw new Error(`could not find an organization for the developer: ${list.status} ${list.text.slice(0, 120)}`);
+      }
+      const wrong = [];
+      let routes = 0;
+      for (const [cell, limitCell] of c.tableRows(b.body)) {
+        const m = /(\d+) per (?:(\d+) )?(minute|hour)/.exec(limitCell);
+        if (!m) throw new Error(`could not read a limit from "${limitCell.slice(0, 60)}"`);
+        const limit = Number(m[1]);
+        const window = windowSeconds(`${m[2] ?? 1} ${m[3]}`);
+        for (const [, method, path] of cell.matchAll(/`(GET|POST|PUT|PATCH|DELETE) (\/[^`\s]+)`/g)) {
+          const url = path.replace('<token>', 'doctest-token').replace('<org-id>', orgId ?? '<org-id>');
+          if (url.includes('<')) throw new Error(`${path} needs a value this run does not have`);
+          const r = await c.api('dev', method, url, method === 'GET' ? undefined : {});
+          const got = rateHeaders(r);
+          routes++;
+          if (got.limit !== limit) wrong.push(`${method} ${path} carries ${got.limit}, the page says ${limit}`);
+          else if (!(got.reset > 0 && got.reset <= window)) wrong.push(`${method} ${path}: reset ${got.reset} s is outside the ${window} s window`);
+        }
+      }
+      if (!routes) throw new Error('read no routes from the table');
+      if (wrong.length) throw new Error(wrong.join('; '));
+      return { status: 'passed', note: `${routes} routes carry the documented limit and window` };
+    },
+  },
+
+  // webhooks.md, "Events": every event in the table is accepted when you create a webhook, and a name that is not an
+  // event is refused. Runs on the app register-an-app.md made (app-id); each webhook is deactivated at the end.
+  'webhook-events': {
+    async check(b, c) {
+      const events = c.tableRows(b.body).map(([name]) => (name.match(/`([A-Z_]+)`/) ?? [])[1]).filter(Boolean);
+      if (events.length < 3) throw new Error(`read only ${events.length} events from the table`);
+      const appId = c.vars.get('app-id');
+      if (!appId) throw new Error('needs app-id: register-an-app.md registers the app first');
+      const url = 'https://hooks.example.com/doctest';
+      const wrong = [];
+      for (const event of events) {
+        const r = await c.api('dev', 'POST', '/v1/webhooks', { appId, url, events: [event] });
+        if (r.status === 201) c.cleanups.push(async () => { await c.api('dev', 'DELETE', `/v1/webhooks/${r.json.id}`); });
+        if (r.status !== 201) wrong.push(`${event} answered ${r.status}: ${r.text.slice(0, 100)}`);
+        else if (!(r.json.events ?? []).includes(event)) wrong.push(`${event} was accepted but the webhook lists ${(r.json.events ?? []).join(', ')}`);
+      }
+      const unknown = await c.api('dev', 'POST', '/v1/webhooks', { appId, url, events: ['NOT_AN_EVENT'] });
+      if (unknown.status !== 400) {
+        wrong.push(`an unknown event name answered ${unknown.status}, expected 400`);
+        if (unknown.status === 201) c.cleanups.push(async () => { await c.api('dev', 'DELETE', `/v1/webhooks/${unknown.json.id}`); });
+      }
+      if (wrong.length) throw new Error(wrong.join('; '));
+      return { status: 'passed', note: `${events.length} events accepted; an unknown one refused` };
+    },
+  },
+
+  // errors.md, "Codes": each status and `error` pair that a request can produce on a fresh stack is produced and read
+  // back. The rest (a full quota, a locked account, a body too large, 429, the 5xx) need a state this run does not
+  // build; the note says how many rows were not tried.
+  'errors-table': {
+    async check(b, c) {
+      const rows = c.tableRows(b.body).map(([status, codes]) => ({ status: Number(status), codes: [...codes.matchAll(/`([\w]+)`/g)].map((m) => m[1]) }));
+      if (rows.length < 10) throw new Error(`read only ${rows.length} rows from the table`);
+      // A unique slug: the second request with it is the conflict.
+      const slug = `doctest-conflict-${Date.now().toString(36)}`;
+      const first = await c.api('dev', 'POST', '/v1/organizations', { name: 'Doc test conflict', slug });
+      if (first.status !== 201) throw new Error(`creating the first organization answered ${first.status}: ${first.text.slice(0, 120)}`);
+      const tries = [
+        [400, 'VALIDATION_ERROR', () => c.api('none', 'POST', '/v1/auth/login', {})],
+        [401, 'UNAUTHORIZED', () => c.api('none', 'GET', '/v1/devices')],
+        [403, 'FORBIDDEN', () => c.api('dev', 'GET', '/v1/admin/users')],
+        [404, 'NOT_FOUND', () => c.api('dev', 'GET', '/v1/webhooks?appId=doctest-no-such-app')],
+        [409, 'CONFLICT', () => c.api('dev', 'POST', '/v1/organizations', { name: 'Doc test conflict', slug })],
+      ];
+      const wrong = [];
+      for (const [status, code, send] of tries) {
+        const row = rows.find((r) => r.status === status && r.codes.includes(code));
+        if (!row) { wrong.push(`the table has no ${status} ${code} row`); continue; }
+        const r = await send();
+        if (r.status !== status || r.json?.error !== code) wrong.push(`expected ${status} ${code}, the API answered ${r.status} ${r.json?.error ?? r.text.slice(0, 60)}`);
+      }
+      if (wrong.length) throw new Error(wrong.join('; '));
+      const untried = rows.reduce((n, r) => n + r.codes.length, 0) - tries.length;
+      return { status: 'passed', note: `${tries.length} status and code pairs produced; ${untried} codes need a state this run does not build` };
     },
   },
 

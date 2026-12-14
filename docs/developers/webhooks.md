@@ -108,6 +108,7 @@ RECORDING_UPDATED c-demo-delivery-1 -> 401 bad signature
 
 ## Events
 
+<!-- doctest: check hook=webhook-events target=stack -->
 | Event | Sent when | Payload fields |
 |---|---|---|
 | `RECORDING_CREATED` | A recording is created | `recordingId`, `userId`, `createdAt`, `startedAt`, `endedAt`, `updatedAt` |

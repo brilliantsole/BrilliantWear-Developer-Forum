@@ -18,6 +18,7 @@ Every route allows 1,000 requests in a 60-second window, counted per client IP a
 
 ## The default limit
 
+<!-- doctest: check hook=rate-limit-default target=stack -->
 | Property | Value |
 |---|---|
 | Limit | 1,000 requests |
@@ -31,6 +32,7 @@ The limit runs before most routes read your credential, so on those routes it co
 
 Every answer carries these headers, including errors.
 
+<!-- doctest: check hook=rate-limit-headers target=stack -->
 | Header | Meaning |
 |---|---|
 | `X-RateLimit-Limit` | The limit for this route in this window |
@@ -53,6 +55,7 @@ The time in `message` follows the window of the route that limited you.
 
 A few routes replace the default with a lower limit, counted per client IP address unless the table says otherwise.
 
+<!-- doctest: check hook=rate-limit-routes target=stack -->
 | Route | Limit |
 |---|---|
 | `POST /v1/auth/login` | 60 per 10 minutes. After 10 failed sign-ins for one email address in 15 minutes the account is locked. See [Authentication](authentication.md#lockout) |

@@ -420,7 +420,7 @@ async function api(actor, method, path, body) {
   const text = await res.text();
   let json = null;
   try { json = JSON.parse(text); } catch {}
-  return { status: res.status, text, json };
+  return { status: res.status, text, json, headers: res.headers };
 }
 // The cells of a Markdown table's body rows (no header, no separator), and the items of a Markdown list.
 const tableRows = (body) => body.split('\n').map((l) => l.trim()).filter((l) => l.startsWith('|')).slice(2)

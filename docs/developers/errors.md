@@ -54,6 +54,7 @@ A request the web framework refuses before the API sees it, such as a body that 
 
 ## Codes
 
+<!-- doctest: check hook=errors-table target=stack -->
 | Status | `error` | Meaning |
 |---|---|---|
 | 400 | `VALIDATION_ERROR` | A field is missing, the wrong type or out of range. `message` names the first problem |
