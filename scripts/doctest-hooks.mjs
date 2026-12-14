@@ -430,6 +430,33 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
     },
   },
 
+  // authentication.md, "Limits": the lifetimes that a request shows. The access token's lifetime is read from its own
+  // claims (exp minus iat), and the WebSocket ticket's from the answer. Refresh-token and OAuth lifetimes, lockout and
+  // MFA counts need state this run does not build; the note counts them.
+  'auth-limits': {
+    async check(b, c) {
+      const rows = Object.fromEntries(c.tableRows(b.body).map(([k, v]) => [k.toLowerCase(), v]));
+      const seconds = (text) => {
+        const m = /(\d+)\s*(second|minute|hour|day)/i.exec(text ?? '');
+        if (!m) throw new Error(`could not read a duration from ${JSON.stringify(text)}`);
+        return Number(m[1]) * { second: 1, minute: 60, hour: 3600, day: 86400 }[m[2].toLowerCase()];
+      };
+      const wrong = [];
+      // The signed-in developer's access token is a JWT: exp - iat is its lifetime.
+      const claims = JSON.parse(Buffer.from(c.tokens.dev.access.split('.')[1], 'base64url').toString());
+      const want = seconds(rows['access token']);
+      if (!(claims.exp && claims.iat)) wrong.push('the access token has no exp and iat claims');
+      else if (claims.exp - claims.iat !== want) wrong.push(`the access token lives ${claims.exp - claims.iat} s; the table says ${want} s`);
+      // The ticket: one-time WebSocket ticket, "30 seconds, one use, 120 requests a minute".
+      const ticket = await c.api('dev', 'POST', '/v1/ws-ticket');
+      const ticketWant = seconds(rows['one-time websocket ticket']);
+      if (ticket.status !== 201 && ticket.status !== 200) wrong.push(`POST /v1/ws-ticket answered ${ticket.status}`);
+      else if (ticket.json?.expiresIn !== ticketWant) wrong.push(`the ticket says expiresIn ${ticket.json?.expiresIn}; the table says ${ticketWant} s`);
+      if (wrong.length) throw new Error(wrong.join('; '));
+      return { status: 'passed', note: `access token ${want} s and ticket ${ticketWant} s read back; ${Object.keys(rows).length - 2} rows need state or time this run does not build` };
+    },
+  },
+
   // register-an-app.md, step 4: the redirect URI rules (its app is deleted at the end of the run, as above). The schemes and hosts come from the list itself, so a rule
   // added to the page is tested too. Each URI is set on a throwaway app: accepted is 200, refused is 400.
   'redirect-uris': {

@@ -127,6 +127,7 @@ A user access token acts in the person's personal organization unless you send `
 
 ## Limits
 
+<!-- doctest: check hook=auth-limits target=stack -->
 | Limit | Value |
 |---|---|
 | Access token | 15 minutes |
