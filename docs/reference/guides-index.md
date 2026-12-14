@@ -49,7 +49,7 @@ Each of `wear`, `run` and `build` has a list of first steps in the order a new p
 |---|---|
 | `title` | The list's heading, such as `Get started`. |
 | `for_group` | The kind of reader the list is for. |
-| `steps` | The steps. Each has `n` (its place, from 1), `feature` (an `id` from `features`), `label` (the words to show), `done_when` (what counts as done) and `to` (the portal path that does it). |
+| `steps` | The steps. Each has `n` (its place, from 1), `signal` (the name of what the app counts as done, such as `device` or `recording`), `feature` (an `id` from `features`), `label` (the words to show), `done_when` (what counts as done) and `to` (the portal path that does it). |
 
 A path in `to` can hold a placeholder such as `:id`. The app fills it in for the person it is showing the list to.
 

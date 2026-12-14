@@ -19,6 +19,7 @@
       "steps": [
         {
           "n": 1,
+          "signal": "account",
           "feature": "portal.account.create",
           "label": "Create your account",
           "done_when": "signed in with a verified email",
@@ -26,6 +27,7 @@
         },
         {
           "n": 2,
+          "signal": "device",
           "feature": "portal.devices.setup",
           "label": "Connect your first device",
           "done_when": "account has at least one registered device",
@@ -33,6 +35,7 @@
         },
         {
           "n": 3,
+          "signal": "recording",
           "feature": "portal.devices.record",
           "label": "Make your first recording",
           "done_when": "recordings total > 0",
@@ -40,6 +43,7 @@
         },
         {
           "n": 4,
+          "signal": "viewed",
           "feature": "portal.recordings.view",
           "label": "See your recording",
           "done_when": "a recording page has been opened",
@@ -47,6 +51,7 @@
         },
         {
           "n": 5,
+          "signal": "access",
           "feature": "privacy.access",
           "label": "Check who can see your data",
           "done_when": "the Access page has been opened",
@@ -60,6 +65,7 @@
       "steps": [
         {
           "n": 1,
+          "signal": "account",
           "feature": "portal.account.create",
           "label": "Create your account",
           "done_when": "signed in with a verified email",
@@ -67,6 +73,7 @@
         },
         {
           "n": 2,
+          "signal": "org",
           "feature": "portal.org.create",
           "label": "Create your organization",
           "done_when": "belongs to at least one organization",
@@ -74,6 +81,7 @@
         },
         {
           "n": 3,
+          "signal": "device",
           "feature": "portal.devices.setup",
           "label": "Connect a device to test your kit",
           "done_when": "account has at least one registered device",
@@ -81,6 +89,7 @@
         },
         {
           "n": 4,
+          "signal": "fleet",
           "feature": "portal.org.fleet",
           "label": "Share your devices with your team",
           "done_when": "organization fleet is not empty",
@@ -88,13 +97,23 @@
         },
         {
           "n": 5,
+          "signal": "recording",
+          "feature": "portal.devices.record",
+          "label": "Make a first recording",
+          "done_when": "recordings total > 0",
+          "to": "/devices"
+        },
+        {
+          "n": 6,
+          "signal": "invite",
           "feature": "portal.org.invite",
           "label": "Invite colleagues",
           "done_when": "another member joined or an invitation is waiting",
           "to": "/organizations/:id?tab=members"
         },
         {
-          "n": 6,
+          "n": 7,
+          "signal": "access",
           "feature": "privacy.access",
           "label": "Check who can see your data",
           "done_when": "the Access page has been opened",
@@ -108,6 +127,7 @@
       "steps": [
         {
           "n": 1,
+          "signal": "account",
           "feature": "portal.account.create",
           "label": "Create your account",
           "done_when": "signed in with a verified email",
@@ -115,24 +135,51 @@
         },
         {
           "n": 2,
+          "signal": "developer-mode",
           "feature": "portal.developer.mode",
           "label": "Turn on Developer mode",
-          "done_when": "user.isDeveloper",
+          "done_when": "developer mode is on",
           "to": "/settings"
         },
         {
           "n": 3,
-          "feature": "portal.developer.mode",
-          "label": "Register an app and create an API key",
-          "done_when": "an app registration exists",
-          "to": "/develop"
+          "signal": "quickstart",
+          "feature": "portal.docs",
+          "label": "Read the quickstart",
+          "done_when": "the quickstart has been opened",
+          "to": "/docs/quickstart"
         },
         {
           "n": 4,
-          "feature": "portal.docs",
-          "label": "Run the quickstart",
-          "done_when": "first recording ingested through the API",
-          "to": "/docs/quickstart"
+          "signal": "org",
+          "feature": "portal.org.create",
+          "label": "Create your organization",
+          "done_when": "belongs to at least one organization",
+          "to": "/organizations"
+        },
+        {
+          "n": 5,
+          "signal": "device",
+          "feature": "portal.devices.setup",
+          "label": "Connect your first device",
+          "done_when": "account has at least one registered device",
+          "to": "/devices?setup=1"
+        },
+        {
+          "n": 6,
+          "signal": "recording",
+          "feature": "portal.devices.record",
+          "label": "Record a session",
+          "done_when": "recordings total > 0",
+          "to": "/devices"
+        },
+        {
+          "n": 7,
+          "signal": "app",
+          "feature": "portal.developer.mode",
+          "label": "Register an app and get an API key",
+          "done_when": "an app registration exists",
+          "to": "/develop"
         }
       ]
     }

@@ -98,6 +98,7 @@ for (const [g, c] of Object.entries(data.checklists ?? {})) {
     const sat = `${at}.steps[${i}]`;
     if (s.n !== i + 1) err(`${sat}: n should be ${i + 1}`);
     if (!ids.has(s.feature)) err(`${sat}: feature "${s.feature}" is not in features`);
+    if (!/^[a-z]+(-[a-z]+)*$/.test(s.signal ?? '')) err(`${sat}: signal must be lower-case words, like "developer-mode"`);
     if (!nonEmpty(s.label)) err(`${sat}: label is missing`);
     if (!nonEmpty(s.done_when)) err(`${sat}: done_when is missing`);
     if (!nonEmpty(s.to) || !s.to.startsWith('/')) err(`${sat}: to must be a portal route starting with "/"`);
