@@ -3598,7 +3598,7 @@ The portal steps below name the screens as the portal shows them. The API calls 
    {
      "orgId": "<org-id>",
      "name": "Acme gait lab",
-     "scopes": ["RECORDINGS_READ", "RECORDINGS_WRITE", "DEVICES_READ"],
+     "scopes": ["RECORDINGS_READ", "RECORDINGS_WRITE", "DEVICES_READ", "PROFILE_READ"],
      "redirectUris": ["https://acme.example/callback", "http://127.0.0.1:8765/callback"]
    }
    ```
