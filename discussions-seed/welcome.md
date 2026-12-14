@@ -1,5 +1,5 @@
 ---
-category: General
+category: Announcements
 title: "Welcome: how this forum and knowledge base work"
 pin: true
 ---
@@ -41,8 +41,8 @@ If you posted one by mistake, edit it out and write to info@brilliantwear.com. T
 | Q&A | A question with an answer. The best answer gets marked |
 | Ideas | One idea per post |
 | Show and tell | Something you built or learned |
-| Polls | Short polls from the team |
-| General | Everything else |
+| Developers | Building with the SDKs, the API and the relay |
+| Hardware | Insoles and Sense: sizing, charging, connecting |
 
 ## Two things to know
 

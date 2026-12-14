@@ -4,7 +4,7 @@ These are drafts for the first posts in this repository's Discussions. Nothing h
 
 | File | Category | Purpose |
 |---|---|---|
-| `welcome.md` | General (pin) | What this place is, where to start, how to ask, what not to post |
+| `welcome.md` | Announcements (pin) | What this place is, where to start, how to ask, what not to post |
 | `announcement-knowledge-base.md` | Announcements | The knowledge base is open, what it covers, how to report a mistake |
 | `qa-*.md` | Q&A | Starter questions with answers, each pointing to the page that holds the full answer |
 
