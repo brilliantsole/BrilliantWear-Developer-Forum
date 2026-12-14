@@ -35,6 +35,7 @@
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { ROOT, read, walk, rel } from './lib.mjs';
 import { HOOKS } from './doctest-hooks.mjs';
 
@@ -147,7 +148,7 @@ export function maskLine(l) {
   const slot = (code) => { keep.push(code); return `\u0000${String.fromCharCode(96 + keep.length)}\u0000`; }; // a letter, so the number mask leaves it alone
   const hold = (m, pre, code) => pre + slot(code);
   l = l.replace(/(\bHTTP(?:\/[\d.]+)? )([1-5]\d\d)\b/g, hold).replace(/((?:->|=>)\s*)([1-5]\d\d)\b/g, hold)
-    .replace(/(\b(?:status|statusCode|status code|answered|answers|returned|returns)\b["']?\s*[:=]?\s*)([1-5]\d\d)\b/gi, hold);
+    .replace(/(\b(?:status|statusCode|status code|answered|answers)\b["']?\s*[:=]?\s*)([1-5]\d\d)\b/gi, hold);
   if (/^\s*(?:[1-5]\d\d\s+)+[1-5]\d\d\s*$/.test(l)) l = l.replace(/([1-5]\d\d)/g, (m) => slot(m));
   return l
     .replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z/g, '<T>')
@@ -560,4 +561,4 @@ async function main() {
   process.exit(failed ? 1 : 0);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main().catch(async (e) => { console.error(e); await stopServices(); process.exit(2); });
+if (fileURLToPath(import.meta.url) === process.argv[1]) main().catch(async (e) => { console.error(e); await stopServices(); process.exit(2); });

@@ -11,8 +11,9 @@
 // Exits 1 when anything in the "error" list is found. Warnings do not fail the run.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const ROOT = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]$/, '');
 const FILE = join(ROOT, 'docs/reference/guides.json');
 const GROUPS = ['wear', 'run', 'build'];
 const errors = [];
