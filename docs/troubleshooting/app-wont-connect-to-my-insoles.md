@@ -25,7 +25,7 @@ Steady, Burst and Data Lab connect to insoles through Web Bluetooth in your brow
 
 **Cause** Burst needs both insoles before it goes on. It brings back insoles that this browser has used before. Otherwise you add them yourself, and the browser's list adds one device per pick.
 
-**Fix** Select **Find insoles**, choose one insole and confirm, then select **Find insoles** again and choose the other. Burst's own line says: "Turn both insoles on. If they don't show up by themselves, tap Find insoles." When both are in, the screen reads **Insoles live**.
+**Fix** Select **Find insoles**, choose one insole and confirm, then select **Find insoles** again and choose the other. Burst's own line says to tap **Find insoles** if they do not show up by themselves. Insoles have no power switch, so there is nothing to turn on: a charged insole is already on. When both are in, the screen reads **Insoles live**.
 
 ## Steady says "One insole connected"
 
