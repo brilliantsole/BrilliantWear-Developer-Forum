@@ -44,6 +44,14 @@ function typecheckDeviceSdk(body) {
   return { status: 'passed', note: 'types check against brilliantwear@0.0.10' };
 }
 
+// An app a check made: deleted (switched off) when the run ends, also after a failure or Ctrl+C.
+function throwaway(c, id) {
+  c.cleanups.push(async () => {
+    const r = await c.api('dev', 'DELETE', `/v1/app-registrations/${id}`);
+    if (r.status !== 204) throw new Error(`deleting test app ${id} answered ${r.status}`);
+  });
+}
+
 export const HOOKS = {
   'device-sdk': { typecheck: typecheckDeviceSdk },
 
@@ -165,7 +173,8 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
   // scopes-and-consent.md, "Scopes your app can hold": an app registered with every scope in the table is accepted
   // and holds them all. A scope for BrilliantWear's own apps is refused with 403 naming it; the test uses CARE_READ,
   // which docs/privacy/what-apps-can-see.md names as Steady's. Runs as the developer, in the organization that
-  // register-an-app.md created (org-id); deletes what it made.
+  // register-an-app.md created (org-id). Every app it makes is deleted when the run ends (c.cleanups, so Ctrl+C too);
+  // DELETE switches an app off and revokes its tokens, so a stack keeps an inactive row per run.
   'scopes-table': {
     async check(b, c) {
       const listed = [...new Set(c.tableRows(b.body).flatMap((row) => [...row[0].matchAll(/`([A-Z][A-Z_]+)`/g)].map((m) => m[1])))];
@@ -175,14 +184,11 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
       const app = (scopes) => ({ orgId, name: 'doc test: scopes', scopes, redirectUris: ['https://acme.example/callback'] });
       const made = await c.api('dev', 'POST', '/v1/app-registrations', app(listed));
       if (made.status !== 201) throw new Error(`registering an app with the table's ${listed.length} scopes answered ${made.status}: ${made.text.slice(0, 200)}`);
-      try {
-        const held = [...(made.json.scopes ?? [])].sort();
-        if (held.join() !== [...listed].sort().join()) throw new Error(`the app holds ${held.join(', ')}; the table lists ${listed.join(', ')}`);
-      } finally {
-        const gone = await c.api('dev', 'DELETE', `/v1/app-registrations/${made.json.id}`);
-        if (gone.status !== 204) throw new Error(`deleting the test app answered ${gone.status}`);
-      }
+      throwaway(c, made.json.id);
+      const held = [...(made.json.scopes ?? [])].sort();
+      if (held.join() !== [...listed].sort().join()) throw new Error(`the app holds ${held.join(', ')}; the table lists ${listed.join(', ')}`);
       const reserved = await c.api('dev', 'POST', '/v1/app-registrations', app(['CARE_READ']));
+      if (reserved.status === 201) throwaway(c, reserved.json.id);
       if (reserved.status !== 403 || !reserved.text.includes('CARE_READ')) {
         throw new Error(`a reserved scope (CARE_READ) answered ${reserved.status}, expected 403 naming it: ${reserved.text.slice(0, 200)}`);
       }
@@ -190,7 +196,7 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
     },
   },
 
-  // register-an-app.md, step 4: the redirect URI rules. The schemes and hosts come from the list itself, so a rule
+  // register-an-app.md, step 4: the redirect URI rules (its app is deleted at the end of the run, as above). The schemes and hosts come from the list itself, so a rule
   // added to the page is tested too. Each URI is set on a throwaway app: accepted is 200, refused is 400.
   'redirect-uris': {
     async check(b, c) {
@@ -213,16 +219,13 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
       const made = await c.api('dev', 'POST', '/v1/app-registrations',
         { orgId, name: 'doc test: redirect URIs', scopes: ['PROFILE_READ'], redirectUris: ['https://acme.example/callback'] });
       if (made.status !== 201) throw new Error(`creating the test app answered ${made.status}: ${made.text.slice(0, 200)}`);
+      throwaway(c, made.json.id);
       const wrong = [];
-      try {
-        for (const [uris, want] of [[accept, 200], [refuse, 400]]) {
-          for (const uri of uris) {
-            const r = await c.api('dev', 'PATCH', `/v1/app-registrations/${made.json.id}`, { redirectUris: [uri] });
-            if (r.status !== want) wrong.push(`${uri} answered ${r.status}, expected ${want}`);
-          }
+      for (const [uris, want] of [[accept, 200], [refuse, 400]]) {
+        for (const uri of uris) {
+          const r = await c.api('dev', 'PATCH', `/v1/app-registrations/${made.json.id}`, { redirectUris: [uri] });
+          if (r.status !== want) wrong.push(`${uri} answered ${r.status}, expected ${want}`);
         }
-      } finally {
-        await c.api('dev', 'DELETE', `/v1/app-registrations/${made.json.id}`);
       }
       if (wrong.length) throw new Error(wrong.join('; '));
       return { status: 'passed', note: `${accept.length} accepted and ${refuse.length} refused as the list says` };

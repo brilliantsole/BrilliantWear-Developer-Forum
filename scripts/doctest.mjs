@@ -113,26 +113,46 @@ export function blocksOf(path, text = read(join(ROOT, path))) {
   }
   // A doctest comment above a Markdown table or list makes that table or list a block too (kind `check`). Unlike
   // fenced blocks, tables and lists need no comment.
-  const fences = blocks.map((b) => [b.line, b.line + b.body.split('\n').length + 1]);
   const lines = text.split('\n');
+  // Lines inside a backtick fence, a ~~~ fence or a multi-line HTML comment hold no live annotations.
+  const fenced = new Set(blocks.flatMap((b) => Array.from({ length: b.body.split('\n').length + 2 }, (_, k) => b.line + k)));
+  for (let i = 0, open = null; i < lines.length; i++) {
+    const t = lines[i].trim();
+    if (open) { fenced.add(i + 1); if ((open === '~' && /^~{3,}\s*$/.test(t)) || (open === '<' && t.includes('-->'))) open = null; continue; }
+    if (/^~{3,}/.test(t)) { open = '~'; fenced.add(i + 1); } else if (t.startsWith('<!--') && !t.includes('-->')) { open = '<'; fenced.add(i + 1); }
+  }
+  const lead = (l) => l.length - l.trimStart().length;
   for (let i = 0; i < lines.length; i++) {
     const am = ANNOT.exec(lines[i]);
-    if (!am || fences.some(([s, e]) => i + 1 >= s && i + 1 <= e)) continue;
+    if (!am || fenced.has(i + 1)) continue;
     let j = i + 1;
     while (j < lines.length && lines[j].trim() === '') j++;
     const first = (lines[j] ?? '').trimStart();
     const lang = first.startsWith('|') ? 'table' : /^[-*] /.test(first) ? 'list' : null;
-    if (!lang) continue;
-    const indent = lines[j].length - first.length;
+    const attrs = parseAttrs(am[1]);
+    if (!lang) {
+      // A check comment that is not right above a table or a - or * list would otherwise be ignored without a word.
+      if (attrs.kind === 'check') blocks.push({ path, line: i + 1, lang: 'none', body: '', attrs });
+      continue;
+    }
+    const indent = lead(lines[j]);
     const start = j + 1;
     const body = [];
-    for (; j < lines.length && lines[j].trim() !== ''; j++) {
+    for (; j < lines.length; j++) {
       const l = lines[j];
-      const lead = l.length - l.trimStart().length;
-      if (lead < indent || (lang === 'table' && !l.trimStart().startsWith('|'))) break;
+      if (l.trim() === '') {
+        // A list may have blank lines between items: it goes on if the next line is an item or a continuation.
+        let k = j + 1;
+        while (k < lines.length && lines[k].trim() === '') k++;
+        const next = lines[k] ?? '';
+        if (lang === 'list' && next.trim() && (lead(next) > indent || (lead(next) === indent && /^[-*] /.test(next.trimStart())))) { body.push(''); continue; }
+        break;
+      }
+      if (lead(l) < indent || (lang === 'table' && !l.trimStart().startsWith('|'))) break;
+      if (lang === 'list' && lead(l) === indent && !/^[-*] /.test(l.trimStart())) break;
       body.push(l.slice(indent));
     }
-    blocks.push({ path, line: start, lang, body: body.join('\n'), attrs: parseAttrs(am[1]) });
+    blocks.push({ path, line: start, lang, body: body.join('\n'), attrs });
   }
   return blocks.sort((a, b) => a.line - b.line);
 }
@@ -258,13 +278,17 @@ function sh(cmd, { cwd = ROOT, env = {}, timeout = 60, bg = false, ready } = {})
 const killAll = () => { for (const s of services) if (s.exit === null) { try { process.kill(-s.child.pid, 'SIGTERM'); } catch {} } };
 process.on('exit', killAll);
 // Cleanups undo what a run changed on the target (see runCleanups); a second signal exits at once.
+// The block loop stops starting blocks once `stopping` is set; the block in flight may still add a cleanup, so the
+// handler drains, waits for that block, and drains again, all within 10 s.
 let stopping = false;
+let inFlight = Promise.resolve();
+const capped = (p) => Promise.race([p, new Promise((r) => setTimeout(r, 10000))]);
 for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
   process.on(sig, async () => {
     killAll();
     if (stopping) process.exit(130);
     stopping = true;
-    await Promise.race([runCleanups(), new Promise((r) => setTimeout(r, 10000))]);
+    await capped((async () => { await runCleanups(); await inFlight.catch(() => {}); await runCleanups(); })());
     process.exit(130);
   });
 }
@@ -564,6 +588,7 @@ async function runBlock(b) {
     }
     case 'check': {
       // A table or list whose facts a hook checks against the target.
+      if (!['table', 'list'].includes(b.lang)) throw new Error('a check comment must be on the line right above a Markdown table or a - or * list');
       const check = HOOKS[a.hook]?.check;
       if (!check) throw new Error(`check needs hook= naming a hook with check() in scripts/doctest-hooks.mjs`);
       return await check(b, ctx());
@@ -605,13 +630,15 @@ async function main() {
     blocks.forEach((b, i) => { if (b.attrs?.body === 'next') { b.next = blocks[i + 1]; if (blocks[i + 1]) blocks[i + 1].usedBy = b; } });
     const ordered = [...blocks.filter((b) => !b.attrs?.defer), ...blocks.filter((b) => b.attrs?.defer)];
     for (const b of ordered) {
+      if (stopping) return new Promise(() => {}); // the signal handler finishes the run
       const where = `${b.path}:${b.line}`;
       if (!b.attrs) { results.push({ where, lang: b.lang, kind: '-', status: 'failed', note: 'no doctest annotation: add a <!-- doctest: ... --> comment on the line above the block' }); console.log(`failed       ${where} [${b.lang || 'text'}] no doctest annotation: add a <!-- doctest: ... --> comment on the line above the block`); continue; }
       if (LIST) { results.push({ where, lang: b.lang, kind: b.attrs.kind, status: 'listed', note: b.attrs.reason ?? b.attrs.target ?? '' }); continue; }
       // key@stack=value overrides key on that target.
       for (const [k, v] of Object.entries(b.attrs)) { const [base, t] = k.split('@'); if (t === TARGET) b.attrs[base] = v; }
       let r;
-      try { r = await runBlock(b); } catch (e) { r = { status: 'failed', note: e.message }; }
+      inFlight = runBlock(b);
+      try { r = await inFlight; } catch (e) { r = { status: 'failed', note: e.message }; }
       b.result = r;
       results.push({ where, lang: b.lang, kind: b.attrs.kind, ...r });
       if (VERBOSE || r.status === 'failed') console.log(`${r.status.padEnd(12)} ${where} [${b.attrs.kind}] ${r.note ?? ''}`);
@@ -630,4 +657,4 @@ async function main() {
   process.exit(failed ? 1 : 0);
 }
 
-if (fileURLToPath(import.meta.url) === process.argv[1]) main().catch(async (e) => { console.error(e); await runCleanups(); await stopServices(); process.exit(2); });
+if (fileURLToPath(import.meta.url) === process.argv[1]) main().catch(async (e) => { console.error(e); await capped(runCleanups()); await stopServices(); process.exit(2); });
