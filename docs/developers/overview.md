@@ -37,7 +37,7 @@ A fifth piece sits across all four: **Continue with BrilliantWear** lets a perso
 
 ### Time to first data
 
-These times are from walking each path with a clean machine and the published packages on 14 Dec 2026.
+On 14 Dec 2026 the two mock paths were walked from a fresh clone with the published packages. The Web Bluetooth path was walked up to the browser's device chooser, because no device was on the bench, so its time is an estimate. The live REST path was not run, because it needs a real account and a wearer's consent.
 
 | Path | First value on screen | What takes the time |
 |---|---|---|

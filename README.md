@@ -28,9 +28,9 @@ Not sure which one you are? Read [What you need to use BrilliantWear](docs/start
 | Relay with the local mock hub | About 3 minutes | Node 18 or later. No device, no account |
 | REST ingest with the local mock API | About 5 minutes | Node 18 or later. No device, no account |
 | Web Bluetooth straight to a device | About 5 minutes | A device and Chrome or Edge on a laptop or desktop |
-| The live API | About 15 minutes | An account, an organization, a registered app and the wearer's consent |
+| The live API | Not minutes | An account, an organization, a registered app and the wearer's consent. Consent is a step the wearer takes |
 
-The mock servers and every other runnable example are in [`examples/`](examples/README.md). They were run against the published packages before they went in.
+The two mock paths were timed from a fresh clone on 14 Dec 2026. The Web Bluetooth time is an estimate: it was walked up to the device chooser only. The mock servers and every other runnable example are in [`examples/`](examples/README.md).
 
 ## Contents
 
