@@ -549,7 +549,7 @@
     ],
     "product": "api",
     "last_verified": "2026-12-14 cloud_app@4161fd39",
-    "summary": "Every route allows 1,000 requests in a 60-second window, counted per client IP address on most routes and per person on the upload routes. When you go over, the API answers 429 with a Retry-After header in seconds. Wait that long, then try again.",
+    "summary": "Every route allows 1,000 requests in a 60-second window, counted per client IP address on most routes and per person on ingest and sync. When you go over, the API answers 429 with a Retry-After header in seconds. Wait that long, then try again.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/rate-limits.md"
   },
   {
