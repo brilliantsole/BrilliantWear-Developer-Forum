@@ -648,6 +648,7 @@ async function main() {
   }
   if (stopping) return new Promise(() => {}); // a signal came during the last block: its handler finishes the run
   await runCleanups();
+  if (stopping) return new Promise(() => {}); // a signal came during the drain above: same
   await stopServices();
   rmSync(join(ROOT, '.doctest-tmp'), { recursive: true, force: true });
   rmSync(join(ROOT, 'examples', '.doctest-tmp'), { recursive: true, force: true });
