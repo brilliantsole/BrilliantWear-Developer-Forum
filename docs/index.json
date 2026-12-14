@@ -262,8 +262,8 @@
       "run"
     ],
     "product": "portal",
-    "last_verified": "2026-12-14 portal@4161fd39",
-    "summary": "If you can sign in, you change your password in Settings and the portal signs your other devices out. The portal sign-in page has no forgotten-password link today, so if you cannot sign in and do not know your password, email info@brilliantwear.com.",
+    "last_verified": "2026-12-14 portal@c54c050e",
+    "summary": "If you forgot your password, select Forgot your password? on the sign-in page and open the link we email you. If you can sign in, you change your password in Settings. Either way the portal signs your other devices out.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/reset-your-password.md"
   },
   {
@@ -732,7 +732,7 @@
       "run"
     ],
     "product": "portal",
-    "last_verified": "2026-12-14 portal@4161fd39",
+    "last_verified": "2026-12-14 portal@c54c050e",
     "summary": "Most sign-in failures at https://portal.brilliantwear.com/ come from an unverified email address, a wrong password, a short lock after repeated failures, or a wrong two-step code. Find the message you see below.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/troubleshooting/cannot-sign-in.md"
   },

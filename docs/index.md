@@ -42,7 +42,7 @@ Every page in this knowledge base, grouped by section, with who it is for and wh
 | [Invite people to your organization](guides/portal/invite-people.md) | run | portal | 2026-12-14 portal@4161fd39 |
 | [Join or leave a study](guides/portal/join-or-leave-a-study.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
 | [Make a recording](guides/portal/make-a-recording.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
-| [Reset your password](guides/portal/reset-your-password.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
+| [Reset your password](guides/portal/reset-your-password.md) | wear, run | portal | 2026-12-14 portal@c54c050e |
 | [Set up your first device in the portal](guides/portal/set-up-a-device.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
 | [Switch between metric and imperial units](guides/portal/switch-units-and-theme.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
 | [Turn on two-step sign-in](guides/portal/turn-on-two-step-sign-in.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
@@ -106,7 +106,7 @@ Every page in this knowledge base, grouped by section, with who it is for and wh
 |---|---|---|---|
 | [My app does not connect to my insoles](troubleshooting/app-wont-connect-to-my-insoles.md) | wear | apps | 2026-12-14 steady@a842487 burst@c7a1819 datalab@3c31b80 |
 | [The browser cannot use Bluetooth](troubleshooting/bluetooth-unavailable.md) | wear | portal | 2026-12-14 portal@4161fd39 |
-| [I cannot sign in](troubleshooting/cannot-sign-in.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
+| [I cannot sign in](troubleshooting/cannot-sign-in.md) | wear, run | portal | 2026-12-14 portal@c54c050e |
 | [My device does not appear when I scan](troubleshooting/device-not-found.md) | wear | portal | 2026-12-14 portal@4161fd39 |
 | [A device will not add to my account](troubleshooting/device-wont-register.md) | wear | portal | 2026-12-14 portal@4161fd39 |
 | [Invitation problems](troubleshooting/invitation-problems.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
