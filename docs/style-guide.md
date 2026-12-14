@@ -19,7 +19,7 @@ Every page names one audience in its front matter. There are four.
 | `audience` value | Reader | Typical question |
 |---|---|---|
 | `wear` | A person who wears BrilliantWear devices | "How do I set this up and what does it do with my data?" |
-| `run` | Someone who runs devices for other people: a clinic, a team, a coach, a site | "How do I enrol people, see their data and keep it private?" |
+| `run` | Someone who runs devices for other people: a clinic, a team, a coach, a site | "How do I enroll people, see their data and keep it private?" |
 | `build` | A developer or a hardware partner who builds on the platform | "How do I get data into my app, and what can I rely on?" |
 | `ai` | An AI agent answering for, or acting for, one of the other three | "What is the exact, current answer, and how sure is it?" |
 

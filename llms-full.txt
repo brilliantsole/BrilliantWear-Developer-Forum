@@ -3854,7 +3854,7 @@ You choose these when you [register an app](register-an-app.md). Scopes reserved
 | `DEVICES_READ` | Read the person's devices | Registration scope. `RECORDINGS_READ` and `RECORDINGS_WRITE` also allow device reads |
 | `PROFILE_READ` | Read the person's email address, whether it is verified, and their plan, from `GET /v1/oauth/userinfo`. Without it that call returns only `id` | Token scope |
 | `EVENTS_WRITE` | Post events through the events route | Token scope |
-| `STUDIES_READ`, `STUDIES_WRITE` | Appear in a consent that enrols a person in a study | Study enrolment only |
+| `STUDIES_READ`, `STUDIES_WRITE` | Appear in a consent that enrolls a person in a study | Study enrollment only |
 | `WEBHOOKS_WRITE` | Recorded on the registration. Nothing checks it today. Webhook calls need a signed-in OWNER or ADMIN of your organization | Not enforced |
 | `APPS_READ`, `APPS_WRITE` | Recorded on the registration. Nothing checks them today | Not enforced |
 
@@ -4495,8 +4495,8 @@ Fleet roles are separate from organization roles. They are set by grants inside 
 | Role | What it can do |
 |---|---|
 | `OWNER` | Everything in the fleet, including settings, role grants, wearer data requests and the lost-device budget. A fleet always keeps one owner. |
-| `FLEET_ADMIN` | Units, people, device enrolment and lost reports, app assignment, policy, audit reads, role grants. Not tenant settings or wearer data. |
-| `GROUP_ADMIN` | People, enrolment, lost reports and app assignment inside their own units. Can read policy and analytics. |
+| `FLEET_ADMIN` | Units, people, device enrollment and lost reports, app assignment, policy, audit reads, role grants. Not tenant settings or wearer data. |
+| `GROUP_ADMIN` | People, enrollment, lost reports and app assignment inside their own units. Can read policy and analytics. |
 | `AUDITOR` | Read people, audit, policy and analytics. Can export audit data. |
 | `ANALYST` | Read analytics and policy. |
 | `BILLING` | Read and write billing records. |
@@ -4507,7 +4507,7 @@ Owners can also build custom roles from the permission list. Some permissions ca
 
 A customer fleet can be linked to the hardware partner that sold it. BrilliantWear creates or ends the link, and a partner can also create a customer fleet itself. The partner's accepted owners and admins then hold a short, fixed set of permissions on that fleet, tenant-wide:
 
-- Assign apps to **groups** (units). A partner cannot assign to a named person or enrolment (`403`, code `partner_groups_only`).
+- Assign apps to **groups** (units). A partner cannot assign to a named person or enrollment (`403`, code `partner_groups_only`).
 - Read policy and **tighten** it. A partner cannot loosen any limit that is in force (`403`, code `partner_policy_loosens`). Only the customer can undo a limit a partner set.
 - Read the fleet's basic record, its overview counts, its units, its app catalog and its policy. Nothing else: not people, devices, wearer data, audit or analytics. Every other console route answers `403` for a partner.
 - Only the partner's own brand app list is in the catalog for a fleet that has a partner.
@@ -4542,16 +4542,16 @@ Each step is one call under `/v1/fleet/<tenant-id>`.
 
 Removing, offboarding or suspending one of two or more owners needs a second person to approve. Publishing a policy that raises a grace period also needs a second approver.
 
-## Enrol a phone
+## Enroll a phone
 
-A phone enrols with a one-time code that an admin creates.
+A phone enrolls with a one-time code that an admin creates.
 
-1. An admin with the enrolment permission calls `POST /v1/fleet/<tenant-id>/enroll-codes` with `{ "unitId": "<unit-id>" }`, and optionally `"personId"` to tie the code to one person.
+1. An admin with the enrollment permission calls `POST /v1/fleet/<tenant-id>/enroll-codes` with `{ "unitId": "<unit-id>" }`, and optionally `"personId"` to tie the code to one person.
 2. The API answers `201` with `{ "code": "<code>", "qr": "bw://fleet/enroll?code=<code>", "expiresAt": <ms> }`. The code is shown once, works once and lasts 15 minutes.
 3. The person's phone redeems the code with `POST /v1/fleet/device/enroll`, limited to 10 a minute per address.
-4. Mark a lost phone with `POST /devices/<id>/lost`. A lost phone is not revived by being seen again. `POST /devices/<id>/reinstate` (step-up) issues a new one-time code for the same person and phone, and the phone comes back as a new enrolment with a new key.
+4. Mark a lost phone with `POST /devices/<id>/lost`. A lost phone is not revived by being seen again. `POST /devices/<id>/reinstate` (step-up) issues a new one-time code for the same person and phone, and the phone comes back as a new enrollment with a new key.
 
-Enrolment, sync and app delivery to phones depend on the hub's fleet enrolment and on token signing being enabled for your fleet. You cannot check either from the API. If sync answers `503` with code `licensing_unavailable`, token signing is not enabled. Ask BrilliantWear whether both are on for your fleet before you plan a rollout.
+Enrollment, sync and app delivery to phones depend on the hub's fleet enrollment and on token signing being enabled for your fleet. You cannot check either from the API. If sync answers `503` with code `licensing_unavailable`, token signing is not enabled. Ask BrilliantWear whether both are on for your fleet before you plan a rollout.
 
 ## Assign apps
 
@@ -4584,7 +4584,7 @@ An owner can ask people in a unit to share sessions, and optionally raw data, wi
 
 ## Limits
 
-- Phone enrolment, sync and app delivery depend on the hub and on token signing for the fleet. See [Enrol a phone](#enrol-a-phone).
+- Phone enrollment, sync and app delivery depend on the hub and on token signing for the fleet. See [Enroll a phone](#enroll-a-phone).
 - Console reads and writes are rate limited per person or per fleet. A `429` carries `retryAfterMs`.
 - An `ip_not_allowed` answer means the fleet restricts console access to a list of networks.
 - Fleet errors read `{ "error": { "code": "<code>", "message": "<text>", "retryAfterMs": 0 } }`.
@@ -5767,7 +5767,7 @@ Every page names one audience in its front matter. There are four.
 | `audience` value | Reader | Typical question |
 |---|---|---|
 | `wear` | A person who wears BrilliantWear devices | "How do I set this up and what does it do with my data?" |
-| `run` | Someone who runs devices for other people: a clinic, a team, a coach, a site | "How do I enrol people, see their data and keep it private?" |
+| `run` | Someone who runs devices for other people: a clinic, a team, a coach, a site | "How do I enroll people, see their data and keep it private?" |
 | `build` | A developer or a hardware partner who builds on the platform | "How do I get data into my app, and what can I rely on?" |
 | `ai` | An AI agent answering for, or acting for, one of the other three | "What is the exact, current answer, and how sure is it?" |
 

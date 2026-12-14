@@ -29,7 +29,7 @@ You choose these when you [register an app](register-an-app.md). Scopes reserved
 | `DEVICES_READ` | Read the person's devices | Registration scope. `RECORDINGS_READ` and `RECORDINGS_WRITE` also allow device reads |
 | `PROFILE_READ` | Read the person's email address, whether it is verified, and their plan, from `GET /v1/oauth/userinfo`. Without it that call returns only `id` | Token scope |
 | `EVENTS_WRITE` | Post events through the events route | Token scope |
-| `STUDIES_READ`, `STUDIES_WRITE` | Appear in a consent that enrols a person in a study | Study enrolment only |
+| `STUDIES_READ`, `STUDIES_WRITE` | Appear in a consent that enrolls a person in a study | Study enrollment only |
 | `WEBHOOKS_WRITE` | Recorded on the registration. Nothing checks it today. Webhook calls need a signed-in OWNER or ADMIN of your organization | Not enforced |
 | `APPS_READ`, `APPS_WRITE` | Recorded on the registration. Nothing checks them today | Not enforced |
 
