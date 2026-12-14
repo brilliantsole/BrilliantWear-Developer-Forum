@@ -25,7 +25,7 @@ Each insole has:
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../assets/illustrations/insole-at-a-glance-narrow-dark.svg">
   <source media="(max-width: 600px)" srcset="../../assets/illustrations/insole-at-a-glance-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/insole-at-a-glance-dark.svg">
-  <img alt="A right insole seen from above, with its 8 pressure sensors and 2 haptic motors labelled" src="../../assets/illustrations/insole-at-a-glance.svg" width="720">
+  <img alt="A right insole seen from above, with its 8 pressure sensors and 2 haptic motors labeled" src="../../assets/illustrations/insole-at-a-glance.svg" width="720">
 </picture>
 
 *A right insole from above, the big-toe side on the left. Teal marks the 8 pressure sensors.*
