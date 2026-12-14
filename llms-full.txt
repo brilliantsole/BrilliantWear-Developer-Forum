@@ -215,8 +215,10 @@ Burst measures athletic performance for training and fun. Its own note says: "It
 9. After you sign in, Burst asks **What should we call you?** Type a name or select **Skip for now**.
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../assets/illustrations/burst-vertical-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="../../assets/illustrations/burst-vertical-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/burst-vertical-dark.svg">
-  <img alt="The Vertical jump in four poses: hold still, a quick dip, straight up with the arms high, and a landing on the same spot" src="../../assets/illustrations/burst-vertical.svg" width="720">
+  <img alt="The Vertical jump in four poses: hold still, a quick dip, straight up with the arms high, and a landing on the same spot with the legs nearly straight" src="../../assets/illustrations/burst-vertical.svg" width="720">
 </picture>
 
 *The Vertical jump: hold still, dip, explode straight up, land where you took off. Burst measures the height off the floor.*
@@ -350,11 +352,13 @@ Steady is a web app from BrilliantWear. It turns insole readings into everyday w
 10. Go about your day wearing the insoles. Steady measures while they are connected.
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../assets/illustrations/steady-hello-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="../../assets/illustrations/steady-hello-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/steady-hello-dark.svg">
-  <img alt="A person stands and presses their toes into the floor three times; the toe sensors of the insole light up" src="../../assets/illustrations/steady-hello.svg" width="720">
+  <img alt="A person stands and presses their toes into the floor three times; the insole lights up under the toes" src="../../assets/illustrations/steady-hello.svg" width="720">
 </picture>
 
-*Say hello to your feet: press your toes into the floor three times, standing or sitting. The toe sensors take the press.*
+*Say hello to your feet: press your toes into the floor three times, standing or sitting. The insole feels each press.*
 
 ## Result
 
@@ -671,8 +675,10 @@ Each insole has:
 - 2 haptic motors, one at the front and one at the rear. Each can be driven on its own.
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../assets/illustrations/insole-at-a-glance-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="../../assets/illustrations/insole-at-a-glance-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/insole-at-a-glance-dark.svg">
-  <img alt="A right insole seen from above, with its 8 pressure sensors, 2 haptic motors and the charge ring named" src="../../assets/illustrations/insole-at-a-glance.svg" width="720">
+  <img alt="A right insole seen from above, with its 8 pressure sensors and 2 haptic motors labeled" src="../../assets/illustrations/insole-at-a-glance.svg" width="720">
 </picture>
 
 *A right insole from above, the big-toe side on the left. Teal marks the 8 pressure sensors.*
@@ -1719,8 +1725,10 @@ Brilliant Sense is a small module you wear on a wrist, ankle, leg or shoe. It me
 With the BrilliantWear SDK, a device connects straight to your app. In a browser, that is over Web Bluetooth. A recording reaches the BrilliantWear cloud only if an app you use sends it there. The BrilliantWear phone app (the hub) also reports to the cloud while it is connected, without any recording: device health (battery, charging state, signal, link quality, firmware version and last seen) and details of the phone (platform, model, language, system and app version). This page covers the SDK path. It does not list everything the phone app sends.
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/illustrations/data-flow-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="../assets/illustrations/data-flow-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/data-flow-dark.svg">
-  <img alt="Insoles send data over Bluetooth to your app; a recording reaches the BrilliantWear cloud only if your app sends it; the phone app also reports device health; only apps and people you allow see a recording" src="../assets/illustrations/data-flow.svg" width="720">
+  <img alt="Insoles send data over Bluetooth to your app; a recording reaches the BrilliantWear cloud only if your app sends it; the BrilliantWear phone app also reports device health while it is connected; apps and people you allow can see a recording" src="../assets/illustrations/data-flow.svg" width="720">
 </picture>
 
 *Where insole data goes. Your app receives it first; the cloud holds a recording only if your app sends one.*
@@ -5615,6 +5623,13 @@ Los pasos detallados de las guías están en inglés.
 
 Para conectar una plantilla o un Sense necesitas una cuenta de BrilliantWear y Google Chrome en una laptop o computadora de escritorio con Windows o Mac que tenga Bluetooth. Puedes iniciar sesión y ver tus grabaciones desde cualquier navegador, incluso en un teléfono.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/what-you-need-dark.svg">
+  <img alt="Una laptop con un navegador, una conexión Bluetooth y un par de plantillas" src="../../assets/illustrations/what-you-need.svg" width="720">
+</picture>
+
+*Una computadora con Chrome y Bluetooth, y tus plantillas.*
+
 ## Cuenta
 
 - Una dirección de correo que puedas abrir y una contraseña de 10 caracteres o más. El portal está en https://portal.brilliantwear.com/.
@@ -5796,6 +5811,13 @@ Audience: wear, run, build, ai | Product: platform | Last verified: 2026-12-14 p
 各步驟的詳細指南目前只有英文版。
 
 要連接鞋墊或 Sense，你需要一個 BrilliantWear 帳號，以及一台有藍牙的 Windows 或 Mac 筆電或桌機，並安裝 Google Chrome。你可以用任何瀏覽器登入並查看錄製內容，手機也可以。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/what-you-need-dark.svg">
+  <img alt="一台開著瀏覽器的筆電、藍牙連線和一雙鞋墊" src="../../assets/illustrations/what-you-need.svg" width="720">
+</picture>
+
+*一台有 Chrome 與藍牙的電腦，以及你的鞋墊。*
 
 ## 帳號
 

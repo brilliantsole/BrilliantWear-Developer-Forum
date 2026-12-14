@@ -17,6 +17,13 @@ related:
 
 要連接鞋墊或 Sense，你需要一個 BrilliantWear 帳號，以及一台有藍牙的 Windows 或 Mac 筆電或桌機，並安裝 Google Chrome。你可以用任何瀏覽器登入並查看錄製內容，手機也可以。
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/what-you-need-dark.svg">
+  <img alt="一台開著瀏覽器的筆電、藍牙連線和一雙鞋墊" src="../../assets/illustrations/what-you-need.svg" width="720">
+</picture>
+
+*一台有 Chrome 與藍牙的電腦，以及你的鞋墊。*
+
 ## 帳號
 
 - 一個你可以收信的電子郵件地址，以及 10 個字元以上的密碼。入口網站網址：https://portal.brilliantwear.com/
