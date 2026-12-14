@@ -1,0 +1,964 @@
+{
+  "schema": "brilliantwear-guides/1",
+  "generated": "2026-12-14",
+  "about": "Feature id -> knowledge-base article -> where it appears in the product -> who needs it. One source for in-product help, the Assistant, emails and AI agents.",
+  "kb": {
+    "repo": "brilliantsole/BrilliantWear-Developer-Forum",
+    "blob_base": "https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/",
+    "raw_base": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/"
+  },
+  "groups": {
+    "wear": "People who wear BrilliantWear devices",
+    "run": "People who run devices for others",
+    "build": "People who build on BrilliantWear"
+  },
+  "features": [
+    {
+      "id": "portal.account.create",
+      "name": "Create an account and verify email",
+      "surface": "portal",
+      "article": "docs/guides/portal/create-an-account.md",
+      "also": [
+        "docs/troubleshooting/cannot-sign-in.md"
+      ],
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/login",
+          "element": "Create one link under the sign-in form",
+          "kind": "form"
+        },
+        {
+          "surface": "portal",
+          "route": "/login",
+          "element": "Send the verification link again",
+          "kind": "error-recovery"
+        }
+      ],
+      "keywords": [
+        "sign up",
+        "register",
+        "verify email",
+        "verification link",
+        "create account"
+      ],
+      "groups": [
+        "build",
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "portal.account.sign-in-problems",
+      "name": "Cannot sign in",
+      "surface": "portal",
+      "article": "docs/troubleshooting/cannot-sign-in.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/login",
+          "element": "sign-in error banner (wrong password, unverified, locked)",
+          "kind": "error"
+        }
+      ],
+      "keywords": [
+        "locked out",
+        "wrong password",
+        "cannot sign in",
+        "lost authenticator",
+        "backup code"
+      ],
+      "groups": [
+        "build",
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "portal.account.reset-password",
+      "name": "Reset your password",
+      "surface": "portal",
+      "article": "docs/guides/portal/reset-your-password.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/login",
+          "element": "Forgot password link",
+          "kind": "link"
+        }
+      ],
+      "keywords": [
+        "forgot password",
+        "reset link"
+      ],
+      "groups": [
+        "build",
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "portal.account.two-step",
+      "name": "Two-step sign-in (authenticator app)",
+      "surface": "portal",
+      "article": "docs/guides/portal/turn-on-two-step-sign-in.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/settings",
+          "element": "Two-step sign-in card",
+          "kind": "card"
+        }
+      ],
+      "keywords": [
+        "MFA",
+        "TOTP",
+        "authenticator",
+        "backup codes",
+        "2FA"
+      ],
+      "groups": [
+        "build",
+        "run"
+      ]
+    },
+    {
+      "id": "portal.account.units",
+      "name": "Metric or imperial units, theme and language",
+      "surface": "portal",
+      "article": "docs/guides/portal/switch-units-and-theme.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/settings",
+          "element": "Display card",
+          "kind": "card"
+        },
+        {
+          "surface": "portal",
+          "route": "/login",
+          "element": "Language select",
+          "kind": "control"
+        }
+      ],
+      "keywords": [
+        "units",
+        "imperial",
+        "metric",
+        "dark mode",
+        "language"
+      ],
+      "groups": [
+        "build",
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "portal.devices.setup",
+      "name": "Set up your first device (guided)",
+      "surface": "portal",
+      "article": "docs/guides/portal/set-up-a-device.md",
+      "also": [
+        "docs/troubleshooting/bluetooth-unavailable.md",
+        "docs/troubleshooting/device-not-found.md",
+        "docs/troubleshooting/device-wont-register.md"
+      ],
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/devices?setup=1",
+          "element": "Set up a sensor wizard",
+          "kind": "wizard"
+        },
+        {
+          "surface": "portal",
+          "route": "/devices",
+          "element": "Set up a sensor header button and zero-device invitation card",
+          "kind": "button"
+        },
+        {
+          "surface": "portal",
+          "route": "/dashboard",
+          "element": "Getting started step \"Connect your first device\"",
+          "kind": "checklist-step"
+        },
+        {
+          "surface": "portal",
+          "route": "/dashboard",
+          "element": "Empty state \"No devices paired\"",
+          "kind": "empty-state"
+        }
+      ],
+      "keywords": [
+        "pair",
+        "connect insoles",
+        "bluetooth",
+        "scan",
+        "add device"
+      ],
+      "groups": [
+        "build",
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "portal.devices.record",
+      "name": "Make a recording",
+      "surface": "portal",
+      "article": "docs/guides/portal/make-a-recording.md",
+      "also": [
+        "docs/troubleshooting/recording-wont-save.md"
+      ],
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/devices",
+          "element": "Session Recording panel",
+          "kind": "panel"
+        },
+        {
+          "surface": "portal",
+          "route": "/dashboard",
+          "element": "Getting started step \"Make your first recording\"",
+          "kind": "checklist-step"
+        },
+        {
+          "surface": "portal",
+          "route": "/dashboard",
+          "element": "Empty state \"No sessions yet\"",
+          "kind": "empty-state"
+        }
+      ],
+      "keywords": [
+        "record",
+        "session",
+        "start recording",
+        "stop",
+        "upload"
+      ],
+      "groups": [
+        "build",
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "portal.recordings.view",
+      "name": "View and annotate a recording",
+      "surface": "portal",
+      "article": "docs/guides/portal/view-a-recording.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/recordings/:id",
+          "element": "Recording detail page",
+          "kind": "page"
+        },
+        {
+          "surface": "portal",
+          "route": "/dashboard",
+          "element": "Getting started step \"See your recording\"",
+          "kind": "checklist-step"
+        },
+        {
+          "surface": "portal",
+          "route": "/recordings",
+          "element": "Empty state (no recordings)",
+          "kind": "empty-state"
+        }
+      ],
+      "keywords": [
+        "pressure map",
+        "annotation",
+        "recording detail",
+        "graph"
+      ],
+      "groups": [
+        "build",
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "portal.recordings.export",
+      "name": "Download your recordings",
+      "surface": "portal",
+      "article": "docs/guides/portal/export-recordings.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/recordings",
+          "element": "Bulk zip export",
+          "kind": "button"
+        },
+        {
+          "surface": "portal",
+          "route": "/recordings/:id",
+          "element": "Download / offline viewer",
+          "kind": "button"
+        }
+      ],
+      "keywords": [
+        "export",
+        "CSV",
+        "JSON",
+        "download",
+        "zip"
+      ],
+      "groups": [
+        "build",
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "devices.reference",
+      "name": "What insoles and Sense measure",
+      "surface": "device",
+      "article": "docs/guides/devices/insole-and-sense-at-a-glance.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/devices",
+          "element": "device card (type, battery, sensors)",
+          "kind": "card"
+        }
+      ],
+      "keywords": [
+        "insole specs",
+        "sensors",
+        "battery",
+        "sample rate",
+        "haptics",
+        "Sense"
+      ],
+      "groups": [
+        "build",
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "devices.size",
+      "name": "Choose an insole size",
+      "surface": "device",
+      "article": "docs/guides/devices/choose-an-insole-size.md",
+      "appears_in": [
+        {
+          "surface": "site",
+          "route": "/products/brilliant-insoles-development-kit",
+          "element": "size variant selector",
+          "kind": "product"
+        }
+      ],
+      "keywords": [
+        "size",
+        "shoe size",
+        "S M L XL",
+        "fit"
+      ],
+      "groups": [
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "devices.pressure-values",
+      "name": "What the pressure numbers mean",
+      "surface": "device",
+      "article": "docs/guides/devices/read-pressure-values.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/recordings/:id",
+          "element": "pressure panel",
+          "kind": "panel"
+        }
+      ],
+      "keywords": [
+        "kPa",
+        "newtons",
+        "raw values",
+        "calibration",
+        "force"
+      ],
+      "groups": [
+        "build",
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "portal.org.invite",
+      "name": "Invite people to your organization",
+      "surface": "portal",
+      "article": "docs/guides/portal/invite-people.md",
+      "also": [
+        "docs/troubleshooting/invitation-problems.md"
+      ],
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/organizations/:id?tab=members",
+          "element": "Invite colleagues",
+          "kind": "tab"
+        },
+        {
+          "surface": "portal",
+          "route": "/dashboard",
+          "element": "Getting started step \"Invite your colleagues\"",
+          "kind": "checklist-step"
+        }
+      ],
+      "keywords": [
+        "invite",
+        "colleague",
+        "member",
+        "14 days",
+        "join"
+      ],
+      "groups": [
+        "build",
+        "run"
+      ]
+    },
+    {
+      "id": "portal.org.join",
+      "name": "Accept an invitation",
+      "surface": "portal",
+      "article": "docs/guides/portal/accept-an-invitation.md",
+      "also": [
+        "docs/troubleshooting/invitation-problems.md"
+      ],
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/join/:token",
+          "element": "invitation page",
+          "kind": "page"
+        },
+        {
+          "surface": "email",
+          "route": "-",
+          "element": "invitation email link",
+          "kind": "email"
+        }
+      ],
+      "keywords": [
+        "invitation",
+        "join link",
+        "expired invitation"
+      ],
+      "groups": [
+        "build",
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "portal.org.fleet",
+      "name": "Add devices to the organization fleet",
+      "surface": "portal",
+      "article": "docs/guides/portal/add-devices-to-the-fleet.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/organizations/:id?tab=fleet",
+          "element": "Device fleet tab",
+          "kind": "tab"
+        },
+        {
+          "surface": "portal",
+          "route": "/dashboard",
+          "element": "Getting started step \"Share your devices with your team\"",
+          "kind": "checklist-step"
+        }
+      ],
+      "keywords": [
+        "fleet",
+        "team devices",
+        "share devices"
+      ],
+      "groups": [
+        "run"
+      ]
+    },
+    {
+      "id": "portal.org.create",
+      "name": "Create an organization",
+      "surface": "portal",
+      "article": "docs/guides/portal/create-an-organization.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/organizations",
+          "element": "Create organization",
+          "kind": "button"
+        }
+      ],
+      "keywords": [
+        "organization",
+        "team",
+        "clinic",
+        "create org"
+      ],
+      "groups": [
+        "build",
+        "run"
+      ]
+    },
+    {
+      "id": "privacy.access",
+      "name": "See and withdraw who can see your data",
+      "surface": "portal",
+      "article": "docs/privacy/control-who-can-see-your-data.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/access",
+          "element": "Access page",
+          "kind": "page"
+        }
+      ],
+      "keywords": [
+        "consent",
+        "revoke",
+        "withdraw",
+        "who can see my data"
+      ],
+      "groups": [
+        "build",
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "privacy.export-delete",
+      "name": "Export or delete your data",
+      "surface": "portal",
+      "article": "docs/privacy/export-or-delete-your-data.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/settings",
+          "element": "Privacy card",
+          "kind": "card"
+        },
+        {
+          "surface": "portal",
+          "route": "/account/deletion",
+          "element": "deletion link page",
+          "kind": "page"
+        }
+      ],
+      "keywords": [
+        "delete account",
+        "export data",
+        "GDPR",
+        "CCPA",
+        "opt out"
+      ],
+      "groups": [
+        "build",
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "privacy.app-access",
+      "name": "What an app can see when you sign in with BrilliantWear",
+      "surface": "portal",
+      "article": "docs/privacy/what-apps-can-see.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/oauth/consent",
+          "element": "consent screen",
+          "kind": "page"
+        }
+      ],
+      "keywords": [
+        "scopes",
+        "permissions",
+        "continue with BrilliantWear",
+        "third-party app"
+      ],
+      "groups": [
+        "build",
+        "wear"
+      ]
+    },
+    {
+      "id": "privacy.org-visibility",
+      "name": "What your organization can see",
+      "surface": "portal",
+      "article": "docs/privacy/what-your-organization-can-see.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/organizations/:id?tab=members",
+          "element": "members tab",
+          "kind": "tab"
+        }
+      ],
+      "keywords": [
+        "clinic can see",
+        "employer can see",
+        "org owner",
+        "who sees recordings"
+      ],
+      "groups": [
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "privacy.measure",
+      "name": "What the devices measure and what a recording stores",
+      "surface": "device",
+      "article": "docs/privacy/what-the-devices-measure.md",
+      "appears_in": [
+        {
+          "surface": "site",
+          "route": "/pages/privacy-policy",
+          "element": "link target",
+          "kind": "link"
+        }
+      ],
+      "keywords": [
+        "camera",
+        "microphone",
+        "what is recorded",
+        "movement not recordings"
+      ],
+      "groups": [
+        "build",
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "portal.developer.mode",
+      "name": "Developer mode",
+      "surface": "portal",
+      "article": "docs/developers/register-an-app.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/settings",
+          "element": "Developer mode switch",
+          "kind": "control"
+        },
+        {
+          "surface": "portal",
+          "route": "/develop",
+          "element": "Developer page (app registrations, API keys, webhooks)",
+          "kind": "page"
+        }
+      ],
+      "keywords": [
+        "API key",
+        "register app",
+        "webhook",
+        "developer"
+      ],
+      "groups": [
+        "build"
+      ]
+    },
+    {
+      "id": "portal.docs",
+      "name": "API docs (quickstart, authentication, ingest, webhooks, consent, marketplace)",
+      "surface": "portal",
+      "article": "docs/developers/overview.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/docs",
+          "element": "API docs nav item",
+          "kind": "nav"
+        },
+        {
+          "surface": "portal",
+          "route": "/login",
+          "element": "quickstart link",
+          "kind": "link"
+        }
+      ],
+      "keywords": [
+        "quickstart",
+        "API",
+        "ingest",
+        "webhooks"
+      ],
+      "groups": [
+        "build"
+      ]
+    },
+    {
+      "id": "portal.fleet-console",
+      "name": "Fleet Console",
+      "surface": "portal",
+      "article": "docs/partners/fleet-console.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/fleet",
+          "element": "Fleet nav item",
+          "kind": "nav"
+        }
+      ],
+      "keywords": [
+        "fleet",
+        "seats",
+        "policy",
+        "SSO"
+      ],
+      "groups": [
+        "build",
+        "run"
+      ]
+    },
+    {
+      "id": "portal.partner",
+      "name": "Partner portal (brand, app, plan)",
+      "surface": "portal",
+      "article": "docs/partners/partner-portal.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/partner",
+          "element": "Partner nav item",
+          "kind": "nav"
+        }
+      ],
+      "keywords": [
+        "partner",
+        "brand",
+        "branded app"
+      ],
+      "groups": [
+        "build"
+      ]
+    },
+    {
+      "id": "portal.studies",
+      "name": "Studies",
+      "surface": "portal",
+      "article": "docs/guides/portal/join-or-leave-a-study.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/studies",
+          "element": "Studies nav item and empty state",
+          "kind": "nav"
+        }
+      ],
+      "keywords": [
+        "study",
+        "enrol",
+        "research"
+      ],
+      "groups": [
+        "build",
+        "wear"
+      ]
+    },
+    {
+      "id": "portal.app-store",
+      "name": "App store",
+      "surface": "portal",
+      "article": "docs/guides/portal/install-an-app-from-the-app-store.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/app-store",
+          "element": "App store nav item; empty state has no call to action",
+          "kind": "nav"
+        }
+      ],
+      "keywords": [
+        "install app",
+        "apps"
+      ],
+      "groups": [
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "portal.health-performance",
+      "name": "Health and Performance readouts",
+      "surface": "portal",
+      "article": "docs/guides/portal/read-the-health-and-performance-pages.md",
+      "appears_in": [
+        {
+          "surface": "portal",
+          "route": "/health",
+          "element": "Health nav item",
+          "kind": "nav"
+        },
+        {
+          "surface": "portal",
+          "route": "/performance",
+          "element": "Performance nav item",
+          "kind": "nav"
+        }
+      ],
+      "keywords": [
+        "health",
+        "performance",
+        "readout"
+      ],
+      "groups": [
+        "wear"
+      ]
+    },
+    {
+      "id": "app.steady.start",
+      "name": "Steady: first run",
+      "surface": "app:steady",
+      "article": "docs/guides/apps/get-started-with-steady.md",
+      "also": [
+        "docs/troubleshooting/app-wont-connect-to-my-insoles.md"
+      ],
+      "appears_in": [
+        {
+          "surface": "app:steady",
+          "route": "/",
+          "element": "welcome screens and Getting Started checklist",
+          "kind": "checklist"
+        }
+      ],
+      "keywords": [
+        "steady",
+        "walking",
+        "balance"
+      ],
+      "groups": [
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "app.steady.watcher",
+      "name": "Steady: invite someone to watch over your days",
+      "surface": "app:steady",
+      "article": "docs/guides/apps/invite-someone-to-watch-your-steady-days.md",
+      "appears_in": [
+        {
+          "surface": "app:steady",
+          "route": "/",
+          "element": "invite screen",
+          "kind": "screen"
+        }
+      ],
+      "keywords": [
+        "care circle",
+        "family",
+        "alerts"
+      ],
+      "groups": [
+        "wear"
+      ]
+    },
+    {
+      "id": "app.steady.readout",
+      "name": "Steady: understand the readout",
+      "surface": "app:steady",
+      "article": "docs/guides/apps/understand-your-steady-readout.md",
+      "appears_in": [
+        {
+          "surface": "app:steady",
+          "route": "/",
+          "element": "today view",
+          "kind": "screen"
+        }
+      ],
+      "keywords": [
+        "baseline",
+        "usual",
+        "check-in"
+      ],
+      "groups": [
+        "wear"
+      ]
+    },
+    {
+      "id": "app.burst.start",
+      "name": "Burst: first jump test",
+      "surface": "app:burst",
+      "article": "docs/guides/apps/get-started-with-burst.md",
+      "also": [
+        "docs/troubleshooting/app-wont-connect-to-my-insoles.md"
+      ],
+      "appears_in": [
+        {
+          "surface": "app:burst",
+          "route": "/",
+          "element": "onboarding screens",
+          "kind": "checklist"
+        }
+      ],
+      "keywords": [
+        "jump",
+        "sprint",
+        "burst"
+      ],
+      "groups": [
+        "run",
+        "wear"
+      ]
+    },
+    {
+      "id": "app.burst.crew",
+      "name": "Burst: crews",
+      "surface": "app:burst",
+      "article": "docs/guides/apps/join-a-burst-crew.md",
+      "appears_in": [
+        {
+          "surface": "app:burst",
+          "route": "/",
+          "element": "crew screens",
+          "kind": "screen"
+        }
+      ],
+      "keywords": [
+        "crew",
+        "team",
+        "invite"
+      ],
+      "groups": [
+        "run"
+      ]
+    },
+    {
+      "id": "app.datalab.start",
+      "name": "Data Lab: first session",
+      "surface": "app:datalab",
+      "article": "docs/guides/apps/get-started-with-data-lab.md",
+      "also": [
+        "docs/troubleshooting/app-wont-connect-to-my-insoles.md"
+      ],
+      "appears_in": [
+        {
+          "surface": "app:datalab",
+          "route": "/",
+          "element": "Lab overview empty state \"No sessions yet\"",
+          "kind": "empty-state"
+        }
+      ],
+      "keywords": [
+        "participants",
+        "protocol",
+        "session",
+        "coverage"
+      ],
+      "groups": [
+        "build"
+      ]
+    }
+  ]
+}

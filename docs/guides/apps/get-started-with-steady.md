@@ -19,15 +19,15 @@ Steady is a web app from BrilliantWear. It turns insole readings into everyday w
 ## Before you start
 
 - You need your insoles, charged. Insoles have no off switch, so a charged pair is already on. See [Insoles and Sense at a glance](../devices/insole-and-sense-at-a-glance.md).
-- To connect real insoles from a browser, use a browser that has Web Bluetooth, such as Chrome or Edge on a computer. Steady shows its **Find insoles** button only when the browser offers Web Bluetooth. If it does not, see [My apps won't connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md).
+- To connect real insoles from a browser, use a browser that has Web Bluetooth, such as Chrome or Edge on a computer. Steady shows its **Find insoles** button only when the browser offers Web Bluetooth. If it does not, see [My app does not connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md).
 - You do not need insoles to look around. The **Explore with sample data** button on the first screen opens Steady with made-up data.
 
 ## Steps
 
-1. Open `https://steady.brilliantwear.com/`. The first screen is titled **Steady by BrilliantWear** and has three buttons: **Get started**, **I already have an account** and **I have an invite code**. A card below them, **Just looking?**, holds **Explore with sample data**.
+1. Open `https://steady.brilliantwear.com/`. The first screen is titled **Steady by BrilliantWear** and has three buttons: **Get started**, **I already have an account** and **I have an invite code**. A card below them holds **Explore with sample data**.
 2. Select **Get started**. Under **How will you use Steady?**, tick every way that applies and select **Continue**. The three choices are **For myself**, **For someone I care about** and **With people I look after professionally**. Steady asks once. You can change the answer later in Settings, under **Ways you use Steady**. If you are not sure, choose **For myself**.
 3. Choose how to sign in. On the next screen, which opens with **Let's get you set up** when you chose **For myself** only, you have three options:
-   - **Start now, no-sign-up** appears only when **For myself** is the only choice you made. Your data stays on this device. You can add your email later to share with family. When you do sign in later, Steady moves the days and checks saved on this device to your account.
+   - **Start now, no-sign-up** appears only when **For myself** is the only choice you made. It starts at once with no account. You can sign in later to share with family; Steady then moves the days and checks you have so far to your account.
    - **Continue with BrilliantWear** is one tap if you are already signed in to BrilliantWear on this device.
    - An email code. Type your first name and your email, then select **Email me a code**.
 4. If you chose the email code, open the email. The screen says **Check your email**. Type the 6-digit code from the email into **Code**. Steady continues by itself when the sixth digit is in; you can also select **Continue**. The email says the code expires in 15 minutes. **Send again in 30s** counts down before you can ask for a new code. **Use a different email** takes you back.
@@ -45,15 +45,15 @@ You are on **Today**, signed in or using **Start now**. **Your insoles** says **
 What the first days look like:
 
 - **Day 1.** **Today** shows your Steadiness, Walking and Balance dials as empty outlines until there is data. Two actions sit under **Next**: **Steady Check**, which says "Your first check takes about 6 minutes", and **Balance practice**.
-- **The first week.** The **Getting started** item **Wear them for a week** first says "Just go about your day. Steady learns how you usually move." Once days have been counted it changes to "Day 1 of 7" and counts up. A day counts when you wear the insoles for at least 60 minutes.
+- **The first week.** The **Getting started** item **Wear them for a week** first suggests you go about your day while Steady learns how you usually move. Once days have been counted it changes to "Day 1 of 7" and counts up. A day counts when you wear the insoles for at least 60 minutes.
 - **Always on screen.** Two buttons, **I feel dizzy** and **I need help**, sit on **Today**.
 - **Settings.** The **Units** choice switches walking speed, stride length and sway between metric (m, mm) and imperial (ft, in). Steady stores and sends metric only.
 
-Steady's Privacy note in Settings says Steady turns insole readings into daily summaries on your device and that raw readings aren't uploaded. Its screens carry the line: "Steady shows everyday measurements and changes from this person's own usual. It does not diagnose, treat or predict falls."
+Steady's screens carry the line: "Steady shows everyday measurements and changes from this person's own usual. It does not diagnose, treat or predict falls."
 
 ## If it does not work
 
-- **There is no Find insoles button.** Your browser does not offer Web Bluetooth, or both insoles are already connected. See [My apps won't connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md).
+- **There is no Find insoles button.** Your browser does not offer Web Bluetooth, or both insoles are already connected. See [My app does not connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md).
 - **No email arrives.** The code screen says it can take a minute and to check spam. Wait for **Send again in 30s** to finish, then select **Send a new code**.
 - **Steady says "Enter your email address, like name@example.com."** The address is not in a valid form. Fix it and select **Email me a code** again.
 - **"Couldn't reach BrilliantWear. Check your connection."** The sign-in could not start. Check your connection and try again.
@@ -64,5 +64,5 @@ Steady's Privacy note in Settings says Steady turns insole readings into daily s
 
 - [Understand your Steady readout](understand-your-steady-readout.md)
 - [Invite someone to your Steady circle](invite-someone-to-watch-your-steady-days.md)
-- [My apps won't connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md)
+- [My app does not connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md)
 - [Insoles and Sense at a glance](../devices/insole-and-sense-at-a-glance.md)

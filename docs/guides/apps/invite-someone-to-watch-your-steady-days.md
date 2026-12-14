@@ -18,7 +18,7 @@ In Steady the people who look out for you are your **circle**. An alert email fr
 
 ## Before you start
 
-- You need a Steady account, not the **Start now, no-sign-up** mode. In that mode **Today** shows a **Share with family** card and the **Your circle** screen shows **Sign in to share**, because your data stays on your device. Select **Sign in with my email** and finish sign-in first. See [Get started with Steady](get-started-with-steady.md).
+- You need a Steady account, not the **Start now, no-sign-up** mode. In that mode **Today** shows a **Share with family** card and the **Your circle** screen shows **Sign in to share**, because there is no account to share from yet. Select **Sign in with my email** and finish sign-in first. See [Get started with Steady](get-started-with-steady.md).
 - You need the person's email address if you want Steady to send the invite for you. Without one you can share the code or link yourself.
 
 ## Steps

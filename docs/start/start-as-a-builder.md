@@ -6,25 +6,25 @@ last_verified: "2026-12-14 portal@4161fd39"
 related:
   - docs/start/what-you-need.md
   - docs/developers/register-an-app.md
-  - docs/guides/apps/try-the-developer-apps.md
+  - docs/developers/quickstart-web-bluetooth.md
   - docs/privacy/what-apps-can-see.md
 ---
 
 # Start if you build on BrilliantWear
 
-Create an account, switch on **Developer mode** in **Settings**, register an app to get an API key, and read the developer pages for the rest. You can try the live developer apps first, without writing any code.
+Create an account, switch on **Developer mode** in **Settings**, register an app to get an API key, and read the developer pages for the rest.
 
 ## Before you start
 
 - Read [What you need to use BrilliantWear](what-you-need.md). Connecting a device needs Chrome on a Windows or Mac laptop or desktop.
-- A device is optional for reading the API documents. It is needed to try the developer apps with real data.
+- A device is optional for reading the API documents. It is needed to read real data back.
 
 ## Steps
 
 1. [Create a BrilliantWear account](../guides/portal/create-an-account.md).
 2. In the portal, open **Settings** and turn on **Developer mode**. Its note says it "Shows the Developer tab: app registrations, API keys, webhooks."
 3. [Set up your first device](../guides/portal/set-up-a-device.md) and [make a recording](../guides/portal/make-a-recording.md) so you have real data to read back through the API.
-4. Try [the developer apps](../guides/apps/try-the-developer-apps.md): Basic, Lit starter, Pressure map, Center of pressure and Balance.
+4. Read [Get first data over Web Bluetooth](../developers/quickstart-web-bluetooth.md) to see data from a device in your own page.
 5. [Register an app](../developers/register-an-app.md) to get your keys.
 6. Read what an app can receive and what a person sees when it asks for it: [What apps can see](../privacy/what-apps-can-see.md).
 

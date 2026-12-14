@@ -7,7 +7,7 @@ related:
   - docs/start/start-as-a-builder.md
   - docs/start/what-you-need.md
   - docs/developers/register-an-app.md
-  - docs/guides/apps/try-the-developer-apps.md
+  - docs/developers/quickstart-web-bluetooth.md
   - docs/privacy/what-apps-can-see.md
 ---
 
@@ -15,19 +15,19 @@ related:
 
 各步驟的詳細指南目前只有英文版。
 
-建立帳號，在**設定**（Settings）中開啟**開發者模式**（Developer mode），註冊一個 App 以取得 API 金鑰，其餘內容請閱讀開發者頁面。你也可以先試用線上的開發者 App，不需要寫任何程式碼。
+建立帳號，在**設定**（Settings）中開啟**開發者模式**（Developer mode），註冊一個 App 以取得 API 金鑰，其餘內容請閱讀開發者頁面。
 
 ## 開始之前
 
 - 請先閱讀[使用 BrilliantWear 需要準備什麼](what-you-need.md)。連接裝置需要 Windows 或 Mac 筆電或桌機上的 Chrome。
-- 閱讀 API 文件不一定需要裝置。若要用真實資料試用開發者 App，就需要裝置。
+- 閱讀 API 文件不一定需要裝置。若要讀取真實資料，就需要裝置。
 
 ## 步驟
 
 1. [Create a BrilliantWear account](../../guides/portal/create-an-account.md)。
 2. 在入口網站中開啟**設定**，並開啟**開發者模式**。它的說明是：「顯示「開發者」分頁：應用程式註冊、API 金鑰、Webhook。」
 3. [Set up your first device](../../guides/portal/set-up-a-device.md) 並 [make a recording](../../guides/portal/make-a-recording.md)，這樣你就有真實資料可以透過 API 讀回來。
-4. 試用 [the developer apps](../../guides/apps/try-the-developer-apps.md)：Basic、Lit starter、Pressure map、Center of pressure 和 Balance。
+4. 閱讀 [Get first data over Web Bluetooth](../../developers/quickstart-web-bluetooth.md)，在你自己的頁面看到裝置的資料。
 5. [Register an app](../../developers/register-an-app.md) 以取得你的金鑰。
 6. 閱讀 App 可以收到什麼，以及 App 提出要求時使用者會看到什麼：[What apps can see](../../privacy/what-apps-can-see.md)。
 

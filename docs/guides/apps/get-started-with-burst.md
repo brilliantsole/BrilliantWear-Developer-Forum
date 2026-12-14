@@ -28,7 +28,7 @@ Burst measures athletic performance for training and fun. Its own note says: "It
 1. Open `https://burst.brilliantwear.com/`. The first screen shows the BURST title and "HOW EXPLOSIVE ARE YOU?" with three buttons: **Let's go · about a minute**, **Try the demo (no insoles)** and **I already have an account**.
 2. Select **Let's go · about a minute**. The screen titled **When were you born?** has a month list and a year list. Burst says it compares you with athletes your age and keeps only the month and year. Select **Continue**.
 3. On the screen titled **Step into your insoles.**, put both insoles in your shoes. Burst brings back insoles this browser used before. The screen reads **Waiting for both insoles…** until both are there. If they do not show up by themselves, select **Find insoles**. Your browser opens its own list of nearby devices. Choose one insole. Select **Find insoles** again for the other, because the browser adds one device per pick. When both are connected the screen reads **Insoles live** and asks you to stand still. Select **Continue**.
-4. Charge-Up calibration starts. It takes about 20 seconds. First it says **STAND TALL. BE STILL.** and may say **Shift a little** left or right to even out your weight. Then it says **3 SMALL HOPS · Just clear the floor.** Hop three times. It ends on **DIALED IN.** If you hear no tones, Burst suggests you check your silent switch.
+4. Charge-Up calibration starts. It takes about 20 seconds. First it says **STAND TALL. BE STILL.** and may say **Shift a little** left or right to even out your weight. Then it says **3 SMALL HOPS**. Hop three times, only high enough to clear the floor. It ends on **DIALED IN.** If you hear no tones, Burst suggests you check your silent switch.
 5. Take your first jump. The test is **Vertical**: a jump straight up off both feet, arms free. The coach reads: "Arms free. Swing them. Quick dip, then explode straight up. Land where you took off, legs nearly straight." Stand still until the screen reads **LOCKED · jump when ready**, then jump.
 6. On **Where does that rank?**, choose **Men**, **Women** or **Open** under **Compete in**. Open means everyone together. Under **Where do you train?** you can enter a postal code for your area, or select **Skip · rank me nationally and globally**. Burst says it uses a postal code only, never GPS, and shows your area, never the code. Select **Rank me**.
 7. Burst shows your tier for that jump. The six tiers are Spark, Charge, Surge, Blaze, Nova and Supernova, and norms are marked "Early norms" until community data replaces them. You can take **2 more jumps · best of 3**.
@@ -58,7 +58,7 @@ Only sensor-verified results count on public boards. Results from simulated inso
 ## If it does not work
 
 - **Burst says "Sorry, you can't create a Burst account right now."** The age you entered is under 13, so Burst does not let you continue. Select **Back to start**.
-- **The screen stays on Waiting for both insoles…** Put both insoles in your shoes and select **Find insoles**. If there is no **Find insoles** button, your browser does not offer Web Bluetooth. See [My apps won't connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md).
+- **The screen stays on Waiting for both insoles…** Put both insoles in your shoes and select **Find insoles**. If there is no **Find insoles** button, your browser does not offer Web Bluetooth. See [My app does not connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md).
 - **Burst says "NO STEP-IN · Hold still for a second before you jump."** Stand still a second before the dip.
 - **Burst says "COULDN'T READ THAT ONE · Check your insoles sit flat, then go again."** Reseat the insoles in your shoes and jump again.
 - **You want to try Burst without insoles.** Select **Try the demo (no insoles)**. The banner reads "DEMO · simulated insoles · results aren't ranked".
@@ -67,5 +67,5 @@ Only sensor-verified results count on public boards. Results from simulated inso
 ## Related
 
 - [Join a Burst crew](join-a-burst-crew.md)
-- [My apps won't connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md)
+- [My app does not connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md)
 - [Insoles and Sense at a glance](../devices/insole-and-sense-at-a-glance.md)
