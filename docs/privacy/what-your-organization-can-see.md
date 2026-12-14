@@ -29,6 +29,13 @@ Each person in an organization has a role. The ones that decide what someone can
 
 The organization's **Enterprise admin** role also reads studies. Other roles hold no extra view of your recordings that this page can state.
 
+### Your devices and phones
+
+Owners, admins and fleet managers can see the phones your organization's devices connect to: the platform, system and app version, and which devices are on each phone. They see your name only if they assigned you a device that is on that phone. They never see a phone name, an IP address or a location. Details: [Partner portal](../partners/partner-portal.md#the-phones-view).
+
+An organization's owner can also accept an offer from the maker of its devices. The maker can then read a fixed set of facts about the devices it made: serial number, type, side, size, status, firmware versions, a battery band (never the percentage) and the day of the last check-in. It cannot read recordings, sensor data or people. Members are not asked one by one. Details: [Data grants](../partners/data-grants.md#device-info-grant-facts-about-devices-you-made). These reads appear under **Who looked** on the Access page, as a person with a partly hidden email address.
+
+
 ### Your recordings
 
 - **Default: only you.** When you record in the portal, the selector **File to** shows **Only me**. Choose a team name to file the recording to that team. The portal remembers the team you chose last time on that browser, so check the selector before you record.

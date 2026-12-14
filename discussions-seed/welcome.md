@@ -16,7 +16,7 @@ Not sure which one is you? Read [What you need to use BrilliantWear](https://git
 
 ## How to ask a good question
 
-Post it in **Q&A**. Say:
+Post it in **Q&A** (devices, the portal, your team) or in **Developers** (the SDKs, the API, the relay). Say:
 
 1. Which device you use: insoles or Sense.
 2. Your computer and browser, with versions if you know them.
@@ -42,7 +42,6 @@ If you posted one by mistake, edit it out and write to info@brilliantwear.com. T
 | Ideas | One idea per post |
 | Show and tell | Something you built or learned |
 | Developers | Building with the SDKs, the API and the relay |
-| Hardware | Insoles and Sense: sizing, charging, connecting |
 
 ## Two things to know
 

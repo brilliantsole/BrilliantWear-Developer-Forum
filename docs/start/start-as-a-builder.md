@@ -36,7 +36,7 @@ You have an account with the **Developer** tab, a registered app, a recording to
 
 - **You do not see the Developer tab:** check that **Developer mode** is on in **Settings**, then reload the portal.
 - **Bluetooth is not available:** [The browser cannot use Bluetooth](../troubleshooting/bluetooth-unavailable.md).
-- **A question the pages do not answer:** ask in this repository's Discussions, in Q&A. Say what you ran and what you saw.
+- **A question the pages do not answer:** ask in this repository's Discussions, in Developers. Say what you ran and what you saw.
 
 ## Related
 

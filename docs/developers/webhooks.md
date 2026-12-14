@@ -93,7 +93,7 @@ tampered -> HTTP 401
 The receiver printed:
 
 ```text
-receiver on http://127.0.0.1:8788/webhook
+receiver on http://127.0.0.1:8790/webhook
 RECORDING_UPDATED c-demo-delivery-1 -> 200 handled RECORDING_UPDATED
 RECORDING_UPDATED c-demo-delivery-1 -> 401 bad signature
 ```
@@ -170,7 +170,7 @@ If you need to catch up after an outage, read the recordings you are allowed to 
 
 | Call | Does |
 |---|---|
-| `GET /v1/webhooks?appId=<app-id>` | Lists the app's webhooks. Any member of the organization. The secret is never returned |
+| `GET /v1/webhooks?appId=<app-id>` | Lists the app's webhooks. `OWNER`, `ADMIN` or `MEMBER` of the organization. The secret is never returned |
 | `PATCH /v1/webhooks/<webhook-id>` | Changes `url`, `events` or `isActive`. OWNER or ADMIN |
 | `DELETE /v1/webhooks/<webhook-id>` | Deactivates the webhook and answers `204`. OWNER or ADMIN |
 

@@ -80,8 +80,8 @@ You have three things:
 
 | Task | Call | Who may do it |
 |---|---|---|
-| List the organization's apps | `GET /v1/app-registrations?orgId=<org-id>` | Any member |
-| Read one app | `GET /v1/app-registrations/<app-id>` | Any member |
+| List the organization's apps | `GET /v1/app-registrations?orgId=<org-id>` | `OWNER`, `ADMIN` or `MEMBER` |
+| Read one app | `GET /v1/app-registrations/<app-id>` | `OWNER`, `ADMIN` or `MEMBER` |
 | Rename it, change scopes or redirect URIs | `PATCH /v1/app-registrations/<app-id>` with `name`, `scopes`, `redirectUris` | OWNER or ADMIN of the app's organization |
 | Replace the API key | `POST /v1/app-registrations/<app-id>/rotate-key` returns `{ "apiKey", "prefix" }` | OWNER or ADMIN |
 | Switch it off | `PATCH` with `{ "isActive": false }` | OWNER or ADMIN |

@@ -33,7 +33,7 @@ You have an account with the **Developer** tab, a registered app, a recording to
 
 - **You do not see the Developer tab:** check that **Developer mode** is on in **Settings**, then reload the portal.
 - **Bluetooth is not available:** [The browser cannot use Bluetooth](../troubleshooting/bluetooth-unavailable.md).
-- **A question the pages do not answer:** ask in this repository's Discussions, in Q&A. Say what you ran and what you saw.
+- **A question the pages do not answer:** ask in this repository's Discussions, in Developers. Say what you ran and what you saw.
 
 ## Related
 
@@ -788,7 +788,7 @@ The device fleet is the organization's list of the devices its team uses. You ad
 ## Before you start
 
 - You must be an owner, an admin or a fleet manager of the organization. See [Create an organization](create-an-organization.md).
-- The device must be registered to your own account, which is the account you are signed in to. Set it up first if it is not: [Set up your first device in the portal](set-up-a-device.md). A device a colleague registered stays on their account, so that colleague adds it.
+- The device must be registered to your own account, which is the account you are signed in to. Set it up first if it is not: [Set up your first device in the portal](set-up-a-device.md). A device a colleague registered stays on their account, so that colleague adds it, and only an owner, admin or fleet manager of the organization can add devices.
 - The device must be active. A device with a transfer pending cannot be added.
 - A device can be in one fleet at a time.
 
@@ -1120,7 +1120,7 @@ If you have no general access consent yet, **Confirm** also records one in your 
 2. Select **Withdraw** on the study.
 3. Your browser asks **Withdraw from this study?** Confirm.
 
-The study leaves the list. The portal has no pause: you are either enrolled or withdrawn. Nothing new goes to the study after you withdraw. After you withdraw, the study no longer sees your recordings. You can also use **Withdraw** under **Studies** on the **Access** page; the steps are in [Control who can see your data](../../privacy/control-who-can-see-your-data.md). You can enroll again later if the study is still **RECRUITING**.
+The study leaves the list. The portal has no pause: you are either enrolled or withdrawn. Nothing new goes to the study after you withdraw. After you withdraw, the study team no longer sees your contributed recordings in its list. Copies it already downloaded stay with it. The confirmation box says "Recordings you already contributed stay with it." You can also use **Withdraw** under **Studies** on the **Access** page; the steps are in [Control who can see your data](../../privacy/control-who-can-see-your-data.md). You can enroll again later if the study is still **RECRUITING**.
 
 ## If it does not work
 
@@ -1475,7 +1475,7 @@ What each button does, in the words the box shows:
 | **Remove** | The person stops seeing your Steady data right away. You can invite them again later. |
 | **Cancel invite** | The invite code stops working, so nobody can join your circle with it. |
 | **Revoke** | The app stops reading your data right away. What it already received stays with it. For a BrilliantWear app, it asks again the next time you open it. |
-| **Withdraw** | Nothing new goes to the study. Recordings you already contributed to it stay with it. |
+| **Withdraw** | Nothing new goes to the study, and the study team no longer sees your contributed recordings in its list. Copies it already downloaded stay with it. The confirmation box says "Recordings you already contributed stay with it." |
 
 The row disappears from the list. If nothing is left, the page says **Only you** and "Nobody else can see your data."
 
@@ -1662,7 +1662,7 @@ Brilliant Sense is a small module you wear on a wrist, ankle, leg or shoe. It me
 
 ### What reaches BrilliantWear
 
-With the BrilliantWear SDK, a device connects straight to your app. In a browser, that is over Web Bluetooth. Nothing goes to the BrilliantWear cloud unless you record or share through it.
+With the BrilliantWear SDK, a device connects straight to your app. In a browser, that is over Web Bluetooth. A recording reaches the BrilliantWear cloud only if an app you use sends it there. When the BrilliantWear phone app (the hub) is connected, it also reports device health to the cloud without any recording: battery, signal, firmware version and last seen, and the phone's platform, system and app version.
 
 ### What a recording stores
 
@@ -1730,6 +1730,13 @@ Each person in an organization has a role. The ones that decide what someone can
 | **Clinician** | The studies the organization runs, and the recordings people contribute to them. |
 
 The organization's **Enterprise admin** role also reads studies. Other roles hold no extra view of your recordings that this page can state.
+
+### Your devices and phones
+
+Owners, admins and fleet managers can see the phones your organization's devices connect to: the platform, system and app version, and which devices are on each phone. They see your name only if they assigned you a device that is on that phone. They never see a phone name, an IP address or a location. Details: [Partner portal](../partners/partner-portal.md#the-phones-view).
+
+An organization's owner can also accept an offer from the maker of its devices. The maker can then read a fixed set of facts about the devices it made: serial number, type, side, size, status, firmware versions, a battery band (never the percentage) and the day of the last check-in. It cannot read recordings, sensor data or people. Members are not asked one by one. Details: [Data grants](../partners/data-grants.md#device-info-grant-facts-about-devices-you-made). These reads appear under **Who looked** on the Access page, as a person with a partly hidden email address.
+
 
 ### Your recordings
 
@@ -2046,7 +2053,7 @@ for (const device of bw.devices) {
 
 ## Result
 
-The three terminals of the local run print this. The viewer:
+The three terminals of the local run print this. The viewer prints a sample of the frames, so your timestamps and numbers differ and a run shows a few more lines:
 
 ```text
 viewer: connected
@@ -2073,8 +2080,8 @@ The values come from a simulator, not a person. On the live relay the same code 
 - **`WebSocket is not defined`.** Add the `globalThis.WebSocket ??= WebSocket` line. See [Install the SDKs](install-the-sdks.md).
 - **`no devices: is a hub connected to this session?`** The hub has to be connected to the same session ID before you ask for the list. Start the hub first.
 - **`Unexpected server response: 401`.** The token or ticket is missing, expired or already used. A ticket lasts 30 seconds and works once. Fetch a new one for every connection.
-- **The live relay closes with code 4003.** The session belongs to another person, or your app is not allowed to view it. See [Who may connect](relay-websocket.md#who-may-connect).
-- **The live relay closes with code 4004.** The session ID is not one the server issued. Create a new one; session IDs are 64 hexadecimal characters.
+- **The live relay closes with code 4003.** The session ID was not issued to this account, or your app is not allowed to view it. See [Who may connect](relay-websocket.md#who-may-connect).
+- **The live relay closes with code 4004.** The session ID is an old 32-character one. Create a new one; session IDs are 64 hexadecimal characters.
 - **Pressure frames show only x, y and z in the SDK.** The SDK 0.1.0 keeps only `x`, `y` and `z` of each frame. Read the raw frame to get the per-pad `sensors` array. See [Data formats and units](data-formats.md#pressure-frames-over-the-relay) and [`viewer-raw.mjs`](../../examples/relay/viewer-raw.mjs).
 - **You called `startScan()` or `connectDevice()` and got an `UNSUPPORTED` error.** A viewer cannot control Bluetooth through the relay. Scan and connect on the phone.
 
@@ -2264,7 +2271,8 @@ A BrilliantWear sensor reading looks different in each of the three places you m
 | You are using | A reading is | Page |
 |---|---|---|
 | `brilliantwear`, Bluetooth straight to a device | An event whose `message` holds the value, such as `message.pressure` | This page |
-| `@brilliantwear/sdk` or the relay | A frame `{ timestamp, x, y, z }`, plus `w` or `sensors` for some sensors | This page |
+| `@brilliantwear/sdk` | A frame `{ deviceId, sensorType, timestamp, x, y, z }`. It never carries `w` or per-pad `sensors` | This page |
+| The raw relay message | The same, plus `w` or `sensors` for some sensors | This page |
 | The REST API, `POST /v1/recordings/<id>/ingest` | A frame with `time`, `deviceId`, `sensorType` and the values | [Ingest recordings](ingest-recordings.md) |
 
 The three shapes are not interchangeable. Convert at the edge of your app.
@@ -2324,7 +2332,7 @@ A relay frame is smaller than the device event. For `pressure` it holds `x` and 
   "sensors": [0.250836, 0.102065, 0.319154, 0.702512, 0.899681, 0.729386, 0.348194, 0.106572] }
 ```
 
-That frame came from the hub simulator in `examples/relay`, so the numbers are simulated. `@brilliantwear/sdk` 0.1.0 keeps only `x`, `y` and `z` when it builds a frame, so the `sensors` array is dropped. Read the raw WebSocket message to get it. See [`viewer-raw.mjs`](../../examples/relay/viewer-raw.mjs).
+That frame came from the hub simulator in `examples/relay`, so the numbers are simulated. `@brilliantwear/sdk` 0.1.0 keeps only `x`, `y` and `z` when it builds a frame, so the `sensors` array and the quaternion's `w` are dropped. Read the raw WebSocket message to get it. See [`viewer-raw.mjs`](../../examples/relay/viewer-raw.mjs).
 
 Other relay frames map the device values like this:
 
@@ -2360,7 +2368,7 @@ Frames carry `timestamp` in milliseconds since 1 Jan 1970. The device sends only
 
 - A sensor rate in the device SDK is the time between samples in milliseconds, in steps of 5, from 5 up to 65530. 0 turns the sensor off. 5 ms asks for up to 200 Hz, and 20 ms asks for 50 Hz.
 - A device does not always deliver the rate you ask for. Measure what arrives, and write "up to 200 Hz" when you describe it.
-- The relay holds each stream between 20 ms and 1000 ms, so it carries at most 50 frames per second per stream.
+- The BrilliantWear phone hub sends each stream at most every 20 ms, which is 50 frames per second. The relay does not limit the rate itself, so a custom hub could send faster.
 
 ## Limits
 
@@ -2450,7 +2458,7 @@ BW.Device.Connect();                                                         // 
 ## Limits
 
 - Web Bluetooth needs a Chromium browser and a secure context. See [Get first data over Web Bluetooth](quickstart-web-bluetooth.md).
-- The package exports names for devices BrilliantWear does not sell today. Use the insole and Sense names on this page.
+- The package exports more device and sensor names than this page covers. Use the names on this page. The published 0.0.10 lists no separate Sense device type, so read `device.type` on your own Sense to see what it reports.
 - The public repository's `main` branch can be ahead of the version on npm. Where they differ, this page follows the npm version.
 
 ## Related
@@ -2485,7 +2493,7 @@ Some routes are narrower for an OAuth token.
 | `DELETE /v1/devices/<device-id>` (release a device) | Refused. Only a signed-in person releases a device |
 | Pairs: `POST /v1/devices/pairs`, `DELETE /v1/devices/pairs/<pair-id>`. Transfers: `POST`, `PATCH` and `GET` on `/v1/devices/<device-id>/transfer`, `GET /v1/devices/<device-id>/transfer/history`, `GET /v1/devices/transfers/pending`. `GET /v1/devices/hierarchy` | Refused. Signed-in people only |
 
-Other `/v1/devices` routes serve BrilliantWear's own apps and are not open to third-party apps, whatever their scopes.
+Other `/v1/devices` routes serve BrilliantWear's own apps. They are not documented or supported for third-party use.
 
 ## List and read devices
 
@@ -2499,7 +2507,7 @@ The answer is a JSON array of the devices the person owns now, newest first, at 
 | Field | Meaning |
 |---|---|
 | `id` | The device's serial number |
-| `deviceType` | `insole`, `glove`, `glasses`, `wristband`, `ankleband`, `earbuds`, `watch`, `ring`, `bodyworn` or `generic` |
+| `deviceType` | `insole`, `generic` or another value. Ignore a value you do not know |
 | `deviceSide` | `left`, `right` or `null` |
 | `placement` | Where the device is worn, or `null` |
 | `status` | `ACTIVE`, `INACTIVE`, `TRANSFERRED` or `DEREGISTERED` |
@@ -2549,7 +2557,7 @@ When a person registers a device through a third-party app, the API does not rel
 
 ## Update a device
 
-`PATCH /v1/devices/<device-id>` takes `placement` and any of the hardware fields above. `placement` accepts the registration values and also `left foot`, `right foot`, `club shaft`, `lead wrist`, `trail wrist` and `other`. `null` clears it. Send at least one field, or the answer is `400` with `Nothing to update`. Only the owner may update; anyone else gets `404`.
+`PATCH /v1/devices/<device-id>` takes `placement` and any of the hardware fields above. `placement` accepts the registration values and also `left foot`, `right foot` and `other`. `null` clears it. Send at least one field, or the answer is `400` with `Nothing to update`. Only the owner may update; anyone else gets `404`.
 
 ## Recordings and statistics
 
@@ -2796,21 +2804,8 @@ Every frame has `time` (ISO 8601 in UTC), `deviceId` and `sensorType`. A number 
 | `gameRotation`, `rotation` | `x`, `y`, `z`, `w` (a unit quaternion), optionally `heading`, `pitch`, `roll` | The quaternion is unitless. The angles are as the SDK reports them; see [Data formats and units](data-formats.md) |
 | `orientation` | `heading`, `pitch`, `roll` | As the SDK reports them; see [Data formats and units](data-formats.md) |
 | `barometer`, `stepCounter` | `x` | See [Data formats and units](data-formats.md) |
-| `heartRate` | `x` | Beats per minute |
-| `rrInterval` | `x` | Milliseconds |
-| `spo2` | `x` | Percent |
-| `ambientLight` | `x` | Lux |
-| `skinTemperature` | `x` | Degrees Celsius |
-| `respirationRate` | `x` | Breaths per minute |
-| `gaze` | `x`, `y` | Normalized screen coordinates |
-| `pupilDiameter` | `x`, and `y` for a second eye | Millimeters |
-| `steps` | `x` | Steps in the minute that starts at `time`. Accepted from 0 to 1000 |
-| `vmc` | `x` | Activity counts in that minute, unitless. Accepted from 0 to 65535 |
-| `ambientLightLevel` | `x` | A level: 0 unknown, 1 very dark, 2 dark, 3 light, 4 very light. Whole numbers 0 to 4 |
-| `battery` | `x` percent from 0 to 100, `y` charging (0 or 1), `z` plugged in (0 or 1) | Percent |
-| `compassHeading` | `heading` from 0 to 360, `x` the compass status | Degrees |
 
-The motion units are the ones BrilliantWear's sensor catalogue states for the same sensors, and the API does not check them. Record the units you send in `sensorConfig.units`. A value outside a range in the table makes the frame `invalid`.
+The motion units are the ones BrilliantWear's sensor catalogue states for the same sensors, and the API does not check them. The API accepts further sensor types for devices that are not sold today. They are not documented here. Record the units you send in `sensorConfig.units`. A value outside a range in the table makes the frame `invalid`.
 
 ```json
 { "time": "2026-12-14T09:30:01.234Z", "deviceId": "BS-A1B2C3D4", "sensorType": "rotation", "x": 0.1, "y": 0.2, "z": 0.3, "w": 0.9, "heading": 45.0, "pitch": 10.0, "roll": -5.0 }
@@ -2837,13 +2832,13 @@ The optional sums and centers are `scaledSum`, `normalizedSum`, `centerX`, `cent
 
 ### Events
 
-An event frame has `data`, an object, instead of numbers. The `sensorType` is one of `activity`, `stepDetector`, `tapDetector`, `deviceOrientation`, `blink`, `cognitiveLoad`, `fatigue`, `sleepStage` or `activitySession`.
+An event frame has `data`, an object, instead of numbers. The `sensorType` is one of `activity`, `stepDetector`, `tapDetector` or `deviceOrientation`.
 
 ```json
 { "time": "2026-12-14T09:30:02.100Z", "deviceId": "BS-A1B2C3D4", "sensorType": "activity", "data": { "walking": true, "still": false } }
 ```
 
-Only `activitySession` has a checked `data`: `kind` is `walk`, `run`, `workout`, `sleep` or `restfulSleep`; `durationMin` is a number from 0 to 10,080 (minutes); `endTime` (ISO 8601) and `source` (up to 40 characters) are optional. Other keys pass through.
+The API does not check what is inside `data`.
 
 ### How a frame's time is treated
 
@@ -2851,7 +2846,7 @@ A frame inside the window from 30 seconds before the recording's `startedAt` (or
 
 ## Offline sync
 
-A device that records without a connection can upload later in batches. Create the recording with the real `startedAt`, keep each batch with a stable `idempotencyKey` stored beside it, and send it to `POST /v1/recordings/<recording-id>/sync`. That route takes the same body and gives the same answers as `/ingest`. Batches may arrive in any order, because reads sort by time. After a dropped connection, resend the same batch with the same key: the answer is `already_processed` or `ingested`, never two copies. `GET /v1/recordings/<recording-id>/sync` lists the uploads for progress tracking.
+A device that records without a connection can upload later in batches. Create the recording with the real `startedAt`, keep each batch with a stable `idempotencyKey` stored beside it, and send it to `POST /v1/recordings/<recording-id>/sync`. That route takes the same body and gives the same answers as `/ingest`. Batches may arrive in any order, because reads sort by time. After a dropped connection, resend the same batch with the same key: the answer is `already_processed` or `ingested`, never two copies, unless the storage quota is full (`402`) or the recording has closed (`409`), which are checked first. `GET /v1/recordings/<recording-id>/sync` lists the uploads for progress tracking.
 
 ## Close a recording
 
@@ -3032,7 +3027,7 @@ npm view brilliantwear@0.0.10 license
 
 ## Source repository
 
-The device SDK's public repository, `brilliantsole/BrilliantWear-JavaScript-SDK`, says in its README that the source is available under the Business Source Licence 1.1 starting with version 0.1.0 of the device SDK, which npm does not carry yet. Releases before 0.1.0 remain MIT, and the repository's `examples` folder remains MIT. Each version converts to the GNU General Public License, version 2 or later, four years after it is published.
+The device SDK's public repository, `brilliantsole/BrilliantWear-JavaScript-SDK`, says in its README that the source is available under the Business Source Licence 1.1 starting with version 0.1.0 of the device SDK, which no version on npm carries as of 14 Dec 2026. Releases before 0.1.0 remain MIT, and the repository's `examples` folder remains MIT. Each version converts to the GNU General Public License, version 2 or later, four years after it is published.
 
 Under that licence you can use, modify and ship the code:
 
@@ -3229,13 +3224,13 @@ On 14 Dec 2026 the two mock paths were walked from a fresh clone with the publis
 |---|---|---|
 | Relay, local mock | About 3 minutes | `git clone`, `npm install`, three commands |
 | Web Bluetooth | About 5 minutes with a device in hand | Pairing in the browser's device chooser |
-| REST API, local mock | About 5 minutes | `npm install`, start the mock, run one example |
+| REST API, local mock | About 5 minutes | Start the mock, run one example |
 | REST API, live | Not minutes: an account, an organization, an app registration, then the wearer's consent | Consent is by design a step the wearer takes |
 
 ## Limits
 
 - Web Bluetooth works in Chromium browsers (Chrome, Edge and others based on Chromium) on desktop and Android, from `https://` or `http://localhost`. Safari and Firefox do not support it, and neither does any browser on iOS.
-- Direct Bluetooth streams up to 200 Hz from a device that supports it. The relay carries at most 50 frames per second per stream.
+- Direct Bluetooth streams up to 200 Hz from a device that supports it. The BrilliantWear phone hub sends at most 50 frames per second per stream into the relay.
 - The relay streams a person's own devices to their own sign-in. An app that a person has only approved cannot attach as a viewer. See [Relay WebSocket reference](relay-websocket.md#who-may-connect).
 - The device SDK and the relay client are different packages with different data shapes. See [Data formats and units](data-formats.md).
 
@@ -3549,8 +3544,8 @@ You have three things:
 
 | Task | Call | Who may do it |
 |---|---|---|
-| List the organization's apps | `GET /v1/app-registrations?orgId=<org-id>` | Any member |
-| Read one app | `GET /v1/app-registrations/<app-id>` | Any member |
+| List the organization's apps | `GET /v1/app-registrations?orgId=<org-id>` | `OWNER`, `ADMIN` or `MEMBER` |
+| Read one app | `GET /v1/app-registrations/<app-id>` | `OWNER`, `ADMIN` or `MEMBER` |
 | Rename it, change scopes or redirect URIs | `PATCH /v1/app-registrations/<app-id>` with `name`, `scopes`, `redirectUris` | OWNER or ADMIN of the app's organization |
 | Replace the API key | `POST /v1/app-registrations/<app-id>/rotate-key` returns `{ "apiKey", "prefix" }` | OWNER or ADMIN |
 | Switch it off | `PATCH` with `{ "isActive": false }` | OWNER or ADMIN |
@@ -3599,7 +3594,7 @@ Authorization: Bearer <access-token>
 { "sessionId": "<64 hexadecimal characters>" }
 ```
 
-A session ID proves who it was issued to. Another account cannot use it. The server stores nothing about it, so it survives restarts. An ID the server did not issue to you is refused with close code 4003 or 4004.
+A session ID proves who it was issued to. Another account cannot use it. The server stores nothing about it, so it survives restarts. An ID that was not issued to you is refused with close code 4003. Code 4004 is for an old 32-character ID.
 
 ## Connect
 
@@ -3667,7 +3662,7 @@ Sensor types a hub can stream over the relay: `acceleration`, `gravity`, `linear
 
 | Limit | Value |
 |---|---|
-| Frame rate per stream | One frame every 20 ms at the fastest: 50 frames per second |
+| Frame rate per stream | The BrilliantWear phone hub sends one frame every 20 ms at the fastest: 50 frames per second. The relay itself sets no rate limit |
 | Hub frame size | 256 KB, else close 1009 |
 | Viewer message size | 4 KB, else close 1009 |
 | Viewer messages | 50 a second, burst 100; dropped past that; close 4008 after 200 drops in 10 seconds |
@@ -3689,7 +3684,7 @@ Close codes are the part a client can trust. A viewer can send a fake `error` fr
 | 1013 | The viewer was too slow | Read faster or subscribe to fewer streams |
 | 4001 | Access was revoked | Sign in again |
 | 4003 | Not this person's session, or this client may not join | Check the role and who the session belongs to. Do not retry |
-| 4004 | No such session | Create a new session |
+| 4004 | An old 32-character session ID | Create a new session |
 | 4008 | Too many messages | Slow down |
 | 4009 | Too many viewers, hubs or connections | Close one, then retry |
 | 4010 | A newer hub replaced this one | Stop. Do not retry |
@@ -4048,7 +4043,7 @@ tampered -> HTTP 401
 The receiver printed:
 
 ```text
-receiver on http://127.0.0.1:8788/webhook
+receiver on http://127.0.0.1:8790/webhook
 RECORDING_UPDATED c-demo-delivery-1 -> 200 handled RECORDING_UPDATED
 RECORDING_UPDATED c-demo-delivery-1 -> 401 bad signature
 ```
@@ -4125,7 +4120,7 @@ If you need to catch up after an outage, read the recordings you are allowed to 
 
 | Call | Does |
 |---|---|
-| `GET /v1/webhooks?appId=<app-id>` | Lists the app's webhooks. Any member of the organization. The secret is never returned |
+| `GET /v1/webhooks?appId=<app-id>` | Lists the app's webhooks. `OWNER`, `ADMIN` or `MEMBER` of the organization. The secret is never returned |
 | `PATCH /v1/webhooks/<webhook-id>` | Changes `url`, `events` or `isActive`. OWNER or ADMIN |
 | `DELETE /v1/webhooks/<webhook-id>` | Deactivates the webhook and answers `204`. OWNER or ADMIN |
 
@@ -4164,7 +4159,7 @@ Audience: build, run, ai | Product: platform | Last verified: 2026-12-14 cloud_a
 
 # Branded apps
 
-A hardware partner has a brand: a display name, a key colour, an optional logo, and an ordered list of BrilliantWear apps its customers see. A brand can only narrow the public catalog: it lists apps the registry has released, never more. Anyone can read a live brand without signing in. Your owners and admins edit it. BrilliantWear creates the brand and sets it live.
+A hardware partner has a brand: a display name, a key colour, an optional logo, and an ordered list of BrilliantWear apps its customers see. A brand can only narrow the public catalog: it lists apps the registry has released, plus any app BrilliantWear has offered to your brand. Anyone can read a live brand without signing in. Your owners and admins edit it. BrilliantWear creates the brand and sets it live.
 
 The examples use an invented brand called "Acme Wearables" with the id `acme-wearables`. Request and response shapes come from the API source and were not run against the live API from this page. Base URL: `https://api.brilliantwear.com`.
 
@@ -4181,7 +4176,7 @@ A brand has these fields.
 | `poweredByBrilliantWear` | `true` or `false`. Only BrilliantWear can turn the credit off. |
 | `status` | `draft` or `active`. A draft brand is `404` to the public. |
 | `requiredTargets` | An array. BrilliantWear sets it. It is empty unless BrilliantWear changes it, and you cannot edit it. |
-| `apps` | The ordered list of app slugs, limited to apps still released. |
+| `apps` | The ordered list of app slugs, limited to released registry apps and any app BrilliantWear has offered to your brand. |
 | `updatedAt` | ISO 8601 time of the last change. |
 
 The brand owner's organization id is never in a public answer.
@@ -4246,7 +4241,7 @@ Rules:
 
 - The array is the whole list and its order is the display order. An empty array empties the catalog.
 - At most 200 apps. No repeats.
-- Each slug must be a released registry app. Otherwise `400`, naming the first slugs that are not.
+- Each slug must be a released registry app or an app BrilliantWear has offered to your brand. Otherwise `400`, naming the first slugs that are not.
 - If the registry later retires an app, it disappears from your brand on the next read. Your saved list is not rewritten.
 - Brand and catalog writes take turns. Two writers on one brand never interleave.
 
@@ -4305,7 +4300,7 @@ The same answer as the registry, cut to your brand's apps in your brand's order.
 
 | Status | Meaning |
 |---|---|
-| `400` | Validation failed: bad colour or logo, a slug that is not released, a repeat, more than 200, nothing to change. |
+| `400` | Validation failed: bad colour or logo, a slug that is neither released nor offered to your brand, a repeat, more than 200, nothing to change. |
 | `401` | Not signed in, or a token that was sent is bad. |
 | `403` | Not an accepted owner or admin, an app token or key was used, or the change is BrilliantWear's to make. |
 | `404` | Unknown brand, draft brand to a stranger, or closed owner. |
@@ -4529,7 +4524,7 @@ The customer stays in control:
 
 Needs an accepted `OWNER` or `ADMIN` of a hardware partner organization that owns a brand, with two-step sign-in.
 
-1. Call `POST /v1/fleet/partners/<partner-org-id>/customers` with `{ "name": "<customer name>", "ownerEmail": "<address>", "complianceProfile": "STANDARD", "status": "TRIAL" }` and a step-up token. `complianceProfile` is `STANDARD` or `HIPAA`. `status` is `TRIAL` or `ACTIVE`.
+1. Call `POST /v1/fleet/partners/<partner-org-id>/customers` with `{ "name": "<customer name>", "ownerEmail": "<address>", "status": "TRIAL" }` and a step-up token. `status` is `TRIAL` or `ACTIVE`. The fleet gets the `STANDARD` compliance profile unless BrilliantWear has agreed another with you.
 2. The API creates an enterprise organization and a fleet linked to you, with no owner, and emails the first owner an invitation that lasts 7 days. You join nothing.
 3. The first owner accepts. They become the owner of the fleet and of the organization.
 
@@ -4580,12 +4575,10 @@ An owner can ask people in a unit to share sessions, and optionally raw data, wi
 3. With `data.read` you see, per person, only whether they are sharing. A per-person tally of "no" versus "not answered yet" is shown only when the group is at least the fleet's minimum group size (10 unless set higher, never below 5).
 4. Sessions you can read are only those recorded after the person's yes, on devices enrolled in this fleet.
 
-A fleet with a `CJIS` or `ITAR_EAR` compliance profile has this feature off.
-
 ## What the console never shows
 
 - A sensor value or a recording, except by an explicit export of a session the wearer agreed to share raw (step-up, audit-logged).
-- For a wearable: pairing, last check-in (to the hour), battery as a band.
+- For a wearable, anything beyond pairing, last check-in (to the hour) and a battery band.
 - Who said no. The console sees counts of "no" only when a group is above the minimum group size, and never a name.
 - To a partner: people, devices, wearer data, audit or analytics.
 - To BrilliantWear staff: anything inside a fleet without an approved support grant.
@@ -4657,8 +4650,8 @@ An invite carries one of two roles. Pending invites hold no role until they are 
 
 | Role | What it can do |
 |---|---|
-| `OWNER` | Everything an admin can do, plus change other members' roles, delete the organization (only after every other member is removed), accept the organization's terms, and accept a partner's device-fact offer. An owner cannot be invited, removed or have their role changed. |
-| `ADMIN` | Rename the organization, invite and remove members, edit the brand and its app list, register and manage apps, offer device-fact grants (partners), end a grant. |
+| `OWNER` | Everything an admin can do, plus delete the organization (only after every other member is removed), accept the organization's terms, and accept a partner's device-fact offer. An owner cannot be invited, removed or have their role changed. |
+| `ADMIN` | Rename the organization, invite and remove members, change members' roles (not the owner's or their own), edit the brand and its app list, register and manage apps, offer device-fact grants (partners), end a grant. |
 | `MEMBER` | See the organization and its member list. The portal shows this as "viewer" in team pages. |
 
 A few more roles exist for narrower jobs. `FLEET_MANAGER` can view and assign devices in the organization's device list and see its phones view. `APP_OWNER` and `APP_COLLABORATOR` belong to a registered app. BrilliantWear sets these roles; the invite route accepts only `ADMIN` and `MEMBER`.
@@ -4677,7 +4670,7 @@ Every grant, offer and read is written to an audit log before an answer is retur
 
 ### What is on for your organization
 
-Areas of the platform are switched per organization. Without a switch an area is on. The partner area (`/v1/brands`, `/v1/partners`), the Fleet console and the developer MCP server can each be switched off for an organization by BrilliantWear. A signed-in request to a switched-off area answers `403` with code `MODULE_OFF`. To see what is on for the organization you are acting as, call `GET /v1/modules`; send `X-Org-Id` to choose the organization.
+Areas of the platform are switched per organization. Without a switch an area is on. The partner area (`/v1/brands`, `/v1/partners`), the Fleet console and the developer MCP server can each be switched off for an organization by BrilliantWear. A signed-in request to a switched-off area answers `403` with code `MODULE_OFF`. Switches apply only where BrilliantWear has turned them on. Ask your BrilliantWear contact which areas are on for your organization.
 
 A brand is public only after BrilliantWear sets it active, and a customer fleet exists only after it is created for the customer. Where a page says "available to organizations BrilliantWear has set up", ask your BrilliantWear contact whether yours is.
 
@@ -4690,7 +4683,7 @@ A brand is public only after BrilliantWear sets it active, and a customer fleet 
 
 ## Limits
 
-- Brand reads and writes accept user sessions only. App tokens and API keys are refused on every write.
+- Brand writes, the picker and `GET /v1/brands/managed` accept signed-in users only. App tokens and API keys are refused on every write. Reads of a live brand need no sign-in.
 - There is no platform-administrator pass on device-fact or developer-data reads. BrilliantWear staff are held to the same rules.
 - Money, plans and prices are not self-serve and are not covered here.
 - A partner organization and its brand are created by BrilliantWear. A brand goes live only when BrilliantWear sets it active.
@@ -4762,7 +4755,7 @@ Every request below is shown with placeholders. The shapes come from the API sou
    GET /v1/registry/apps
    ```
 
-   Each app in `apps` has a `slug`. Only released apps appear. Choose the slugs you want and their order.
+   Each app in `apps` has a `slug`. Only released apps appear here. Choose the slugs you want and their order.
 
 7. **Set your brand's app list.**
 
@@ -4802,7 +4795,7 @@ To change the name, colour or logo, see [Branded apps](branded-apps.md#edit-the-
 - **`401` on any call.** The access token expired (15 minutes) or was not sent. Sign in again or refresh.
 - **`401` on login.** Wrong address or password, or the two-step code is missing or wrong. Login is limited to 60 attempts per 10 minutes per client address.
 - **`403` on step 7.** You are not an accepted owner or admin of the organization that owns the brand, you used an API key or app token (writes need a signed-in user), or the partner area is switched off for your organization (`MODULE_OFF`).
-- **`400` on step 7.** One or more slugs are not released apps, a slug repeats, or there are more than 200. The message names the first slugs that failed.
+- **`400` on step 7.** One or more slugs are neither released apps nor offered to your brand, a slug repeats, or there are more than 200. The message names the first slugs that failed.
 - **`404` on `GET /v1/brands/<brand-id>` without a token.** Your brand is still a draft. Send your token to read it.
 - **Empty list in step 5.** Your invite is still pending, or BrilliantWear has not created your brand.
 
@@ -4867,7 +4860,7 @@ Two views exist. They answer different questions.
 
 The device list holds devices an accepted member has put into the organization.
 
-1. The person who owns the device calls `POST /v1/organizations/<org-id>/fleet` with `{ "deviceId": "<serial>" }`. Only a device's current owner can add it. A device that belongs to someone else, that nobody owns, or that does not exist all answer `403`, so a serial cannot be probed.
+1. The person who owns the device calls `POST /v1/organizations/<org-id>/fleet` with `{ "deviceId": "<serial>" }`. They must be an accepted `OWNER`, `ADMIN` or `FLEET_MANAGER` of the organization, and only a device's current owner can add it. A device that belongs to someone else, that nobody owns, or that does not exist all answer `403`, so a serial cannot be probed.
 2. `OWNER`, `ADMIN` or `FLEET_MANAGER` assigns it to an accepted member with `POST /v1/organizations/<org-id>/fleet/<device-id>/assign` and `{ "toUserId": "<user id or email>" }`.
 3. `POST .../return` returns it. `DELETE /v1/organizations/<org-id>/fleet/<device-id>` removes it, for `OWNER` or `ADMIN`, after it is returned.
 
@@ -4901,7 +4894,7 @@ Nothing in the portal's device or phones views includes sensor samples or record
 
 ## Modules
 
-`GET /v1/modules` returns `{ "gates": true, "modules": [{ "id": "...", "title": "...", "on": true }] }` for the acting organization. A module that is off answers its routes with `403` and code `MODULE_OFF`, and the portal hides its pages. The modules a partner meets are "Partner platform" (`/v1/brands`, `/v1/partners`), "Fleet console" and "Developer MCP server". BrilliantWear switches modules; you cannot switch your own.
+Areas of the platform can be switched off for an organization. A switched-off area answers its routes with `403` and code `MODULE_OFF`, and the portal hides its pages. Switches apply only where BrilliantWear has turned them on, so ask your BrilliantWear contact which areas are on for your organization. The modules a partner meets are "Partner platform" (`/v1/brands`, `/v1/partners`), "Fleet console" and "Developer MCP server". BrilliantWear switches modules; you cannot switch your own.
 
 ## Limits
 
@@ -5428,7 +5421,7 @@ Tienes una cuenta con la pestaña **Desarrollador**, una app registrada, una gra
 
 - **No ves la pestaña Desarrollador:** comprueba que el **Modo desarrollador** esté activado en **Configuración** y vuelve a cargar el portal.
 - **Bluetooth no está disponible:** [The browser cannot use Bluetooth](../../troubleshooting/bluetooth-unavailable.md).
-- **Una pregunta que las páginas no responden:** pregunta en las Discussions de este repositorio, en Q&A. Di qué ejecutaste y qué viste.
+- **Una pregunta que las páginas no responden:** pregunta en las Discussions de este repositorio, en Developers. Di qué ejecutaste y qué viste.
 
 ## Relacionado
 
@@ -5610,7 +5603,7 @@ Audience: build, ai | Product: platform | Last verified: 2026-12-14 portal@4161f
 
 - **看不到「開發者」分頁：** 請確認**設定**中的**開發者模式**已開啟，然後重新載入入口網站。
 - **藍牙無法使用：** [The browser cannot use Bluetooth](../../troubleshooting/bluetooth-unavailable.md)。
-- **頁面沒有回答的問題：** 請到本儲存庫的 Discussions 的 Q&A 提問。請說明你執行了什麼，以及你看到什麼。
+- **頁面沒有回答的問題：** 請到本儲存庫的 Discussions 的 Developers 分類提問。請說明你執行了什麼，以及你看到什麼。
 
 ## 相關頁面
 

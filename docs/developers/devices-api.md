@@ -31,7 +31,7 @@ Some routes are narrower for an OAuth token.
 | `DELETE /v1/devices/<device-id>` (release a device) | Refused. Only a signed-in person releases a device |
 | Pairs: `POST /v1/devices/pairs`, `DELETE /v1/devices/pairs/<pair-id>`. Transfers: `POST`, `PATCH` and `GET` on `/v1/devices/<device-id>/transfer`, `GET /v1/devices/<device-id>/transfer/history`, `GET /v1/devices/transfers/pending`. `GET /v1/devices/hierarchy` | Refused. Signed-in people only |
 
-Other `/v1/devices` routes serve BrilliantWear's own apps and are not open to third-party apps, whatever their scopes.
+Other `/v1/devices` routes serve BrilliantWear's own apps. They are not documented or supported for third-party use.
 
 ## List and read devices
 
@@ -45,7 +45,7 @@ The answer is a JSON array of the devices the person owns now, newest first, at 
 | Field | Meaning |
 |---|---|
 | `id` | The device's serial number |
-| `deviceType` | `insole`, `glove`, `glasses`, `wristband`, `ankleband`, `earbuds`, `watch`, `ring`, `bodyworn` or `generic` |
+| `deviceType` | `insole`, `generic` or another value. Ignore a value you do not know |
 | `deviceSide` | `left`, `right` or `null` |
 | `placement` | Where the device is worn, or `null` |
 | `status` | `ACTIVE`, `INACTIVE`, `TRANSFERRED` or `DEREGISTERED` |
@@ -95,7 +95,7 @@ When a person registers a device through a third-party app, the API does not rel
 
 ## Update a device
 
-`PATCH /v1/devices/<device-id>` takes `placement` and any of the hardware fields above. `placement` accepts the registration values and also `left foot`, `right foot`, `club shaft`, `lead wrist`, `trail wrist` and `other`. `null` clears it. Send at least one field, or the answer is `400` with `Nothing to update`. Only the owner may update; anyone else gets `404`.
+`PATCH /v1/devices/<device-id>` takes `placement` and any of the hardware fields above. `placement` accepts the registration values and also `left foot`, `right foot` and `other`. `null` clears it. Send at least one field, or the answer is `400` with `Nothing to update`. Only the owner may update; anyone else gets `404`.
 
 ## Recordings and statistics
 

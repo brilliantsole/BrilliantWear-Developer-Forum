@@ -34,7 +34,7 @@
           const device = await BW.Device.Connect();
           if (!device) return say("No device connected.");
 
-          const latest = { name: device.name, battery: undefined, pressure: undefined, orientation: undefined };
+          const latest = { name: device.name, battery: device.batteryLevel, pressure: undefined, orientation: undefined };
           const show = () => say(JSON.stringify(latest, null, 2));
 
           device.addEventListener("batteryLevel", ({ message }) => { latest.battery = message.batteryLevel; show(); });

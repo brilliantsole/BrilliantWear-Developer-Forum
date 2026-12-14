@@ -44,7 +44,7 @@ What each button does, in the words the box shows:
 | **Remove** | The person stops seeing your Steady data right away. You can invite them again later. |
 | **Cancel invite** | The invite code stops working, so nobody can join your circle with it. |
 | **Revoke** | The app stops reading your data right away. What it already received stays with it. For a BrilliantWear app, it asks again the next time you open it. |
-| **Withdraw** | Nothing new goes to the study. Recordings you already contributed to it stay with it. |
+| **Withdraw** | Nothing new goes to the study, and the study team no longer sees your contributed recordings in its list. Copies it already downloaded stay with it. The confirmation box says "Recordings you already contributed stay with it." |
 
 The row disappears from the list. If nothing is left, the page says **Only you** and "Nobody else can see your data."
 

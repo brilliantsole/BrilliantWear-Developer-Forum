@@ -39,7 +39,7 @@ related:
 
 - **看不到「開發者」分頁：** 請確認**設定**中的**開發者模式**已開啟，然後重新載入入口網站。
 - **藍牙無法使用：** [The browser cannot use Bluetooth](../../troubleshooting/bluetooth-unavailable.md)。
-- **頁面沒有回答的問題：** 請到本儲存庫的 Discussions 的 Q&A 提問。請說明你執行了什麼，以及你看到什麼。
+- **頁面沒有回答的問題：** 請到本儲存庫的 Discussions 的 Developers 分類提問。請說明你執行了什麼，以及你看到什麼。
 
 ## 相關頁面
 

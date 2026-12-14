@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // Verify a BrilliantWear webhook signature. Node 18+, no dependencies.
 //   node examples/webhook-verify.mjs           self-test: signs a sample delivery and verifies it (no network)
-//   node examples/webhook-verify.mjs --serve   serve a receiver on http://127.0.0.1:8788/webhook (Ctrl+C to stop)
+//   node examples/webhook-verify.mjs --serve   serve a receiver on http://127.0.0.1:8790/webhook (Ctrl+C to stop)
 //   node examples/webhook-verify.mjs --send    post a signed and a tampered sample to that receiver
 // The secret is WEBHOOK_SECRET (the value POST /v1/webhooks returned once). The default below is a demo value.
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { createServer } from 'node:http';
 
 const secret = process.env.WEBHOOK_SECRET || 'demo-secret-not-for-real-use';
-const PORT = 8788;
+const PORT = 8790;
 
 /** What the API sends in X-BW-Signature: "sha256=" + hex(HMAC-SHA256(secret, raw request body)). */
 export function sign(rawBody, key) {

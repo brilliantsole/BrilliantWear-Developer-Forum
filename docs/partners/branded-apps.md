@@ -13,7 +13,7 @@ related:
 
 # Branded apps
 
-A hardware partner has a brand: a display name, a key colour, an optional logo, and an ordered list of BrilliantWear apps its customers see. A brand can only narrow the public catalog: it lists apps the registry has released, never more. Anyone can read a live brand without signing in. Your owners and admins edit it. BrilliantWear creates the brand and sets it live.
+A hardware partner has a brand: a display name, a key colour, an optional logo, and an ordered list of BrilliantWear apps its customers see. A brand can only narrow the public catalog: it lists apps the registry has released, plus any app BrilliantWear has offered to your brand. Anyone can read a live brand without signing in. Your owners and admins edit it. BrilliantWear creates the brand and sets it live.
 
 The examples use an invented brand called "Acme Wearables" with the id `acme-wearables`. Request and response shapes come from the API source and were not run against the live API from this page. Base URL: `https://api.brilliantwear.com`.
 
@@ -30,7 +30,7 @@ A brand has these fields.
 | `poweredByBrilliantWear` | `true` or `false`. Only BrilliantWear can turn the credit off. |
 | `status` | `draft` or `active`. A draft brand is `404` to the public. |
 | `requiredTargets` | An array. BrilliantWear sets it. It is empty unless BrilliantWear changes it, and you cannot edit it. |
-| `apps` | The ordered list of app slugs, limited to apps still released. |
+| `apps` | The ordered list of app slugs, limited to released registry apps and any app BrilliantWear has offered to your brand. |
 | `updatedAt` | ISO 8601 time of the last change. |
 
 The brand owner's organization id is never in a public answer.
@@ -95,7 +95,7 @@ Rules:
 
 - The array is the whole list and its order is the display order. An empty array empties the catalog.
 - At most 200 apps. No repeats.
-- Each slug must be a released registry app. Otherwise `400`, naming the first slugs that are not.
+- Each slug must be a released registry app or an app BrilliantWear has offered to your brand. Otherwise `400`, naming the first slugs that are not.
 - If the registry later retires an app, it disappears from your brand on the next read. Your saved list is not rewritten.
 - Brand and catalog writes take turns. Two writers on one brand never interleave.
 
@@ -154,7 +154,7 @@ The same answer as the registry, cut to your brand's apps in your brand's order.
 
 | Status | Meaning |
 |---|---|
-| `400` | Validation failed: bad colour or logo, a slug that is not released, a repeat, more than 200, nothing to change. |
+| `400` | Validation failed: bad colour or logo, a slug that is neither released nor offered to your brand, a repeat, more than 200, nothing to change. |
 | `401` | Not signed in, or a token that was sent is bad. |
 | `403` | Not an accepted owner or admin, an app token or key was used, or the change is BrilliantWear's to make. |
 | `404` | Unknown brand, draft brand to a stranger, or closed owner. |

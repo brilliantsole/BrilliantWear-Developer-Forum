@@ -100,21 +100,8 @@ Every frame has `time` (ISO 8601 in UTC), `deviceId` and `sensorType`. A number 
 | `gameRotation`, `rotation` | `x`, `y`, `z`, `w` (a unit quaternion), optionally `heading`, `pitch`, `roll` | The quaternion is unitless. The angles are as the SDK reports them; see [Data formats and units](data-formats.md) |
 | `orientation` | `heading`, `pitch`, `roll` | As the SDK reports them; see [Data formats and units](data-formats.md) |
 | `barometer`, `stepCounter` | `x` | See [Data formats and units](data-formats.md) |
-| `heartRate` | `x` | Beats per minute |
-| `rrInterval` | `x` | Milliseconds |
-| `spo2` | `x` | Percent |
-| `ambientLight` | `x` | Lux |
-| `skinTemperature` | `x` | Degrees Celsius |
-| `respirationRate` | `x` | Breaths per minute |
-| `gaze` | `x`, `y` | Normalized screen coordinates |
-| `pupilDiameter` | `x`, and `y` for a second eye | Millimeters |
-| `steps` | `x` | Steps in the minute that starts at `time`. Accepted from 0 to 1000 |
-| `vmc` | `x` | Activity counts in that minute, unitless. Accepted from 0 to 65535 |
-| `ambientLightLevel` | `x` | A level: 0 unknown, 1 very dark, 2 dark, 3 light, 4 very light. Whole numbers 0 to 4 |
-| `battery` | `x` percent from 0 to 100, `y` charging (0 or 1), `z` plugged in (0 or 1) | Percent |
-| `compassHeading` | `heading` from 0 to 360, `x` the compass status | Degrees |
 
-The motion units are the ones BrilliantWear's sensor catalogue states for the same sensors, and the API does not check them. Record the units you send in `sensorConfig.units`. A value outside a range in the table makes the frame `invalid`.
+The motion units are the ones BrilliantWear's sensor catalogue states for the same sensors, and the API does not check them. The API accepts further sensor types for devices that are not sold today. They are not documented here. Record the units you send in `sensorConfig.units`. A value outside a range in the table makes the frame `invalid`.
 
 ```json
 { "time": "2026-12-14T09:30:01.234Z", "deviceId": "BS-A1B2C3D4", "sensorType": "rotation", "x": 0.1, "y": 0.2, "z": 0.3, "w": 0.9, "heading": 45.0, "pitch": 10.0, "roll": -5.0 }
@@ -141,13 +128,13 @@ The optional sums and centers are `scaledSum`, `normalizedSum`, `centerX`, `cent
 
 ### Events
 
-An event frame has `data`, an object, instead of numbers. The `sensorType` is one of `activity`, `stepDetector`, `tapDetector`, `deviceOrientation`, `blink`, `cognitiveLoad`, `fatigue`, `sleepStage` or `activitySession`.
+An event frame has `data`, an object, instead of numbers. The `sensorType` is one of `activity`, `stepDetector`, `tapDetector` or `deviceOrientation`.
 
 ```json
 { "time": "2026-12-14T09:30:02.100Z", "deviceId": "BS-A1B2C3D4", "sensorType": "activity", "data": { "walking": true, "still": false } }
 ```
 
-Only `activitySession` has a checked `data`: `kind` is `walk`, `run`, `workout`, `sleep` or `restfulSleep`; `durationMin` is a number from 0 to 10,080 (minutes); `endTime` (ISO 8601) and `source` (up to 40 characters) are optional. Other keys pass through.
+The API does not check what is inside `data`.
 
 ### How a frame's time is treated
 
@@ -155,7 +142,7 @@ A frame inside the window from 30 seconds before the recording's `startedAt` (or
 
 ## Offline sync
 
-A device that records without a connection can upload later in batches. Create the recording with the real `startedAt`, keep each batch with a stable `idempotencyKey` stored beside it, and send it to `POST /v1/recordings/<recording-id>/sync`. That route takes the same body and gives the same answers as `/ingest`. Batches may arrive in any order, because reads sort by time. After a dropped connection, resend the same batch with the same key: the answer is `already_processed` or `ingested`, never two copies. `GET /v1/recordings/<recording-id>/sync` lists the uploads for progress tracking.
+A device that records without a connection can upload later in batches. Create the recording with the real `startedAt`, keep each batch with a stable `idempotencyKey` stored beside it, and send it to `POST /v1/recordings/<recording-id>/sync`. That route takes the same body and gives the same answers as `/ingest`. Batches may arrive in any order, because reads sort by time. After a dropped connection, resend the same batch with the same key: the answer is `already_processed` or `ingested`, never two copies, unless the storage quota is full (`402`) or the recording has closed (`409`), which are checked first. `GET /v1/recordings/<recording-id>/sync` lists the uploads for progress tracking.
 
 ## Close a recording
 

@@ -64,7 +64,7 @@ Every request below is shown with placeholders. The shapes come from the API sou
    GET /v1/registry/apps
    ```
 
-   Each app in `apps` has a `slug`. Only released apps appear. Choose the slugs you want and their order.
+   Each app in `apps` has a `slug`. Only released apps appear here. Choose the slugs you want and their order.
 
 7. **Set your brand's app list.**
 
@@ -104,7 +104,7 @@ To change the name, colour or logo, see [Branded apps](branded-apps.md#edit-the-
 - **`401` on any call.** The access token expired (15 minutes) or was not sent. Sign in again or refresh.
 - **`401` on login.** Wrong address or password, or the two-step code is missing or wrong. Login is limited to 60 attempts per 10 minutes per client address.
 - **`403` on step 7.** You are not an accepted owner or admin of the organization that owns the brand, you used an API key or app token (writes need a signed-in user), or the partner area is switched off for your organization (`MODULE_OFF`).
-- **`400` on step 7.** One or more slugs are not released apps, a slug repeats, or there are more than 200. The message names the first slugs that failed.
+- **`400` on step 7.** One or more slugs are neither released apps nor offered to your brand, a slug repeats, or there are more than 200. The message names the first slugs that failed.
 - **`404` on `GET /v1/brands/<brand-id>` without a token.** Your brand is still a draft. Send your token to read it.
 - **Empty list in step 5.** Your invite is still pending, or BrilliantWear has not created your brand.
 

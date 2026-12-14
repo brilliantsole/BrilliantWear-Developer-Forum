@@ -39,7 +39,7 @@ Tienes una cuenta con la pestaña **Desarrollador**, una app registrada, una gra
 
 - **No ves la pestaña Desarrollador:** comprueba que el **Modo desarrollador** esté activado en **Configuración** y vuelve a cargar el portal.
 - **Bluetooth no está disponible:** [The browser cannot use Bluetooth](../../troubleshooting/bluetooth-unavailable.md).
-- **Una pregunta que las páginas no responden:** pregunta en las Discussions de este repositorio, en Q&A. Di qué ejecutaste y qué viste.
+- **Una pregunta que las páginas no responden:** pregunta en las Discussions de este repositorio, en Developers. Di qué ejecutaste y qué viste.
 
 ## Relacionado
 

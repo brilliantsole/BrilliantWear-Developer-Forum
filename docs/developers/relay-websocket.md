@@ -27,7 +27,7 @@ Authorization: Bearer <access-token>
 { "sessionId": "<64 hexadecimal characters>" }
 ```
 
-A session ID proves who it was issued to. Another account cannot use it. The server stores nothing about it, so it survives restarts. An ID the server did not issue to you is refused with close code 4003 or 4004.
+A session ID proves who it was issued to. Another account cannot use it. The server stores nothing about it, so it survives restarts. An ID that was not issued to you is refused with close code 4003. Code 4004 is for an old 32-character ID.
 
 ## Connect
 
@@ -95,7 +95,7 @@ Sensor types a hub can stream over the relay: `acceleration`, `gravity`, `linear
 
 | Limit | Value |
 |---|---|
-| Frame rate per stream | One frame every 20 ms at the fastest: 50 frames per second |
+| Frame rate per stream | The BrilliantWear phone hub sends one frame every 20 ms at the fastest: 50 frames per second. The relay itself sets no rate limit |
 | Hub frame size | 256 KB, else close 1009 |
 | Viewer message size | 4 KB, else close 1009 |
 | Viewer messages | 50 a second, burst 100; dropped past that; close 4008 after 200 drops in 10 seconds |
@@ -117,7 +117,7 @@ Close codes are the part a client can trust. A viewer can send a fake `error` fr
 | 1013 | The viewer was too slow | Read faster or subscribe to fewer streams |
 | 4001 | Access was revoked | Sign in again |
 | 4003 | Not this person's session, or this client may not join | Check the role and who the session belongs to. Do not retry |
-| 4004 | No such session | Create a new session |
+| 4004 | An old 32-character session ID | Create a new session |
 | 4008 | Too many messages | Slow down |
 | 4009 | Too many viewers, hubs or connections | Close one, then retry |
 | 4010 | A newer hub replaced this one | Stop. Do not retry |

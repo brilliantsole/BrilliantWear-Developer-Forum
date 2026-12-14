@@ -29,17 +29,11 @@ let used = 0;
 
 const SCALAR = new Set([
   'acceleration', 'gravity', 'linearAcceleration', 'gyroscope', 'magnetometer', 'gameRotation', 'rotation',
-  'orientation', 'barometer', 'stepCounter', 'heartRate', 'rrInterval', 'spo2', 'ambientLight', 'skinTemperature',
-  'respirationRate', 'gaze', 'pupilDiameter', 'steps', 'vmc', 'ambientLightLevel', 'battery', 'compassHeading',
+  'orientation', 'barometer', 'stepCounter',
 ]);
-const EVENTS = new Set([
-  'activity', 'stepDetector', 'tapDetector', 'deviceOrientation', 'blink', 'cognitiveLoad', 'fatigue', 'sleepStage',
-  'activitySession',
-]);
+const EVENTS = new Set(['activity', 'stepDetector', 'tapDetector', 'deviceOrientation']);
 const WEBHOOK_EVENTS = new Set([
-  'RECORDING_CREATED', 'RECORDING_UPDATED', 'RECORDING_DELETED', 'STUDY_ENROLLMENT_CREATED', 'STUDY_ENROLLMENT_UPDATED',
-  'CONSENT_GRANTED', 'CONSENT_REVOKED', 'DEVICE_REGISTERED', 'DEVICE_TRANSFERRED', 'APP_INSTALLED', 'APP_UNINSTALLED',
-  'APP_LAUNCHED', 'LABEL_CREATED', 'BATCH_READY',
+  'RECORDING_CREATED', 'RECORDING_UPDATED', 'RECORDING_DELETED', 'CONSENT_GRANTED', 'CONSENT_REVOKED',
 ]);
 const DEVICES = [
   { id: 'BS-A1B2C3D4', deviceType: 'insole', deviceSide: 'left', placement: 'foot-left', status: 'ACTIVE', isAuthentic: true },

@@ -58,7 +58,7 @@ Two views exist. They answer different questions.
 
 The device list holds devices an accepted member has put into the organization.
 
-1. The person who owns the device calls `POST /v1/organizations/<org-id>/fleet` with `{ "deviceId": "<serial>" }`. Only a device's current owner can add it. A device that belongs to someone else, that nobody owns, or that does not exist all answer `403`, so a serial cannot be probed.
+1. The person who owns the device calls `POST /v1/organizations/<org-id>/fleet` with `{ "deviceId": "<serial>" }`. They must be an accepted `OWNER`, `ADMIN` or `FLEET_MANAGER` of the organization, and only a device's current owner can add it. A device that belongs to someone else, that nobody owns, or that does not exist all answer `403`, so a serial cannot be probed.
 2. `OWNER`, `ADMIN` or `FLEET_MANAGER` assigns it to an accepted member with `POST /v1/organizations/<org-id>/fleet/<device-id>/assign` and `{ "toUserId": "<user id or email>" }`.
 3. `POST .../return` returns it. `DELETE /v1/organizations/<org-id>/fleet/<device-id>` removes it, for `OWNER` or `ADMIN`, after it is returned.
 
@@ -92,7 +92,7 @@ Nothing in the portal's device or phones views includes sensor samples or record
 
 ## Modules
 
-`GET /v1/modules` returns `{ "gates": true, "modules": [{ "id": "...", "title": "...", "on": true }] }` for the acting organization. A module that is off answers its routes with `403` and code `MODULE_OFF`, and the portal hides its pages. The modules a partner meets are "Partner platform" (`/v1/brands`, `/v1/partners`), "Fleet console" and "Developer MCP server". BrilliantWear switches modules; you cannot switch your own.
+Areas of the platform can be switched off for an organization. A switched-off area answers its routes with `403` and code `MODULE_OFF`, and the portal hides its pages. Switches apply only where BrilliantWear has turned them on, so ask your BrilliantWear contact which areas are on for your organization. The modules a partner meets are "Partner platform" (`/v1/brands`, `/v1/partners`), "Fleet console" and "Developer MCP server". BrilliantWear switches modules; you cannot switch your own.
 
 ## Limits
 

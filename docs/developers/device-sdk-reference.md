@@ -79,7 +79,7 @@ BW.Device.Connect();                                                         // 
 ## Limits
 
 - Web Bluetooth needs a Chromium browser and a secure context. See [Get first data over Web Bluetooth](quickstart-web-bluetooth.md).
-- The package exports names for devices BrilliantWear does not sell today. Use the insole and Sense names on this page.
+- The package exports more device and sensor names than this page covers. Use the names on this page. The published 0.0.10 lists no separate Sense device type, so read `device.type` on your own Sense to see what it reports.
 - The public repository's `main` branch can be ahead of the version on npm. Where they differ, this page follows the npm version.
 
 ## Related

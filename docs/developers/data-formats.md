@@ -19,7 +19,8 @@ A BrilliantWear sensor reading looks different in each of the three places you m
 | You are using | A reading is | Page |
 |---|---|---|
 | `brilliantwear`, Bluetooth straight to a device | An event whose `message` holds the value, such as `message.pressure` | This page |
-| `@brilliantwear/sdk` or the relay | A frame `{ timestamp, x, y, z }`, plus `w` or `sensors` for some sensors | This page |
+| `@brilliantwear/sdk` | A frame `{ deviceId, sensorType, timestamp, x, y, z }`. It never carries `w` or per-pad `sensors` | This page |
+| The raw relay message | The same, plus `w` or `sensors` for some sensors | This page |
 | The REST API, `POST /v1/recordings/<id>/ingest` | A frame with `time`, `deviceId`, `sensorType` and the values | [Ingest recordings](ingest-recordings.md) |
 
 The three shapes are not interchangeable. Convert at the edge of your app.
@@ -79,7 +80,7 @@ A relay frame is smaller than the device event. For `pressure` it holds `x` and 
   "sensors": [0.250836, 0.102065, 0.319154, 0.702512, 0.899681, 0.729386, 0.348194, 0.106572] }
 ```
 
-That frame came from the hub simulator in `examples/relay`, so the numbers are simulated. `@brilliantwear/sdk` 0.1.0 keeps only `x`, `y` and `z` when it builds a frame, so the `sensors` array is dropped. Read the raw WebSocket message to get it. See [`viewer-raw.mjs`](../../examples/relay/viewer-raw.mjs).
+That frame came from the hub simulator in `examples/relay`, so the numbers are simulated. `@brilliantwear/sdk` 0.1.0 keeps only `x`, `y` and `z` when it builds a frame, so the `sensors` array and the quaternion's `w` are dropped. Read the raw WebSocket message to get it. See [`viewer-raw.mjs`](../../examples/relay/viewer-raw.mjs).
 
 Other relay frames map the device values like this:
 
@@ -115,7 +116,7 @@ Frames carry `timestamp` in milliseconds since 1 Jan 1970. The device sends only
 
 - A sensor rate in the device SDK is the time between samples in milliseconds, in steps of 5, from 5 up to 65530. 0 turns the sensor off. 5 ms asks for up to 200 Hz, and 20 ms asks for 50 Hz.
 - A device does not always deliver the rate you ask for. Measure what arrives, and write "up to 200 Hz" when you describe it.
-- The relay holds each stream between 20 ms and 1000 ms, so it carries at most 50 frames per second per stream.
+- The BrilliantWear phone hub sends each stream at most every 20 ms, which is 50 frames per second. The relay does not limit the rate itself, so a custom hub could send faster.
 
 ## Limits
 

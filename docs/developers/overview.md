@@ -43,13 +43,13 @@ On 14 Dec 2026 the two mock paths were walked from a fresh clone with the publis
 |---|---|---|
 | Relay, local mock | About 3 minutes | `git clone`, `npm install`, three commands |
 | Web Bluetooth | About 5 minutes with a device in hand | Pairing in the browser's device chooser |
-| REST API, local mock | About 5 minutes | `npm install`, start the mock, run one example |
+| REST API, local mock | About 5 minutes | Start the mock, run one example |
 | REST API, live | Not minutes: an account, an organization, an app registration, then the wearer's consent | Consent is by design a step the wearer takes |
 
 ## Limits
 
 - Web Bluetooth works in Chromium browsers (Chrome, Edge and others based on Chromium) on desktop and Android, from `https://` or `http://localhost`. Safari and Firefox do not support it, and neither does any browser on iOS.
-- Direct Bluetooth streams up to 200 Hz from a device that supports it. The relay carries at most 50 frames per second per stream.
+- Direct Bluetooth streams up to 200 Hz from a device that supports it. The BrilliantWear phone hub sends at most 50 frames per second per stream into the relay.
 - The relay streams a person's own devices to their own sign-in. An app that a person has only approved cannot attach as a viewer. See [Relay WebSocket reference](relay-websocket.md#who-may-connect).
 - The device SDK and the relay client are different packages with different data shapes. See [Data formats and units](data-formats.md).
 

@@ -89,7 +89,7 @@ for (const device of bw.devices) {
 
 ## Result
 
-The three terminals of the local run print this. The viewer:
+The three terminals of the local run print this. The viewer prints a sample of the frames, so your timestamps and numbers differ and a run shows a few more lines:
 
 ```text
 viewer: connected
@@ -116,8 +116,8 @@ The values come from a simulator, not a person. On the live relay the same code 
 - **`WebSocket is not defined`.** Add the `globalThis.WebSocket ??= WebSocket` line. See [Install the SDKs](install-the-sdks.md).
 - **`no devices: is a hub connected to this session?`** The hub has to be connected to the same session ID before you ask for the list. Start the hub first.
 - **`Unexpected server response: 401`.** The token or ticket is missing, expired or already used. A ticket lasts 30 seconds and works once. Fetch a new one for every connection.
-- **The live relay closes with code 4003.** The session belongs to another person, or your app is not allowed to view it. See [Who may connect](relay-websocket.md#who-may-connect).
-- **The live relay closes with code 4004.** The session ID is not one the server issued. Create a new one; session IDs are 64 hexadecimal characters.
+- **The live relay closes with code 4003.** The session ID was not issued to this account, or your app is not allowed to view it. See [Who may connect](relay-websocket.md#who-may-connect).
+- **The live relay closes with code 4004.** The session ID is an old 32-character one. Create a new one; session IDs are 64 hexadecimal characters.
 - **Pressure frames show only x, y and z in the SDK.** The SDK 0.1.0 keeps only `x`, `y` and `z` of each frame. Read the raw frame to get the per-pad `sensors` array. See [Data formats and units](data-formats.md#pressure-frames-over-the-relay) and [`viewer-raw.mjs`](../../examples/relay/viewer-raw.mjs).
 - **You called `startScan()` or `connectDevice()` and got an `UNSUPPORTED` error.** A viewer cannot control Bluetooth through the relay. Scan and connect on the phone.
 

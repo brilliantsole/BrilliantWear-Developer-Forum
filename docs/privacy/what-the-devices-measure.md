@@ -32,7 +32,7 @@ Brilliant Sense is a small module you wear on a wrist, ankle, leg or shoe. It me
 
 ### What reaches BrilliantWear
 
-With the BrilliantWear SDK, a device connects straight to your app. In a browser, that is over Web Bluetooth. Nothing goes to the BrilliantWear cloud unless you record or share through it.
+With the BrilliantWear SDK, a device connects straight to your app. In a browser, that is over Web Bluetooth. A recording reaches the BrilliantWear cloud only if an app you use sends it there. When the BrilliantWear phone app (the hub) is connected, it also reports device health to the cloud without any recording: battery, signal, firmware version and last seen, and the phone's platform, system and app version.
 
 ### What a recording stores
 

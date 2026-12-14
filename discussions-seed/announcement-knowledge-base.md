@@ -3,7 +3,7 @@ category: Announcements
 title: "The BrilliantWear knowledge base is open"
 ---
 
-The BrilliantWear knowledge base is now open in this repository. It holds step-by-step pages for people who wear the devices, people who run them for others, and people who build with them. Every page was checked against the live product on the date shown at its top.
+The BrilliantWear knowledge base is now open in this repository. It holds step-by-step pages for people who wear the devices, people who run them for others, and people who build with them. Every page names, at its top, the date and the source it was checked against.
 
 ## What is in it
 
@@ -29,4 +29,4 @@ Post in **Q&A** and quote the sentence that is wrong. Or open a pull request wit
 
 ## What this does not cover
 
-The knowledge base describes only what you can use today. If you do not find a feature here, it is not part of the live product yet.
+The knowledge base covers only what you can use today. Not every live feature has a page yet: ask in Q&A.

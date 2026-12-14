@@ -16,7 +16,7 @@ The device fleet is the organization's list of the devices its team uses. You ad
 ## Before you start
 
 - You must be an owner, an admin or a fleet manager of the organization. See [Create an organization](create-an-organization.md).
-- The device must be registered to your own account, which is the account you are signed in to. Set it up first if it is not: [Set up your first device in the portal](set-up-a-device.md). A device a colleague registered stays on their account, so that colleague adds it.
+- The device must be registered to your own account, which is the account you are signed in to. Set it up first if it is not: [Set up your first device in the portal](set-up-a-device.md). A device a colleague registered stays on their account, so that colleague adds it, and only an owner, admin or fleet manager of the organization can add devices.
 - The device must be active. A device with a transfer pending cannot be added.
 - A device can be in one fleet at a time.
 

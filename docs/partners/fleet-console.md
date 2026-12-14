@@ -61,7 +61,7 @@ The customer stays in control:
 
 Needs an accepted `OWNER` or `ADMIN` of a hardware partner organization that owns a brand, with two-step sign-in.
 
-1. Call `POST /v1/fleet/partners/<partner-org-id>/customers` with `{ "name": "<customer name>", "ownerEmail": "<address>", "complianceProfile": "STANDARD", "status": "TRIAL" }` and a step-up token. `complianceProfile` is `STANDARD` or `HIPAA`. `status` is `TRIAL` or `ACTIVE`.
+1. Call `POST /v1/fleet/partners/<partner-org-id>/customers` with `{ "name": "<customer name>", "ownerEmail": "<address>", "status": "TRIAL" }` and a step-up token. `status` is `TRIAL` or `ACTIVE`. The fleet gets the `STANDARD` compliance profile unless BrilliantWear has agreed another with you.
 2. The API creates an enterprise organization and a fleet linked to you, with no owner, and emails the first owner an invitation that lasts 7 days. You join nothing.
 3. The first owner accepts. They become the owner of the fleet and of the organization.
 
@@ -112,12 +112,10 @@ An owner can ask people in a unit to share sessions, and optionally raw data, wi
 3. With `data.read` you see, per person, only whether they are sharing. A per-person tally of "no" versus "not answered yet" is shown only when the group is at least the fleet's minimum group size (10 unless set higher, never below 5).
 4. Sessions you can read are only those recorded after the person's yes, on devices enrolled in this fleet.
 
-A fleet with a `CJIS` or `ITAR_EAR` compliance profile has this feature off.
-
 ## What the console never shows
 
 - A sensor value or a recording, except by an explicit export of a session the wearer agreed to share raw (step-up, audit-logged).
-- For a wearable: pairing, last check-in (to the hour), battery as a band.
+- For a wearable, anything beyond pairing, last check-in (to the hour) and a battery band.
 - Who said no. The console sees counts of "no" only when a group is above the minimum group size, and never a name.
 - To a partner: people, devices, wearer data, audit or analytics.
 - To BrilliantWear staff: anything inside a fleet without an approved support grant.
