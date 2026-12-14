@@ -141,10 +141,17 @@ const unresolved = (s) => [...new Set((s.match(/<[a-z][a-z0-9-]*>/g) ?? []))];
 
 // ---------- comparison helpers ----------
 export function maskLine(l) {
+  // HTTP status codes are part of what a page promises, so they stay: "HTTP/1.1 429", "HTTP 401", "-> 200", "200 200 200".
+  const keep = [];
+  const slot = (code) => { keep.push(code); return `\u0000${String.fromCharCode(96 + keep.length)}\u0000`; }; // a letter, so the number mask leaves it alone
+  const hold = (m, pre, code) => pre + slot(code);
+  l = l.replace(/(\bHTTP(?:\/[\d.]+)? )([1-5]\d\d)\b/g, hold).replace(/(->\s*)([1-5]\d\d)\b/g, hold);
+  if (/^\s*(?:[1-5]\d\d\s*)+$/.test(l)) l = l.replace(/([1-5]\d\d)/g, (m) => slot(m));
   return l
     .replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z/g, '<T>')
     .replace(/[0-9A-Za-z_-]{16,}/g, (t) => (/\d/.test(t) || (/[a-z]/.test(t) && /[A-Z]/.test(t)) ? '<ID>' : t))
     .replace(/-?\b\d+(\.\d+)?\b/g, '<N>')
+    .replace(/\u0000([a-z])\u0000/g, (m, c) => keep[c.charCodeAt(0) - 97])
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -190,7 +197,14 @@ const getPath = (obj, p) => p.replace(/^\$\.?/, '').split('.').filter(Boolean).r
 
 // ---------- processes ----------
 function sh(cmd, { cwd = ROOT, env = {}, timeout = 60, bg = false, ready } = {}) {
-  const child = spawn('bash', ['-c', cmd], { cwd, env: { ...process.env, ...shellVars, ...env }, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+  // The test accounts' passwords stay in the runner: a snippet gets the address and the emails, never a password.
+  const clean = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^DOCTEST_.*PASSWORD$/.test(k)));
+  // A page tells the reader to clone this repository from GitHub. The test clones the checkout it runs in instead, so
+  // it tests the examples of the change under review, not of main.
+  clean.GIT_CONFIG_COUNT = '1';
+  clean.GIT_CONFIG_KEY_0 = `url.${ROOT}/.insteadOf`;
+  clean.GIT_CONFIG_VALUE_0 = 'https://github.com/brilliantsole/BrilliantWear-Developer-Forum.git';
+  const child = spawn('bash', ['-c', cmd], { cwd, env: { ...clean, ...shellVars, ...env }, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
   const rec = { stdout: '', stderr: '', child, exit: null };
   child.stdout.on('data', (d) => { rec.stdout += d; });
   child.stderr.on('data', (d) => { rec.stderr += d; });
@@ -503,7 +517,7 @@ function unlistedPages() {
 
 async function main() {
   const pages = only.length ? only : PAGES;
-  if (!only.length) for (const r of unlistedPages()) results.push({ where: r, lang: '-', kind: '-', status: 'failed', note: 'has code blocks but is not in PAGES in scripts/doctest.mjs' });
+  if (!only.length) for (const r of unlistedPages()) { results.push({ where: r, lang: '-', kind: '-', status: 'failed', note: 'has code blocks but is not in PAGES in scripts/doctest.mjs' }); console.log(`failed       ${r} has code blocks but is not in PAGES in scripts/doctest.mjs`); }
   if (TARGET === 'mock') for (const [k, v] of Object.entries(MOCK_VARS)) vars.set(k, v);
   if (!LIST && TARGET === 'mock' && !existsSync(join(ROOT, 'examples', 'node_modules'))) {
     const r = await sh('npm ci --no-audit --no-fund', { cwd: join(ROOT, 'examples'), timeout: 300 });
@@ -521,7 +535,7 @@ async function main() {
     const ordered = [...blocks.filter((b) => !b.attrs?.defer), ...blocks.filter((b) => b.attrs?.defer)];
     for (const b of ordered) {
       const where = `${b.path}:${b.line}`;
-      if (!b.attrs) { results.push({ where, lang: b.lang, kind: '-', status: 'failed', note: 'no doctest annotation' }); continue; }
+      if (!b.attrs) { results.push({ where, lang: b.lang, kind: '-', status: 'failed', note: 'no doctest annotation: add a <!-- doctest: ... --> comment on the line above the block' }); console.log(`failed       ${where} [${b.lang || 'text'}] no doctest annotation: add a <!-- doctest: ... --> comment on the line above the block`); continue; }
       if (LIST) { results.push({ where, lang: b.lang, kind: b.attrs.kind, status: 'listed', note: b.attrs.reason ?? b.attrs.target ?? '' }); continue; }
       // key@stack=value overrides key on that target.
       for (const [k, v] of Object.entries(b.attrs)) { const [base, t] = k.split('@'); if (t === TARGET) b.attrs[base] = v; }

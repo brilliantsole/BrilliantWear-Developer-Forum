@@ -5,7 +5,6 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, REPO_RAW, REPO_BLOB, walk, rel, parsePage, summary, read } from './lib.mjs';
 
-const today = new Date().toISOString().slice(0, 10);
 
 // Folder -> section title, in reading order. Unknown folders sort last under their own name.
 const SECTIONS = [
@@ -42,6 +41,8 @@ for (const f of walk(join(ROOT, 'docs'))) {
 }
 // Stable order: the docs-wide reading order, then a hand-set order key in the page's file name, then title.
 pages.sort((a, b) => order(a.path) - order(b.path) || a.path.localeCompare(b.path));
+// The stamp is the newest last_verified date of any page, not the clock, so a run on a later day changes nothing.
+const today = pages.map((p) => String(p.last_verified).slice(0, 10)).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().pop() ?? '1970-01-01';
 
 const short = (s, n = 200) => {
   if (s.length <= n) return s;

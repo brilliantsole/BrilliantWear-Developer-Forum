@@ -49,7 +49,7 @@ A `?token=` query parameter is ignored on every REST route. A request that carri
 
 A browser's `WebSocket` cannot set headers. Trade your header for a one-time ticket, then put the ticket in the URL.
 
-<!-- doctest: http service=relay as=dev target=mock,stack expect=201 id=ticket -->
+<!-- doctest: http service=relay as=dev target=mock,stack expect=200 id=ticket -->
 ```http
 POST /v1/ws-ticket
 Authorization: Bearer <access-token>

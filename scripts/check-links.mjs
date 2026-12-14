@@ -2,7 +2,7 @@
 // Checks every link in the knowledge base.
 //
 //   node scripts/check-links.mjs              all checks, external links included (cached for a day)
-//   node scripts/check-links.mjs --offline    no network: files, anchors, this repository's own URLs and API routes
+//   node scripts/check-links.mjs --offline    no network: files, anchors, this repository's own URLs and API routes (or set CHECK_LINKS_OFFLINE=1)
 //   options: --no-cache, --json <file>
 //
 // What it checks:
@@ -20,7 +20,7 @@ import { readdirSync } from 'node:fs';
 import { ROOT, rel, parsePage, headings, slug, read } from './lib.mjs';
 
 const args = process.argv.slice(2);
-const OFFLINE = args.includes('--offline');
+const OFFLINE = args.includes('--offline') || !!process.env.CHECK_LINKS_OFFLINE;
 const NO_CACHE = args.includes('--no-cache');
 const JSON_OUT = args.includes('--json') ? args[args.indexOf('--json') + 1] : null;
 const REPO = 'brilliantsole/BrilliantWear-Developer-Forum';
@@ -161,10 +161,12 @@ for (const f of files) {
   const text = read(f);
   const lines = text.split('\n');
   let fence = null;
+  let fenceLen = 0;
   lines.forEach((line, i) => {
     const where = `${path}:${i + 1}`;
-    const fm = /^\s*(```+)(\w*)/.exec(line);
-    if (fm) { fence = fence ? null : fm[2] || 'text'; return; }
+    const fm = /^\s*(`{3,})(\w*)/.exec(line);
+    if (fm && !fence) { fence = fm[2] || 'text'; fenceLen = fm[1].length; return; }
+    if (fm && fence && fm[1].length >= fenceLen && !fm[2]) { fence = null; return; }
     if (path.endsWith('.html')) {
       for (const m of line.matchAll(/\s(?:href|src)="([^"]+)"/g)) handleUrl(where, path, m[1]);
       return;

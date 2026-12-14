@@ -27,7 +27,7 @@ Thank you for helping keep this knowledge base correct. You can fix a page, add 
    The first fails on a broken link, a missing field, a pasted secret, an internal hostname or a banned word. The second fails on a link, anchor or API route that does not exist, or an outside page that no longer answers. The third runs the code blocks of the developer and partner pages against the mock servers in `examples/`. The last regenerates `docs/index.md`, `docs/index.json`, `llms.txt` and `llms-full.txt`. Commit what it writes.
 5. Open a pull request. Say what you checked the page against, and put the same in `last_verified`.
 
-The scripts need Node 18 or later. The doc tests install the two packages in `examples/` and fetch TypeScript with `npx` the first time they run. The other scripts have no dependencies.
+The scripts need Node 20 or later (CI runs Node 20). The doc tests install the two packages in `examples/` and fetch TypeScript with `npx` the first time they run. The other scripts have no dependencies.
 
 ## What we accept
 
