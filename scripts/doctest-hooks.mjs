@@ -698,6 +698,73 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
     },
   },
 
+  // relay-websocket.md, "Errors": the close codes a client can produce on a fresh stack are produced over a real socket and
+  // read back: 1008, 4003, 4004, 4009, 4010 and 1009 (a viewer's message over 4 KB and a hub's frame over 256 KB), plus the
+  // one-use ticket. 1013, 4001 and 4008 need a slow reader, a revoked token and a flood; the note counts them. Needs Node 22
+  // or later (a global WebSocket); sockets can send no headers, so every one uses a one-time ticket.
+  'relay-close-codes': {
+    async check(b, c) {
+      if (typeof globalThis.WebSocket !== 'function') throw new Error('needs a global WebSocket (Node 22 or later)');
+      const rows = Object.fromEntries(c.tableRows(b.body).map(([code]) => [code, true]));
+      for (const code of ['1008', '1009', '4003', '4004', '4009', '4010']) if (!rows[code]) throw new Error(`the table has no ${code} row`);
+      const base = c.BASES.stack.api.replace(/^http/, 'ws');
+      const wrong = [];
+      const sockets = [];
+      const ticketFor = async (actor) => {
+        const r = await c.api(actor, 'POST', '/v1/ws-ticket');
+        if (!r.json?.ticket) throw new Error(`POST /v1/ws-ticket as ${actor} answered ${r.status} ${r.text.slice(0, 80)}`);
+        return r.json.ticket;
+      };
+      // Opens a socket and tells how it ended: { opened, code } once it closes or settles after `ms`.
+      const connect = (query, { ms = 6000, keep = false } = {}) => new Promise((resolve) => {
+        const ws = new WebSocket(`${base}/v1/relay?${query}`);
+        const out = { ws, opened: false, code: null, closed: null };
+        out.closed = new Promise((done) => { ws.addEventListener('close', (e) => { out.code = e.code; done(out); }); });
+        ws.addEventListener('open', () => { out.opened = true; if (keep) resolve(out); });
+        ws.addEventListener('error', () => {});
+        out.closed.then(() => resolve(out));
+        setTimeout(() => resolve(out), ms);
+        sockets.push(ws);
+      });
+      const hubQuery = async (actor, sessionId, role = 'hub') => `role=${role}&sessionId=${sessionId}&ticket=${await ticketFor(actor)}`;
+      c.cleanups.push(async () => { for (const ws of sockets) try { ws.close(); } catch {} });
+      const session = await c.api('wearer', 'POST', '/v1/relay/session');
+      const sid = session.json?.sessionId;
+      if (!/^[0-9a-f]{64}$/.test(sid ?? '')) throw new Error(`POST /v1/relay/session answered ${session.status} ${session.text.slice(0, 80)}`);
+      const expectCode = (what, r, code) => { if (r.code !== code) wrong.push(`${what}: expected close ${code}, got ${r.opened ? 'an open socket that closed with' : 'a socket that never opened, closing with'} ${r.code}`); };
+      expectCode('a malformed sessionId', await connect(await hubQuery('wearer', 'not-an-id')), 1008);
+      expectCode('an old 32-character sessionId', await connect(await hubQuery('wearer', 'a'.repeat(32))), 4004);
+      expectCode('another account\'s session as hub', await connect(await hubQuery('dev', sid)), 4003);
+      expectCode('another account\'s session as viewer', await connect(await hubQuery('dev', sid, 'client')), 4003);
+      // A ticket works once, and is spent even if the handshake fails.
+      const ticket = await ticketFor('wearer');
+      const hubA = await connect(`role=hub&sessionId=${sid}&ticket=${ticket}`, { keep: true });
+      if (!hubA.opened) wrong.push('the owner could not open a hub with a fresh ticket');
+      const reuse = await connect(`role=hub&sessionId=${sid}&ticket=${ticket}`, { ms: 4000 });
+      if (reuse.opened) wrong.push('a ticket opened a second socket; the page says it works once');
+      const none = await connect(`role=client&sessionId=${sid}`, { ms: 4000 });
+      if (none.opened) wrong.push('a socket with no credential opened; the page says it fails before the upgrade');
+      // A newer hub of the same person replaces the older one, which closes with 4010.
+      const hubB = await connect(await hubQuery('wearer', sid), { keep: true });
+      if (!hubB.opened) wrong.push('a second hub could not connect');
+      else {
+        await Promise.race([hubA.closed, new Promise((r) => setTimeout(r, 4000))]);
+        expectCode('the older hub when a newer one connects', hubA, 4010);
+      }
+      // A session has at most 8 viewers: the ninth is closed with 4009.
+      const viewers = [];
+      for (let i = 0; i < 8; i++) viewers.push(await connect(await hubQuery('wearer', sid, 'client'), { keep: true }));
+      if (viewers.some((v) => !v.opened)) wrong.push(`only ${viewers.filter((v) => v.opened).length} of 8 viewers could connect`);
+      expectCode('the ninth viewer', await connect(await hubQuery('wearer', sid, 'client')), 4009);
+      // A viewer's message over 4 KB closes it with 1009; a hub's frame over 256 KB closes the hub with 1009.
+      if (viewers[0]?.opened) { viewers[0].ws.send('x'.repeat(5000)); await Promise.race([viewers[0].closed, new Promise((r) => setTimeout(r, 4000))]); expectCode('a viewer message of 5,000 bytes', viewers[0], 1009); }
+      if (hubB.opened) { hubB.ws.send('x'.repeat(300 * 1024)); await Promise.race([hubB.closed, new Promise((r) => setTimeout(r, 4000))]); expectCode('a hub frame of 300 KB', hubB, 1009); }
+      for (const ws of sockets) try { ws.close(); } catch {}
+      if (wrong.length) throw new Error(wrong.join('; '));
+      return { status: 'passed', note: `1008, 4003 (hub and viewer), 4004, 4009, 4010 and both 1009 cases produced; a ticket works once; no credential never opens. 1013, 4001 and 4008 need a slow reader, a revoked token and a flood` };
+    },
+  },
+
   // register-an-app.md, step 4: the redirect URI rules (its app is deleted at the end of the run, as above). The schemes and hosts come from the list itself, so a rule
   // added to the page is tested too. Each URI is set on a throwaway app: accepted is 200, refused is 400.
   'redirect-uris': {

@@ -113,6 +113,7 @@ Sensor types a hub can stream over the relay: `acceleration`, `gravity`, `linear
 
 Close codes are the part a client can trust. A viewer can send a fake `error` frame, but not a close code.
 
+<!-- doctest: check hook=relay-close-codes target=stack -->
 | Close code | Meaning | What to do |
 |---|---|---|
 | 1008 | Bad parameters, such as a malformed `sessionId` | Fix the URL |
