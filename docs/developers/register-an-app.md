@@ -27,8 +27,8 @@ The portal steps below name the screens as the portal shows them. The API calls 
 
 ## Steps
 
-1. Sign in at `https://portal.brilliantwear.com`. If the **Developer** tab is hidden, turn on **Developer mode** in Settings.
-2. Create an organization under **Organizations**, or use one you already own. You become its OWNER.
+1. Sign in at `https://portal.brilliantwear.com`.
+2. Open **Organizations** and pick an organization where you are OWNER or ADMIN, or create one. You become the OWNER of an organization you create.
 
    <!-- doctest: http target=stack as=dev expect=201 capture="org-id=$.id" -->
    ```http
@@ -41,7 +41,7 @@ The portal steps below name the screens as the portal shows them. The API calls 
 
    `slug` is 2 to 50 characters: lower-case letters, digits and hyphens. A slug already in use returns `409 CONFLICT`.
 
-3. Open **Developer**, then **New App**. Give the app a name of 1 to 200 characters.
+3. Open the organization's **App registrations** tab, then **New app registration**. Give the app a name of 1 to 200 characters. (**Create an app** on the **Developer** page is something else: it makes an app-store listing and gives no API key.)
 4. Add at least one redirect URI and up to 10. A redirect URI is where "Continue with BrilliantWear" sends the person back to your app. The API accepts:
 
    <!-- doctest: check hook=redirect-uris target=stack -->
