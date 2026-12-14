@@ -8,7 +8,7 @@ Thank you for helping keep this knowledge base correct. You can fix a page, add 
 - **You are stuck.** Ask in Q&A. Say which device or SDK version you use, what you ran, what you expected and what happened. A short code sample that fails is the fastest way to an answer.
 - **You have an idea.** Post it in Ideas. One idea per post.
 - **You built something.** Show it in Show and tell.
-- **A security problem.** Do not post it here. Email the address on the [BrilliantWear security page](https://brilliantwear.com) so it is not public before it is fixed.
+- **A security problem.** Do not post it in a Discussion or an issue. Use the **Report a vulnerability** button on this repository's Security tab, so the report stays private until it is fixed.
 
 ## Change or add a page
 
