@@ -211,6 +211,11 @@ function sh(cmd, { cwd = ROOT, env = {}, timeout = 60, bg = false, ready } = {})
   return rec.done.then(() => { clearTimeout(timer); return rec; });
 }
 
+// Background processes run in their own process group, so Ctrl+C in the terminal does not reach them: stop them here.
+const killAll = () => { for (const s of services) if (s.exit === null) { try { process.kill(-s.child.pid, 'SIGTERM'); } catch {} } };
+process.on('exit', killAll);
+for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { killAll(); process.exit(130); });
+
 async function stopServices() {
   for (const s of services.splice(0)) {
     if (s.exit === null) { try { process.kill(-s.child.pid, 'SIGTERM'); } catch {} await Promise.race([s.done, new Promise((r) => setTimeout(r, 2000))]); }
@@ -452,7 +457,12 @@ async function runBlock(b) {
         if (res.status !== 201 || c.invalid || c.unknown) throw new Error(`ingesting this frame answered ${res.status} ${JSON.stringify(out)}`);
         return { status: 'passed', note: `ingested: ${JSON.stringify(c)}` };
       }
-      if (a.role === 'body') return { status: b.usedBy ? 'passed' : 'other-target', note: 'request body' };
+      if (a.role === 'body') {
+        // Sent by the http block above it: the result is that request's.
+        const sent = b.usedBy?.result;
+        if (!sent) throw new Error('role=body needs an http block with body=next just above it');
+        return { status: sent.status, note: `body of the request on line ${b.usedBy.line}` };
+      }
       return { status: 'passed', note: 'valid JSON' };
     }
     case 'fetch': {
@@ -495,7 +505,7 @@ async function main() {
   const pages = only.length ? only : PAGES;
   if (!only.length) for (const r of unlistedPages()) results.push({ where: r, lang: '-', kind: '-', status: 'failed', note: 'has code blocks but is not in PAGES in scripts/doctest.mjs' });
   if (TARGET === 'mock') for (const [k, v] of Object.entries(MOCK_VARS)) vars.set(k, v);
-  if (!LIST && !existsSync(join(ROOT, 'examples', 'node_modules'))) {
+  if (!LIST && TARGET === 'mock' && !existsSync(join(ROOT, 'examples', 'node_modules'))) {
     const r = await sh('npm ci --no-audit --no-fund', { cwd: join(ROOT, 'examples'), timeout: 300 });
     if (r.exit !== 0) { console.error(`npm ci in examples failed: ${r.stderr.slice(-400)}`); process.exit(2); }
   }
@@ -517,6 +527,7 @@ async function main() {
       for (const [k, v] of Object.entries(b.attrs)) { const [base, t] = k.split('@'); if (t === TARGET) b.attrs[base] = v; }
       let r;
       try { r = await runBlock(b); } catch (e) { r = { status: 'failed', note: e.message }; }
+      b.result = r;
       results.push({ where, lang: b.lang, kind: b.attrs.kind, ...r });
       if (VERBOSE || r.status === 'failed') console.log(`${r.status.padEnd(12)} ${where} [${b.attrs.kind}] ${r.note ?? ''}`);
     }
