@@ -24,6 +24,8 @@ The file is JSON, version `brilliantwear-guides/1`. It has these top-level keys:
 | `about` | One sentence on what the file is for. |
 | `kb` | `repo`, `blob_base` and `raw_base`. Add an article path to `blob_base` to get the page on GitHub. Add it to `raw_base` to get the Markdown. |
 | `groups` | The three kinds of reader: `wear`, `run`, `build`, each with a short description. |
+| `checklists` | One short set-up list for each kind of reader. See below. |
+| `page_help` | A map from a portal route to the `id` of the feature whose page a "Help" link on that route opens. |
 | `features` | One entry per feature. |
 
 ## A feature entry
@@ -39,6 +41,18 @@ The file is JSON, version `brilliantwear-guides/1`. It has these top-level keys:
 | `keywords` | Words a person might use to ask about the feature. |
 | `groups` | Which kinds of reader need it: `wear`, `run`, `build`. |
 
+## A checklist
+
+Each of `wear`, `run` and `build` has a list of first steps in the order a new person does them.
+
+| Field | Meaning |
+|---|---|
+| `title` | The list's heading, such as `Get started`. |
+| `for_group` | The kind of reader the list is for. |
+| `steps` | The steps. Each has `n` (its place, from 1), `signal` (the name of what the app counts as done, such as `device` or `recording`), `feature` (an `id` from `features`), `label` (the words to show), `done_when` (what counts as done) and `to` (the portal path that does it). |
+
+A path in `to` can hold a placeholder such as `:id`. The app fills it in for the person it is showing the list to.
+
 ## Use it
 
 1. Find the feature by `id`, or search `name` and `keywords`.
@@ -52,6 +66,10 @@ An app can show a help link beside a control by looking up the feature for that 
 - It lists only features a customer can use today, and only features that have a page. A feature missing from the file has no page yet or is not available.
 - `route` values are portal paths as of the date in `last_verified`. A screen can move before this file is rebuilt.
 - The file maps features to pages. It does not hold the page text or the person's progress.
+
+## Check the file
+
+`node scripts/check-guides.mjs` confirms that every `article` and `also` page exists, that every feature has a place in the product, and that every checklist step names a real feature. Add `--routes FILE` with a list of the product's routes to confirm that every `route` and `to` is a screen that exists.
 
 ## Errors
 
