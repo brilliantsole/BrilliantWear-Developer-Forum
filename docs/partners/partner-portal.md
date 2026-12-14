@@ -66,7 +66,7 @@ The list is `GET /v1/organizations/<org-id>/fleet` (limit up to 500). A device l
 
 ### The phones view
 
-The phones view shows the phones your devices connect to: platform (`ios`, `android` or `web`), system and app version, which of your devices are on each phone, and whether the phone is active. `OWNER`, `ADMIN` and `FLEET_MANAGER` can read it.
+The phones view shows the phones your devices connect to: platform (`ios`, `android` or `web`), model, system and app version, which of your devices are on each phone, and whether the phone is active. `OWNER`, `ADMIN` and `FLEET_MANAGER` can read it.
 
 - `GET /v1/organizations/<org-id>/hosts` lists phones. Filters: `query`, `platform`, `state` (`active`, `recent`, `idle`, `signed_out`), `page`, `pageSize` (up to 100).
 - `GET /v1/organizations/<org-id>/hosts/summary` returns counts by platform and app version.

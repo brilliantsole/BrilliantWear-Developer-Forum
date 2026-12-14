@@ -27,7 +27,7 @@ In the portal, open **Settings** and find the card **Privacy & data**. **Downloa
 1. In **Privacy & data**, find **Download my data**. Its note reads "JSON export: profile, devices, recording metadata, consents."
 2. Select **Download**. The button shows **Preparing…**, then your browser saves a file named `brilliantwear-export-` followed by today's date, for example `brilliantwear-export-2026-12-14.json`. Nothing is emailed.
 
-The file contains your profile (email address, whether it is verified, plan, whether two-step sign-in is on, your CCPA setting, language, storage used, the date you joined), the organizations you belong to and your role, your devices, one entry for each recording with its title, start, end and length, your consents, your study enrolments, your sign-in identities, and a section for each BrilliantWear app you use. Sensor values are not in the file, because they can be very large.
+The file contains your profile (email address, whether it is verified, plan, whether two-step sign-in is on, your CCPA setting, language, storage used, the date you joined), the organizations you belong to and your role, your devices, one entry for each recording with its title, start, end and length, your consents, your study enrollments, your sign-in identities, and a section for each BrilliantWear app you use. Sensor values are not in the file, because they can be very large.
 
 ### Ask for your account to be deleted
 

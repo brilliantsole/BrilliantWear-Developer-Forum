@@ -68,7 +68,7 @@ Every grant, offer and read is written to an audit log before an answer is retur
 
 ### What is on for your organization
 
-Areas of the platform are switched per organization. Without a switch an area is on. The partner area (`/v1/brands`, `/v1/partners`), the Fleet console and the developer MCP server can each be switched off for an organization by BrilliantWear. A signed-in request to a switched-off area answers `403` with code `MODULE_OFF`. Switching is in effect only where BrilliantWear has enabled it; until then every area is on. Ask your BrilliantWear contact which areas are switched off for your organization.
+Areas of the platform are switched per organization. Without a switch an area is on. The partner area (`/v1/brands`, `/v1/partners`), the Fleet console and the developer MCP server can each be switched off for an organization by BrilliantWear. A signed-in request to a switched-off area answers `403` with code `MODULE_OFF` (the Fleet console answers `module_off` in its own error shape). Switching is in effect only where BrilliantWear has enabled it; until then every area is on. Ask your BrilliantWear contact which areas are switched off for your organization.
 
 A brand is public only after BrilliantWear sets it active, and a customer fleet exists only after it is created for the customer. Where a page says "available to organizations BrilliantWear has set up", ask your BrilliantWear contact whether yours is.
 

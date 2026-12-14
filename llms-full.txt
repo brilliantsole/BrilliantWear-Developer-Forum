@@ -1515,7 +1515,7 @@ In the portal, open **Settings** and find the card **Privacy & data**. **Downloa
 1. In **Privacy & data**, find **Download my data**. Its note reads "JSON export: profile, devices, recording metadata, consents."
 2. Select **Download**. The button shows **Preparing…**, then your browser saves a file named `brilliantwear-export-` followed by today's date, for example `brilliantwear-export-2026-12-14.json`. Nothing is emailed.
 
-The file contains your profile (email address, whether it is verified, plan, whether two-step sign-in is on, your CCPA setting, language, storage used, the date you joined), the organizations you belong to and your role, your devices, one entry for each recording with its title, start, end and length, your consents, your study enrolments, your sign-in identities, and a section for each BrilliantWear app you use. Sensor values are not in the file, because they can be very large.
+The file contains your profile (email address, whether it is verified, plan, whether two-step sign-in is on, your CCPA setting, language, storage used, the date you joined), the organizations you belong to and your role, your devices, one entry for each recording with its title, start, end and length, your consents, your study enrollments, your sign-in identities, and a section for each BrilliantWear app you use. Sensor values are not in the file, because they can be very large.
 
 ### Ask for your account to be deleted
 
@@ -1733,7 +1733,7 @@ The organization's **Enterprise admin** role also reads studies. Other roles hol
 
 ### Your devices and phones
 
-Owners, admins and fleet managers can see the phones your organization's devices connect to: the platform, model, system and app version, whether the phone is active and when it was last seen, which of the organization's devices are on it with their firmware and battery percentage, the organization's own apps you use, and app and system updates since its device arrived. They see your email address only if they assigned you a device that is on that phone. They never see a phone name, an IP address or a location. Details: [Partner portal](../partners/partner-portal.md#the-phones-view).
+Owners, admins and fleet managers can see the phones your organization's devices connect to: the platform, model, system and app version, whether the phone is active or signed out and when it was last seen, which of the organization's devices are on it with their firmware and battery percentage, the organization's own apps you use, and app, system and sign-in changes since its device arrived. They see your email address only if they assigned you a device that is on that phone. They never see a phone name, an IP address or a location. Details: [Partner portal](../partners/partner-portal.md#the-phones-view).
 
 An organization's owner can also accept an offer from the maker of its devices. The maker can then read a fixed set of facts about the devices it made: serial number, type, side, size, status, firmware versions, a battery band (never the percentage) and the day of the last check-in. It cannot read recordings, sensor data or people. Members are not asked one by one. Details: [Data grants](../partners/data-grants.md#device-info-grant-facts-about-devices-you-made). These reads appear under **Who looked** on the Access page, as a person with a partly hidden email address.
 
@@ -4158,7 +4158,7 @@ Audience: build, run, ai | Product: platform | Last verified: 2026-12-14 cloud_a
 
 # Branded apps
 
-A hardware partner has a brand: a display name, a key color, an optional logo, and an ordered list of BrilliantWear apps its customers see. A brand can only narrow the public catalog: it lists released apps. Signed-in readers also see any app BrilliantWear has offered to your brand. Anyone can read a live brand without signing in. Your owners and admins edit it. BrilliantWear creates the brand and sets it live.
+A hardware partner has a brand: a display name, a key color, an optional logo, and an ordered list of BrilliantWear apps its customers see. A brand can only narrow the public catalog: it lists released apps. Signed-in readers also see apps on your list that BrilliantWear has offered to your brand but not yet released. Anyone can read a live brand without signing in. Your owners and admins edit it. BrilliantWear creates the brand and sets it live.
 
 The examples use an invented brand called "Acme Wearables" with the id `acme-wearables`. Request and response shapes come from the API source and were not run against the live API from this page. Base URL: `https://api.brilliantwear.com`.
 
@@ -4669,7 +4669,7 @@ Every grant, offer and read is written to an audit log before an answer is retur
 
 ### What is on for your organization
 
-Areas of the platform are switched per organization. Without a switch an area is on. The partner area (`/v1/brands`, `/v1/partners`), the Fleet console and the developer MCP server can each be switched off for an organization by BrilliantWear. A signed-in request to a switched-off area answers `403` with code `MODULE_OFF`. Switching is in effect only where BrilliantWear has enabled it; until then every area is on. Ask your BrilliantWear contact which areas are switched off for your organization.
+Areas of the platform are switched per organization. Without a switch an area is on. The partner area (`/v1/brands`, `/v1/partners`), the Fleet console and the developer MCP server can each be switched off for an organization by BrilliantWear. A signed-in request to a switched-off area answers `403` with code `MODULE_OFF` (the Fleet console answers `module_off` in its own error shape). Switching is in effect only where BrilliantWear has enabled it; until then every area is on. Ask your BrilliantWear contact which areas are switched off for your organization.
 
 A brand is public only after BrilliantWear sets it active, and a customer fleet exists only after it is created for the customer. Where a page says "available to organizations BrilliantWear has set up", ask your BrilliantWear contact whether yours is.
 
@@ -4867,7 +4867,7 @@ The list is `GET /v1/organizations/<org-id>/fleet` (limit up to 500). A device l
 
 ### The phones view
 
-The phones view shows the phones your devices connect to: platform (`ios`, `android` or `web`), system and app version, which of your devices are on each phone, and whether the phone is active. `OWNER`, `ADMIN` and `FLEET_MANAGER` can read it.
+The phones view shows the phones your devices connect to: platform (`ios`, `android` or `web`), model, system and app version, which of your devices are on each phone, and whether the phone is active. `OWNER`, `ADMIN` and `FLEET_MANAGER` can read it.
 
 - `GET /v1/organizations/<org-id>/hosts` lists phones. Filters: `query`, `platform`, `state` (`active`, `recent`, `idle`, `signed_out`), `page`, `pageSize` (up to 100).
 - `GET /v1/organizations/<org-id>/hosts/summary` returns counts by platform and app version.
