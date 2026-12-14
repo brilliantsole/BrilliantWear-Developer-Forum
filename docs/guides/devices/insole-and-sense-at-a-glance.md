@@ -22,6 +22,8 @@ Each insole has:
 - 2 haptic motors, one at the front and one at the rear. Each can be driven on its own.
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../assets/illustrations/insole-at-a-glance-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="../../assets/illustrations/insole-at-a-glance-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/insole-at-a-glance-dark.svg">
   <img alt="A right insole seen from above, with its 8 pressure sensors, 2 haptic motors and the charge ring named" src="../../assets/illustrations/insole-at-a-glance.svg" width="720">
 </picture>

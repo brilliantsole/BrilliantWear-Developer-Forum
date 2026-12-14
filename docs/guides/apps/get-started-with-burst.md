@@ -36,6 +36,8 @@ Burst measures athletic performance for training and fun. Its own note says: "It
 9. After you sign in, Burst asks **What should we call you?** Type a name or select **Skip for now**.
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../assets/illustrations/burst-vertical-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="../../assets/illustrations/burst-vertical-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/burst-vertical-dark.svg">
   <img alt="The Vertical jump in four poses: hold still, a quick dip, straight up with the arms high, and a landing on the same spot" src="../../assets/illustrations/burst-vertical.svg" width="720">
 </picture>

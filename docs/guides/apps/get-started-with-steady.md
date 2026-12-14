@@ -39,6 +39,8 @@ Steady is a web app from BrilliantWear. It turns insole readings into everyday w
 10. Go about your day wearing the insoles. Steady measures while they are connected.
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../assets/illustrations/steady-hello-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="../../assets/illustrations/steady-hello-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/steady-hello-dark.svg">
   <img alt="A person stands and presses their toes into the floor three times; the toe sensors of the insole light up" src="../../assets/illustrations/steady-hello.svg" width="720">
 </picture>

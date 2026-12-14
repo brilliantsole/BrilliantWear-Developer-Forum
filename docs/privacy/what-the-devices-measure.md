@@ -35,6 +35,8 @@ Brilliant Sense is a small module you wear on a wrist, ankle, leg or shoe. It me
 With the BrilliantWear SDK, a device connects straight to your app. In a browser, that is over Web Bluetooth. A recording reaches the BrilliantWear cloud only if an app you use sends it there. The BrilliantWear phone app (the hub) also reports to the cloud while it is connected, without any recording: device health (battery, charging state, signal, link quality, firmware version and last seen) and details of the phone (platform, model, language, system and app version). This page covers the SDK path. It does not list everything the phone app sends.
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/illustrations/data-flow-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="../assets/illustrations/data-flow-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/data-flow-dark.svg">
   <img alt="Insoles send data over Bluetooth to your app; a recording reaches the BrilliantWear cloud only if your app sends it; the phone app also reports device health; only apps and people you allow see a recording" src="../assets/illustrations/data-flow.svg" width="720">
 </picture>
