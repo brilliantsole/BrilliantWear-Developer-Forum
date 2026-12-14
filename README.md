@@ -52,7 +52,7 @@ The two mock paths were timed from a fresh clone on 14 Dec 2026. The Web Bluetoo
 | `brilliantwear` | Talk to a device over Bluetooth from Chrome or Node | `npm install brilliantwear` |
 | `@brilliantwear/sdk` | Read a device that a phone or hub shares through the relay | `npm install @brilliantwear/sdk` |
 
-Details, versions and licences: [Install the SDKs](docs/developers/install-the-sdks.md) and [Licences](docs/developers/licences.md).
+Details, versions and licenses: [Install the SDKs](docs/developers/install-the-sdks.md) and [Licenses](docs/developers/licenses.md).
 
 ## Checking the pages
 
@@ -63,6 +63,6 @@ node scripts/check-docs.mjs     # frontmatter, links, anchors, style rules
 node scripts/build-index.mjs    # regenerates docs/index.* and the llms files
 ```
 
-## Licence
+## License
 
-The text and examples in this repository are under the [MIT licence](LICENSE). The SDK packages have their own licences: see [Licences](docs/developers/licences.md).
+The text and examples in this repository are under the [MIT license](LICENSE). The SDK packages have their own licenses: see [Licenses](docs/developers/licenses.md).

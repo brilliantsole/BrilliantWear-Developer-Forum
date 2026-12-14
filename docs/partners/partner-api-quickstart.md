@@ -97,7 +97,7 @@ Every request below is shown with placeholders. The shapes come from the API sou
 - Step 8's first call returns your brand object with `apps` in your order and `updatedAt` set to the time of your change.
 - Step 8's second call answers `404` while your brand is a draft. This is expected: the public sees a brand only after BrilliantWear sets it active. Once it is active, the call returns the registry list cut to your apps, in your order.
 
-To change the name, colour or logo, see [Branded apps](branded-apps.md#edit-the-brand).
+To change the name, color or logo, see [Branded apps](branded-apps.md#edit-the-brand).
 
 ## If it does not work
 

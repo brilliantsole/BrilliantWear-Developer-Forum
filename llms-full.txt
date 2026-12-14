@@ -1995,7 +1995,7 @@ The cloud relay carries live sensor frames from a person's hub to a viewer, such
    npm install
    ```
 
-2. Start the mock relay. It follows the documented behaviour of `wss://api.brilliantwear.com/v1/relay` but accepts any token.
+2. Start the mock relay. It follows the documented behavior of `wss://api.brilliantwear.com/v1/relay` but accepts any token.
 
    ```bash
    node relay/mock-relay.mjs
@@ -2283,7 +2283,7 @@ Event values from the device SDK. Each continuous sensor has its own event name,
 
 | `sensorType` | Value | Unit | Basis |
 |---|---|---|---|
-| `linearAcceleration` | `{ x, y, z }` | g, gravity removed, in the sensor's own frame | The SDK's graph example multiplies it by 9.8 to get metres per second squared |
+| `linearAcceleration` | `{ x, y, z }` | g, gravity removed, in the sensor's own frame | The SDK's graph example multiplies it by 9.8 to get meters per second squared |
 | `acceleration` | `{ x, y, z }` | The same accelerometer scale, gravity included | Check: hold the device still. The vector length is about 1 if the unit is g |
 | `gravity` | `{ x, y, z }` | The same scale | Check as above |
 | `gyroscope` | `{ x, y, z }` | Degrees per second | The SDK source and examples |
@@ -2316,7 +2316,7 @@ A `pressure` event holds one object, `message.pressure`:
 | `sensors` | One entry per pad: 8 on an insole, 16 on a Sense. Each has `position` (`{ x, y }`, 0 to 1 across the sensor), `rawValue` (an integer up to 65535), `scaledValue`, `normalizedValue` (0 to 1) and `weightedValue` |
 | `scaledSum` | The sum of all pad values on the device's scale |
 | `normalizedSum` | The sum of the pads after each is scaled to 0 to 1 |
-| `center`, `normalizedCenter` | The centre of pressure as `{ x, y }`, 0 to 1 across the sensor |
+| `center`, `normalizedCenter` | The center of pressure as `{ x, y }`, 0 to 1 across the sensor |
 
 Two things to know about scale:
 
@@ -2325,7 +2325,7 @@ Two things to know about scale:
 
 ## Pressure frames over the relay
 
-A relay frame is smaller than the device event. For `pressure` it holds `x` and `y`, the normalized centre of pressure, `z`, the normalized sum, and a `sensors` array of the normalized value of each pad:
+A relay frame is smaller than the device event. For `pressure` it holds `x` and `y`, the normalized center of pressure, `z`, the normalized sum, and a `sensors` array of the normalized value of each pad:
 
 ```json
 { "timestamp": 1797254675045, "x": 0.437709, "y": 0.421771, "z": 3.4584,
@@ -2351,14 +2351,14 @@ The device SDK and the cloud ingest page state different units for acceleration.
 
 | Value | Device SDK and relay | Cloud ingest |
 |---|---|---|
-| `linearAcceleration` | g, gravity removed | m/s², per BrilliantWear's sensor catalogue |
+| `linearAcceleration` | g, gravity removed | m/s², per BrilliantWear's sensor catalog |
 | `acceleration`, `gravity` | The accelerometer scale. About 1 at rest if the unit is g | m/s². About 9.81 at rest |
 | `gyroscope` | Degrees per second | Degrees per second |
-| `magnetometer` | Device scale, not labelled by the SDK | µT |
+| `magnetometer` | Device scale, not labeled by the SDK | µT |
 | Rotation quaternions | Unitless | Unitless |
 | `pressure` | Raw pad values and uncalibrated scaled values, 8 pads on an insole. No unit | The API checks no unit. The developer MCP server's sensor list labels pressure as newtons and an insole as 16 cells, which does not match the SDK. Treat pressure as uncalibrated |
 
-To upload SDK acceleration, multiply by 9.80665 first (the SDK's graph example rounds to 9.8), after you check on your own device that the vector length at rest is about 1. Record what you send in `sensorConfig.units`. Which unit is the right one for each path has not been settled between the SDK and the cloud catalogue, so treat the table as what each side states today.
+To upload SDK acceleration, multiply by 9.80665 first (the SDK's graph example rounds to 9.8), after you check on your own device that the vector length at rest is about 1. Record what you send in `sensorConfig.units`. Which unit is the right one for each path has not been settled between the SDK and the cloud catalog, so treat the table as what each side states today.
 
 ## Timestamps
 
@@ -2805,7 +2805,7 @@ Every frame has `time` (ISO 8601 in UTC), `deviceId` and `sensorType`. A number 
 | `orientation` | `heading`, `pitch`, `roll` | As the SDK reports them; see [Data formats and units](data-formats.md) |
 | `barometer`, `stepCounter` | `x` | See [Data formats and units](data-formats.md) |
 
-The motion units are the ones BrilliantWear's sensor catalogue states for the same sensors, and the API does not check them. The API accepts further sensor types for devices that are not sold today. They are not documented here. Record the units you send in `sensorConfig.units`. A value outside a range in the table makes the frame `invalid`.
+The motion units are the ones BrilliantWear's sensor catalog states for the same sensors, and the API does not check them. The API accepts further sensor types for devices that are not sold today. They are not documented here. Record the units you send in `sensorConfig.units`. A value outside a range in the table makes the frame `invalid`.
 
 ```json
 { "time": "2026-12-14T09:30:01.234Z", "deviceId": "BS-A1B2C3D4", "sensorType": "rotation", "x": 0.1, "y": 0.2, "z": 0.3, "w": 0.9, "heading": 45.0, "pitch": 10.0, "roll": -5.0 }
@@ -3000,20 +3000,20 @@ BrilliantWear publishes two JavaScript packages. Install `brilliantwear` to talk
 
 - [Get first data over Web Bluetooth](quickstart-web-bluetooth.md)
 - [Device SDK reference](device-sdk-reference.md)
-- [Licences](licences.md)
+- [Licenses](licenses.md)
 
 ---
 
-Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/developers/licences.md
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/developers/licenses.md
 Audience: build, ai | Product: sdk | Last verified: 2026-12-14 brilliantwear@0.0.10 @brilliantwear/sdk@0.1.0
 
-# Licences
+# Licenses
 
-Every version of the BrilliantWear JavaScript packages on npm today is licensed under the MIT licence. The device SDK's public source repository now carries a Business Source Licence 1.1 for its own future versions, starting at 0.1.0 of the device SDK (`brilliantwear`). That is a different number from `@brilliantwear/sdk` 0.1.0, which is a separate package and is MIT on npm. A published version keeps the licence it was published under, so check the `license` field of the exact version you install.
+Every version of the BrilliantWear JavaScript packages on npm today is licensed under the MIT license. The device SDK's public source repository now carries a Business Source License 1.1 for its own future versions, starting at 0.1.0 of the device SDK (`brilliantwear`). That is a different number from `@brilliantwear/sdk` 0.1.0, which is a separate package and is MIT on npm. A published version keeps the license it was published under, so check the `license` field of the exact version you install.
 
 ## Packages
 
-| Package | Latest on npm, 14 Dec 2026 | Licence of that version |
+| Package | Latest on npm, 14 Dec 2026 | License of that version |
 |---|---|---|
 | `brilliantwear` (device SDK) | 0.0.10 | MIT |
 | `brilliantsole` (the device SDK's earlier name) | 0.0.79 | MIT |
@@ -3027,33 +3027,33 @@ npm view brilliantwear@0.0.10 license
 
 ## Source repository
 
-The device SDK's public repository, `brilliantsole/BrilliantWear-JavaScript-SDK`, says in its README that the source is available under the Business Source Licence 1.1 starting with version 0.1.0 of the device SDK, which no version on npm carries as of 14 Dec 2026. Releases before 0.1.0 remain MIT, and the repository's `examples` folder remains MIT. Each version converts to the GNU General Public License, version 2 or later, four years after it is published.
+The device SDK's public repository, `brilliantsole/BrilliantWear-JavaScript-SDK`, says in its README that the source is available under the Business Source License 1.1 starting with version 0.1.0 of the device SDK, which no version on npm carries as of 14 Dec 2026. Releases before 0.1.0 remain MIT, and the repository's `examples` folder remains MIT. Each version converts to the GNU General Public License, version 2 or later, four years after it is published.
 
-Under that licence you can use, modify and ship the code:
+Under that license you can use, modify and ship the code:
 
-- on BrilliantWear devices and on devices on BrilliantWear's list of authorised devices;
+- on BrilliantWear devices and on devices on BrilliantWear's list of authorized devices;
 - in apps, services and tools that talk to those devices, on any phone, computer or server;
 - for personal, academic and non-profit purposes on any hardware;
 - for development, testing, evaluation and prototyping on any hardware.
 
-A commercial licence is needed to run the code in a shipping product on hardware that is not an authorised device. Ask `licensing@brilliantwear.com`.
+A commercial license is needed to run the code in a shipping product on hardware that is not an authorized device. Ask `licensing@brilliantwear.com`.
 
 ## What this means for you
 
-- **You build an app for BrilliantWear insoles or Sense.** The licence lets you ship it commercially. You do not need a separate licence.
+- **You build an app for BrilliantWear insoles or Sense.** The license lets you ship it commercially. You do not need a separate license.
 - **You build hardware of your own and want to run the SDK on it.** Write to `licensing@brilliantwear.com` first.
 - **You use the published npm versions.** They are MIT today.
 
-This page is a summary, not legal advice. The licence texts in each repository and package are what applies.
+This page is a summary, not legal advice. The license texts in each repository and package are what applies.
 
 ## This repository
 
-The documentation and examples in this repository are under the MIT licence in the repository's `LICENSE` file.
+The documentation and examples in this repository are under the MIT license in the repository's `LICENSE` file.
 
 ## Limits
 
-- The list of authorised devices is referred to by the licence. This page does not reproduce it.
-- The cloud API has its own terms of use, separate from the SDK licences.
+- The list of authorized devices is referred to by the license. This page does not reproduce it.
+- The cloud API has its own terms of use, separate from the SDK licenses.
 
 ## Related
 
@@ -3069,7 +3069,7 @@ Audience: build, ai | Product: api | Last verified: 2026-12-14 cloud_app@4161fd3
 
 BrilliantWear runs a remote MCP (Model Context Protocol) server at `https://api.brilliantwear.com/mcp`. Connect it to Claude Code or any MCP client and the model can read the API spec, validate your app manifest, register extension schemas for your own app, and run your worker against synthetic sensor data. The developer tools never touch any real person's data. A second, separate scope lets a connected AI app read summaries of your own data, and only if you approve it.
 
-The tool behaviour below comes from the server source. It was not run against the live server from this page.
+The tool behavior below comes from the server source. It was not run against the live server from this page.
 
 ## Connect
 
@@ -3237,7 +3237,7 @@ On 14 Dec 2026 the two mock paths were walked from a fresh clone with the publis
 ## Related
 
 - [Install the SDKs](install-the-sdks.md)
-- [Licences](licences.md)
+- [Licenses](licenses.md)
 - [Documentation style guide](../style-guide.md)
 
 ---
@@ -3300,7 +3300,7 @@ The page prints one JSON object that updates as data arrives:
 | `orientation` | `{ heading, pitch, roll }` in degrees, from the `gameRotation` sensor |
 | `pressure.scaledSum` | The sum of all pads, on the device's own scale |
 | `pressure.normalizedSum` | The sum of all pads, each pad scaled to 0 to 1 |
-| `pressure.normalizedCenter` | `{ x, y }`, the centre of pressure, 0 to 1 across the sensor |
+| `pressure.normalizedCenter` | `{ x, y }`, the center of pressure, 0 to 1 across the sensor |
 
 If no device is awake nearby, the chooser stays empty. When you close it, the page prints `No device connected.` and the browser console logs `NotFoundError: User cancelled the requestDevice() chooser`. That is normal.
 
@@ -4159,7 +4159,7 @@ Audience: build, run, ai | Product: platform | Last verified: 2026-12-14 cloud_a
 
 # Branded apps
 
-A hardware partner has a brand: a display name, a key colour, an optional logo, and an ordered list of BrilliantWear apps its customers see. A brand can only narrow the public catalog: it lists apps the registry has released, plus any app BrilliantWear has offered to your brand. Anyone can read a live brand without signing in. Your owners and admins edit it. BrilliantWear creates the brand and sets it live.
+A hardware partner has a brand: a display name, a key color, an optional logo, and an ordered list of BrilliantWear apps its customers see. A brand can only narrow the public catalog: it lists apps the registry has released, plus any app BrilliantWear has offered to your brand. Anyone can read a live brand without signing in. Your owners and admins edit it. BrilliantWear creates the brand and sets it live.
 
 The examples use an invented brand called "Acme Wearables" with the id `acme-wearables`. Request and response shapes come from the API source and were not run against the live API from this page. Base URL: `https://api.brilliantwear.com`.
 
@@ -4187,7 +4187,7 @@ The brand owner's organization id is never in a public answer.
 |---|---|
 | Read a live brand and its apps | Anyone, no sign-in |
 | Read a draft brand | Its managers (send your token) and BrilliantWear admins |
-| Edit name, colour, logo; replace the app list | An accepted `OWNER` or `ADMIN` of the owning organization, or a BrilliantWear platform admin |
+| Edit name, color, logo; replace the app list | An accepted `OWNER` or `ADMIN` of the owning organization, or a BrilliantWear platform admin |
 | Create a brand, set `status` to `active`, take a live brand back to `draft`, turn off `poweredByBrilliantWear`, set `requiredTargets` | BrilliantWear platform admin only. An owner gets `403`. |
 
 A pending invite does not count as owner or admin. Writes take a signed-in user session. App tokens and API keys are refused. Every write is audited with the actor, and an optional `reason` of 3 to 500 characters.
@@ -4300,7 +4300,7 @@ The same answer as the registry, cut to your brand's apps in your brand's order.
 
 | Status | Meaning |
 |---|---|
-| `400` | Validation failed: bad colour or logo, a slug that is neither released nor offered to your brand, a repeat, more than 200, nothing to change. |
+| `400` | Validation failed: bad color or logo, a slug that is neither released nor offered to your brand, a repeat, more than 200, nothing to change. |
 | `401` | Not signed in, or a token that was sent is bad. |
 | `403` | Not an accepted owner or admin, an app token or key was used, or the change is BrilliantWear's to make. |
 | `404` | Unknown brand, draft brand to a stranger, or closed owner. |
@@ -4628,7 +4628,7 @@ What you get, and where it is explained:
 |---|---|---|---|
 | Portal | Your organization, members, invites, device views and modules | Partner and enterprise staff | [Partner portal](partner-portal.md) |
 | Fleet console | People, groups, app assignment, policy and an audit trail for a customer's devices | Enterprise operators, and a partner overseeing its customers | [Fleet console](fleet-console.md) |
-| Branded apps | Your display name, colour, logo and the list of apps your customers see | Hardware partners | [Branded apps](branded-apps.md) |
+| Branded apps | Your display name, color, logo and the list of apps your customers see | Hardware partners | [Branded apps](branded-apps.md) |
 | Data grants | Two controlled reads: your own apps' data per wearer, and device facts from a customer | Partners and developers | [Data grants](data-grants.md) |
 | Partner API | The same calls from code | Developers | [Partner API quickstart](partner-api-quickstart.md) |
 
@@ -4788,7 +4788,7 @@ Every request below is shown with placeholders. The shapes come from the API sou
 - Step 8's first call returns your brand object with `apps` in your order and `updatedAt` set to the time of your change.
 - Step 8's second call answers `404` while your brand is a draft. This is expected: the public sees a brand only after BrilliantWear sets it active. Once it is active, the call returns the registry list cut to your apps, in your order.
 
-To change the name, colour or logo, see [Branded apps](branded-apps.md#edit-the-brand).
+To change the name, color or logo, see [Branded apps](branded-apps.md#edit-the-brand).
 
 ## If it does not work
 
@@ -5829,6 +5829,7 @@ Number the steps in a task page. One action per step. Say what the reader should
 - Lead with the answer, then the detail. Say what the person can do, then give the reading behind it.
 - Write about people, not devices: "you see your weight shift", not "the pressure subsystem reports".
 - Short sentences. Active voice. Present tense. "You" for the reader.
+- US spelling: organization, license, behavior, center, catalog, color. Field names and error codes stay exactly as the API spells them.
 - A model output or an AI suggestion is a suggestion with a stated confidence, never a verdict.
 - Do not use: revolutionary, seamless, cutting-edge, game-changing, unlock, leverage, robust, world-class, simply, just, easily, obviously. <!-- check:skip -->
 - No emoji, no icons-as-words, no marketing adjectives. Use plain bold only for UI labels and for the lead-ins named above.
@@ -5857,7 +5858,7 @@ This repo is public. A page may contain only what is public or live today.
 - **No partner or customer names**, and no quotes from them. Say "a hardware partner" or "a clinic".
 - **No internal detail.** No internal hostnames, account IDs, ARNs, cluster or queue names, repository names that are private, or infrastructure beyond the public endpoints `api.brilliantwear.com` and `portal.brilliantwear.com`.
 - **No secrets.** No real keys, tokens, cookies or passwords, including expired ones. Use the placeholder forms below.
-- **No firmware.** Describe a device by what the SDK and the API expose. Never describe its firmware, memory map or boot behaviour.
+- **No firmware.** Describe a device by what the SDK and the API expose. Never describe its firmware, memory map or boot behavior.
 - **No claims you have not run.** If you did not run it or read it in the current source, do not write it.
 
 Placeholders for secrets and IDs in examples:

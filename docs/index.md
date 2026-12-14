@@ -72,7 +72,7 @@ Every page in this knowledge base, grouped by section, with who it is for and wh
 | [API errors](developers/errors.md) | build, ai | api | 2026-12-14 cloud_app@4161fd39 |
 | [Ingest recordings](developers/ingest-recordings.md) | build, ai | api | 2026-12-14 cloud_app@4161fd39 |
 | [Install the SDKs](developers/install-the-sdks.md) | build, ai | sdk | 2026-12-14 brilliantwear@0.0.10 @brilliantwear/sdk@0.1.0 |
-| [Licences](developers/licences.md) | build, ai | sdk | 2026-12-14 brilliantwear@0.0.10 @brilliantwear/sdk@0.1.0 |
+| [Licenses](developers/licenses.md) | build, ai | sdk | 2026-12-14 brilliantwear@0.0.10 @brilliantwear/sdk@0.1.0 |
 | [Developer MCP server](developers/mcp-server.md) | build, ai | api | 2026-12-14 cloud_app@4161fd39 |
 | [Build on BrilliantWear](developers/overview.md) | build, ai | platform | 2026-12-14 brilliantwear@0.0.10 @brilliantwear/sdk@0.1.0 cloud_app@4161fd39 |
 | [Get first data over Web Bluetooth](developers/quickstart-web-bluetooth.md) | build, ai | sdk | 2026-12-14 brilliantwear@0.0.10 |

@@ -56,5 +56,5 @@ On 14 Dec 2026 the two mock paths were walked from a fresh clone with the publis
 ## Related
 
 - [Install the SDKs](install-the-sdks.md)
-- [Licences](licences.md)
+- [Licenses](licenses.md)
 - [Documentation style guide](../style-guide.md)

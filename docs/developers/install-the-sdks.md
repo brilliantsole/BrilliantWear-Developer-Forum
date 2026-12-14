@@ -6,7 +6,7 @@ last_verified: "2026-12-14 brilliantwear@0.0.10 @brilliantwear/sdk@0.1.0"
 related:
   - docs/developers/overview.md
   - docs/developers/quickstart-web-bluetooth.md
-  - docs/developers/licences.md
+  - docs/developers/licenses.md
 ---
 
 # Install the SDKs
@@ -66,4 +66,4 @@ BrilliantWear publishes two JavaScript packages. Install `brilliantwear` to talk
 
 - [Get first data over Web Bluetooth](quickstart-web-bluetooth.md)
 - [Device SDK reference](device-sdk-reference.md)
-- [Licences](licences.md)
+- [Licenses](licenses.md)

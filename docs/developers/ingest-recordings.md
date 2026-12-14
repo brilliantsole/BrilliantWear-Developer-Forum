@@ -101,7 +101,7 @@ Every frame has `time` (ISO 8601 in UTC), `deviceId` and `sensorType`. A number 
 | `orientation` | `heading`, `pitch`, `roll` | As the SDK reports them; see [Data formats and units](data-formats.md) |
 | `barometer`, `stepCounter` | `x` | See [Data formats and units](data-formats.md) |
 
-The motion units are the ones BrilliantWear's sensor catalogue states for the same sensors, and the API does not check them. The API accepts further sensor types for devices that are not sold today. They are not documented here. Record the units you send in `sensorConfig.units`. A value outside a range in the table makes the frame `invalid`.
+The motion units are the ones BrilliantWear's sensor catalog states for the same sensors, and the API does not check them. The API accepts further sensor types for devices that are not sold today. They are not documented here. Record the units you send in `sensorConfig.units`. A value outside a range in the table makes the frame `invalid`.
 
 ```json
 { "time": "2026-12-14T09:30:01.234Z", "deviceId": "BS-A1B2C3D4", "sensorType": "rotation", "x": 0.1, "y": 0.2, "z": 0.3, "w": 0.9, "heading": 45.0, "pitch": 10.0, "roll": -5.0 }

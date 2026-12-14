@@ -41,9 +41,9 @@ Both scripts need Node 18 or later and have no dependencies to install.
 - Anything copied from device firmware.
 - Marketing language. See the voice rules in the style guide.
 
-## Licence
+## License
 
-Contributions are made under this repository's [MIT licence](LICENSE). The SDKs and the cloud platform have their own licences, stated on the [Licences](docs/developers/licences.md) page.
+Contributions are made under this repository's [MIT license](LICENSE). The SDKs and the cloud platform have their own licenses, stated on the [Licenses](docs/developers/licenses.md) page.
 
 ## Conduct
 

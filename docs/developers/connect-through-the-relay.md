@@ -31,7 +31,7 @@ The cloud relay carries live sensor frames from a person's hub to a viewer, such
    npm install
    ```
 
-2. Start the mock relay. It follows the documented behaviour of `wss://api.brilliantwear.com/v1/relay` but accepts any token.
+2. Start the mock relay. It follows the documented behavior of `wss://api.brilliantwear.com/v1/relay` but accepts any token.
 
    ```bash
    node relay/mock-relay.mjs

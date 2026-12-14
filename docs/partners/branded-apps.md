@@ -13,7 +13,7 @@ related:
 
 # Branded apps
 
-A hardware partner has a brand: a display name, a key colour, an optional logo, and an ordered list of BrilliantWear apps its customers see. A brand can only narrow the public catalog: it lists apps the registry has released, plus any app BrilliantWear has offered to your brand. Anyone can read a live brand without signing in. Your owners and admins edit it. BrilliantWear creates the brand and sets it live.
+A hardware partner has a brand: a display name, a key color, an optional logo, and an ordered list of BrilliantWear apps its customers see. A brand can only narrow the public catalog: it lists apps the registry has released, plus any app BrilliantWear has offered to your brand. Anyone can read a live brand without signing in. Your owners and admins edit it. BrilliantWear creates the brand and sets it live.
 
 The examples use an invented brand called "Acme Wearables" with the id `acme-wearables`. Request and response shapes come from the API source and were not run against the live API from this page. Base URL: `https://api.brilliantwear.com`.
 
@@ -41,7 +41,7 @@ The brand owner's organization id is never in a public answer.
 |---|---|
 | Read a live brand and its apps | Anyone, no sign-in |
 | Read a draft brand | Its managers (send your token) and BrilliantWear admins |
-| Edit name, colour, logo; replace the app list | An accepted `OWNER` or `ADMIN` of the owning organization, or a BrilliantWear platform admin |
+| Edit name, color, logo; replace the app list | An accepted `OWNER` or `ADMIN` of the owning organization, or a BrilliantWear platform admin |
 | Create a brand, set `status` to `active`, take a live brand back to `draft`, turn off `poweredByBrilliantWear`, set `requiredTargets` | BrilliantWear platform admin only. An owner gets `403`. |
 
 A pending invite does not count as owner or admin. Writes take a signed-in user session. App tokens and API keys are refused. Every write is audited with the actor, and an optional `reason` of 3 to 500 characters.
@@ -154,7 +154,7 @@ The same answer as the registry, cut to your brand's apps in your brand's order.
 
 | Status | Meaning |
 |---|---|
-| `400` | Validation failed: bad colour or logo, a slug that is neither released nor offered to your brand, a repeat, more than 200, nothing to change. |
+| `400` | Validation failed: bad color or logo, a slug that is neither released nor offered to your brand, a repeat, more than 200, nothing to change. |
 | `401` | Not signed in, or a token that was sent is bad. |
 | `403` | Not an accepted owner or admin, an app token or key was used, or the change is BrilliantWear's to make. |
 | `404` | Unknown brand, draft brand to a stranger, or closed owner. |

@@ -65,7 +65,7 @@ The page prints one JSON object that updates as data arrives:
 | `orientation` | `{ heading, pitch, roll }` in degrees, from the `gameRotation` sensor |
 | `pressure.scaledSum` | The sum of all pads, on the device's own scale |
 | `pressure.normalizedSum` | The sum of all pads, each pad scaled to 0 to 1 |
-| `pressure.normalizedCenter` | `{ x, y }`, the centre of pressure, 0 to 1 across the sensor |
+| `pressure.normalizedCenter` | `{ x, y }`, the center of pressure, 0 to 1 across the sensor |
 
 If no device is awake nearby, the chooser stays empty. When you close it, the page prints `No device connected.` and the browser console logs `NotFoundError: User cancelled the requestDevice() chooser`. That is normal.
 

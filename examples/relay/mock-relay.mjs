@@ -1,5 +1,5 @@
 // A local stand-in for the BrilliantWear cloud relay, for trying the relay protocol without an account.
-// It follows the documented behaviour of wss://api.brilliantwear.com/v1/relay:
+// It follows the documented behavior of wss://api.brilliantwear.com/v1/relay:
 //   POST /v1/relay/session            -> 201 { sessionId } (64 hex characters)
 //   POST /v1/ws-ticket                -> { ticket, expiresIn: 30 }: a one-time ticket for ?ticket= (30 s, single use)
 //   GET  /v1/relay?role=hub|client&sessionId=<64 hex>   with an Authorization header, ?ticket=<ticket>, or ?token=<token> (deprecated)

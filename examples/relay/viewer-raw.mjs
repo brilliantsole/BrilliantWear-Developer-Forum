@@ -24,7 +24,7 @@ ws.on('message', (raw) => {
     if (batches === 1) console.log('first batch:', JSON.stringify({ ...m, frames: m.frames.slice(0, 1) }));
     if (batches === 5) {
       const f = m.frames.at(-1);
-      console.log(`pressure frame: ${f.sensors.length} pad values, centre of pressure (${f.x}, ${f.y}), sum ${f.z}`);
+      console.log(`pressure frame: ${f.sensors.length} pad values, center of pressure (${f.x}, ${f.y}), sum ${f.z}`);
       ws.close();
     }
   } else {

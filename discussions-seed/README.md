@@ -7,5 +7,6 @@ These are drafts for the first posts in this repository's Discussions. Nothing h
 | `welcome.md` | Announcements (pin) | What this place is, where to start, how to ask, what not to post |
 | `announcement-knowledge-base.md` | Announcements | The knowledge base is open, what it covers, how to report a mistake |
 | `qa-*.md` | Q&A | Starter questions with answers, each pointing to the page that holds the full answer |
+| `developers-*.md` | Developers | Starter questions from builders, each with the answer and the page that holds the detail |
 
 Rules for every seed post: say only what is live today, link to the page that holds the detail, never name people or customers, and keep the first two sentences a complete answer.

@@ -26,7 +26,7 @@ What you get, and where it is explained:
 |---|---|---|---|
 | Portal | Your organization, members, invites, device views and modules | Partner and enterprise staff | [Partner portal](partner-portal.md) |
 | Fleet console | People, groups, app assignment, policy and an audit trail for a customer's devices | Enterprise operators, and a partner overseeing its customers | [Fleet console](fleet-console.md) |
-| Branded apps | Your display name, colour, logo and the list of apps your customers see | Hardware partners | [Branded apps](branded-apps.md) |
+| Branded apps | Your display name, color, logo and the list of apps your customers see | Hardware partners | [Branded apps](branded-apps.md) |
 | Data grants | Two controlled reads: your own apps' data per wearer, and device facts from a customer | Partners and developers | [Data grants](data-grants.md) |
 | Partner API | The same calls from code | Developers | [Partner API quickstart](partner-api-quickstart.md) |
 

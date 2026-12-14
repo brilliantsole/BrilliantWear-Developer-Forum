@@ -80,6 +80,7 @@ Number the steps in a task page. One action per step. Say what the reader should
 - Lead with the answer, then the detail. Say what the person can do, then give the reading behind it.
 - Write about people, not devices: "you see your weight shift", not "the pressure subsystem reports".
 - Short sentences. Active voice. Present tense. "You" for the reader.
+- US spelling: organization, license, behavior, center, catalog, color. Field names and error codes stay exactly as the API spells them.
 - A model output or an AI suggestion is a suggestion with a stated confidence, never a verdict.
 - Do not use: revolutionary, seamless, cutting-edge, game-changing, unlock, leverage, robust, world-class, simply, just, easily, obviously. <!-- check:skip -->
 - No emoji, no icons-as-words, no marketing adjectives. Use plain bold only for UI labels and for the lead-ins named above.
@@ -108,7 +109,7 @@ This repo is public. A page may contain only what is public or live today.
 - **No partner or customer names**, and no quotes from them. Say "a hardware partner" or "a clinic".
 - **No internal detail.** No internal hostnames, account IDs, ARNs, cluster or queue names, repository names that are private, or infrastructure beyond the public endpoints `api.brilliantwear.com` and `portal.brilliantwear.com`.
 - **No secrets.** No real keys, tokens, cookies or passwords, including expired ones. Use the placeholder forms below.
-- **No firmware.** Describe a device by what the SDK and the API expose. Never describe its firmware, memory map or boot behaviour.
+- **No firmware.** Describe a device by what the SDK and the API expose. Never describe its firmware, memory map or boot behavior.
 - **No claims you have not run.** If you did not run it or read it in the current source, do not write it.
 
 Placeholders for secrets and IDs in examples:

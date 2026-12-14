@@ -14,7 +14,7 @@ related:
 
 BrilliantWear runs a remote MCP (Model Context Protocol) server at `https://api.brilliantwear.com/mcp`. Connect it to Claude Code or any MCP client and the model can read the API spec, validate your app manifest, register extension schemas for your own app, and run your worker against synthetic sensor data. The developer tools never touch any real person's data. A second, separate scope lets a connected AI app read summaries of your own data, and only if you approve it.
 
-The tool behaviour below comes from the server source. It was not run against the live server from this page.
+The tool behavior below comes from the server source. It was not run against the live server from this page.
 
 ## Connect
 

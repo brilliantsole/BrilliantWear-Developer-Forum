@@ -493,16 +493,16 @@
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/install-the-sdks.md"
   },
   {
-    "path": "docs/developers/licences.md",
-    "title": "Licences",
+    "path": "docs/developers/licenses.md",
+    "title": "Licenses",
     "audience": [
       "build",
       "ai"
     ],
     "product": "sdk",
     "last_verified": "2026-12-14 brilliantwear@0.0.10 @brilliantwear/sdk@0.1.0",
-    "summary": "Every version of the BrilliantWear JavaScript packages on npm today is licensed under the MIT licence. The device SDK's public source repository now carries a Business Source Licence 1.1 for its own future versions, starting at 0.1.0 of the device SDK (brilliantwear). That is a different number from @brilliantwear/sdk 0.1.0, which is a separate package and is MIT on npm. A published version keeps the licence it was published under, so check the license field of the exact version you install.",
-    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/licences.md"
+    "summary": "Every version of the BrilliantWear JavaScript packages on npm today is licensed under the MIT license. The device SDK's public source repository now carries a Business Source License 1.1 for its own future versions, starting at 0.1.0 of the device SDK (brilliantwear). That is a different number from @brilliantwear/sdk 0.1.0, which is a separate package and is MIT on npm. A published version keeps the license it was published under, so check the license field of the exact version you install.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/licenses.md"
   },
   {
     "path": "docs/developers/mcp-server.md",
@@ -622,7 +622,7 @@
     ],
     "product": "platform",
     "last_verified": "2026-12-14 cloud_app@4161fd39",
-    "summary": "A hardware partner has a brand: a display name, a key colour, an optional logo, and an ordered list of BrilliantWear apps its customers see. A brand can only narrow the public catalog: it lists apps the registry has released, plus any app BrilliantWear has offered to your brand. Anyone can read a live brand without signing in. Your owners and admins edit it. BrilliantWear creates the brand and sets it live.",
+    "summary": "A hardware partner has a brand: a display name, a key color, an optional logo, and an ordered list of BrilliantWear apps its customers see. A brand can only narrow the public catalog: it lists apps the registry has released, plus any app BrilliantWear has offered to your brand. Anyone can read a live brand without signing in. Your owners and admins edit it. BrilliantWear creates the brand and sets it live.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/branded-apps.md"
   },
   {

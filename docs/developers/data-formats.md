@@ -31,7 +31,7 @@ Event values from the device SDK. Each continuous sensor has its own event name,
 
 | `sensorType` | Value | Unit | Basis |
 |---|---|---|---|
-| `linearAcceleration` | `{ x, y, z }` | g, gravity removed, in the sensor's own frame | The SDK's graph example multiplies it by 9.8 to get metres per second squared |
+| `linearAcceleration` | `{ x, y, z }` | g, gravity removed, in the sensor's own frame | The SDK's graph example multiplies it by 9.8 to get meters per second squared |
 | `acceleration` | `{ x, y, z }` | The same accelerometer scale, gravity included | Check: hold the device still. The vector length is about 1 if the unit is g |
 | `gravity` | `{ x, y, z }` | The same scale | Check as above |
 | `gyroscope` | `{ x, y, z }` | Degrees per second | The SDK source and examples |
@@ -64,7 +64,7 @@ A `pressure` event holds one object, `message.pressure`:
 | `sensors` | One entry per pad: 8 on an insole, 16 on a Sense. Each has `position` (`{ x, y }`, 0 to 1 across the sensor), `rawValue` (an integer up to 65535), `scaledValue`, `normalizedValue` (0 to 1) and `weightedValue` |
 | `scaledSum` | The sum of all pad values on the device's scale |
 | `normalizedSum` | The sum of the pads after each is scaled to 0 to 1 |
-| `center`, `normalizedCenter` | The centre of pressure as `{ x, y }`, 0 to 1 across the sensor |
+| `center`, `normalizedCenter` | The center of pressure as `{ x, y }`, 0 to 1 across the sensor |
 
 Two things to know about scale:
 
@@ -73,7 +73,7 @@ Two things to know about scale:
 
 ## Pressure frames over the relay
 
-A relay frame is smaller than the device event. For `pressure` it holds `x` and `y`, the normalized centre of pressure, `z`, the normalized sum, and a `sensors` array of the normalized value of each pad:
+A relay frame is smaller than the device event. For `pressure` it holds `x` and `y`, the normalized center of pressure, `z`, the normalized sum, and a `sensors` array of the normalized value of each pad:
 
 ```json
 { "timestamp": 1797254675045, "x": 0.437709, "y": 0.421771, "z": 3.4584,
@@ -99,14 +99,14 @@ The device SDK and the cloud ingest page state different units for acceleration.
 
 | Value | Device SDK and relay | Cloud ingest |
 |---|---|---|
-| `linearAcceleration` | g, gravity removed | m/s², per BrilliantWear's sensor catalogue |
+| `linearAcceleration` | g, gravity removed | m/s², per BrilliantWear's sensor catalog |
 | `acceleration`, `gravity` | The accelerometer scale. About 1 at rest if the unit is g | m/s². About 9.81 at rest |
 | `gyroscope` | Degrees per second | Degrees per second |
-| `magnetometer` | Device scale, not labelled by the SDK | µT |
+| `magnetometer` | Device scale, not labeled by the SDK | µT |
 | Rotation quaternions | Unitless | Unitless |
 | `pressure` | Raw pad values and uncalibrated scaled values, 8 pads on an insole. No unit | The API checks no unit. The developer MCP server's sensor list labels pressure as newtons and an insole as 16 cells, which does not match the SDK. Treat pressure as uncalibrated |
 
-To upload SDK acceleration, multiply by 9.80665 first (the SDK's graph example rounds to 9.8), after you check on your own device that the vector length at rest is about 1. Record what you send in `sensorConfig.units`. Which unit is the right one for each path has not been settled between the SDK and the cloud catalogue, so treat the table as what each side states today.
+To upload SDK acceleration, multiply by 9.80665 first (the SDK's graph example rounds to 9.8), after you check on your own device that the vector length at rest is about 1. Record what you send in `sensorConfig.units`. Which unit is the right one for each path has not been settled between the SDK and the cloud catalog, so treat the table as what each side states today.
 
 ## Timestamps
 
