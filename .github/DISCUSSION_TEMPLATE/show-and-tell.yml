@@ -1,0 +1,35 @@
+title: "[Show and tell] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Show what you made with BrilliantWear. A screenshot, a short clip or a link to the code is welcome.
+        Do not post other people's recordings or anything that identifies a person without their say-so.
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you build?
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How does it work?
+      description: Which device, SDK or API parts you used, and anything that surprised you.
+    validations:
+      required: false
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Code, demo or write-up, if you have one.
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before you post
+      options:
+        - label: Nothing in this post includes keys, tokens or personal data about anyone else.
+          required: true

@@ -1,0 +1,39 @@
+title: "[Idea] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One idea per post. Say what is hard today, so it is clear what the idea fixes.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part?
+      options:
+        - Devices
+        - Portal
+        - SDK
+        - REST API or relay
+        - Documentation
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is hard or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like instead?
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: What do you do now?
+      description: Any workaround helps us see how much the idea matters.
+    validations:
+      required: false

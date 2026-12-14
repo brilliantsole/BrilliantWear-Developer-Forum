@@ -5,7 +5,7 @@ Thank you for helping keep this knowledge base correct. You can fix a page, add 
 ## Report a mistake or a gap
 
 - **A page is wrong or out of date.** Open a [Discussion](https://github.com/brilliantsole/BrilliantWear-Developer-Forum/discussions/new?category=q-a) in Q&A, or a pull request with the fix. Name the page, the sentence, and what you saw instead.
-- **You are stuck.** Ask in Q&A. Say which device or SDK version you use, what you ran, what you expected and what happened. A short code sample that fails is the fastest way to an answer.
+- **You are stuck.** Ask in Q&A if it is about wearing a device, running a team or using the portal, and in Developers if it is about the SDK, relay, API or webhooks. Say which device or SDK version you use, what you ran, what you expected and what happened. A short code sample that fails is the fastest way to an answer.
 - **You have an idea.** Post it in Ideas. One idea per post.
 - **You built something.** Show it in Show and tell.
 - **A security problem.** Do not post it in a Discussion or an issue. Use the **Report a vulnerability** button on this repository's Security tab, so the report stays private until it is fixed.
