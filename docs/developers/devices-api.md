@@ -17,6 +17,7 @@ The devices routes register a wearable to a person, list the devices a person ow
 
 ## Who a request acts for
 
+<!-- doctest: check hook=device-credentials target=stack -->
 | Credential | Acts for | Needs |
 |---|---|---|
 | User access token | The person who signed in | Nothing more |
@@ -73,6 +74,7 @@ Content-Type: application/json
 }
 ```
 
+<!-- doctest: check hook=device-register-rules target=stack -->
 | Field | Required | Rule |
 |---|---|---|
 | `serialNumber` or `id` | One of them | 1 to 100 characters. If you send both they must be equal |

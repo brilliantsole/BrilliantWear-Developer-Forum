@@ -59,6 +59,8 @@ function refused(what, r, wrong, gaps) {
   if (r.status >= 500) gaps.push(`${what} answers ${r.status}, not 400`);
   else wrong.push(`${what}: expected a refusal (400), the API answered ${r.status} ${r.text.slice(0, 90)}`);
 }
+// Cleanup for a device a check registered: the owner releases it (DELETE answers 204).
+const releaseDevice = (c, actor, serial) => async () => { const d = await c.api(actor, 'DELETE', `/v1/devices/${serial}`); if (d.status !== 204) throw new Error(`releasing device ${serial} answered ${d.status}`); };
 // Cleanup for a webhook a check made (DELETE deactivates it and answers 204).
 const dropWebhook = (c, id) => async () => { const d = await c.api('dev', 'DELETE', `/v1/webhooks/${id}`); if (d.status !== 204) throw new Error(`deactivating webhook ${id} answered ${d.status}`); };
 // An app a check made: deleted (switched off) when the run ends, also after a failure or Ctrl+C.
@@ -455,6 +457,130 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
       else if (ticket.json?.expiresIn !== ticketWant) wrong.push(`the ticket says expiresIn ${ticket.json?.expiresIn}; the table says ${ticketWant} s`);
       if (wrong.length) throw new Error(wrong.join('; '));
       return { status: 'passed', note: `access token ${want} s and ticket ${ticketWant} s read back; ${Object.keys(rows).length - 2} rows need state or time this run does not build` };
+    },
+  },
+
+  // devices-api.md, "Who a request acts for": an API key is always refused with the documented message, and a user
+  // session is not. The OAuth rows need a consent this run does not build.
+  'device-credentials': {
+    async check(b, c) {
+      const rows = c.tableRows(b.body);
+      const keyRow = rows.find(([name]) => /api key/i.test(name));
+      if (!keyRow) throw new Error('the table has no API key row');
+      const message = [...keyRow[2].matchAll(/`([^`]+)`/g)].map((m) => m[1]).pop(); // `403`: `<message>`
+      if (!message) throw new Error(`could not read the refusal message from ${JSON.stringify(keyRow[2])}`);
+      const apiKey = c.vars.get('api-key');
+      if (!apiKey) throw new Error('needs api-key: register-an-app.md registers the app first');
+      const wrong = [];
+      const withKey = await c.api('none', 'GET', '/v1/devices', undefined, { 'X-API-Key': apiKey });
+      if (withKey.status !== 403 || withKey.json?.message !== message) wrong.push(`an API key answered ${withKey.status} "${withKey.json?.message}"; the table says 403 "${message}"`);
+      const user = await c.api('wearer', 'GET', '/v1/devices');
+      if (user.status !== 200) wrong.push(`a user session answered ${user.status}, expected 200`);
+      if (wrong.length) throw new Error(wrong.join('; '));
+      return { status: 'passed', note: `an API key is refused with 403 and the documented message; a user session reads the list. The OAuth rows need a consent this run does not build` };
+    },
+  },
+  // devices-api.md, "Register a device": each field's rule and each documented status is tried. The devices belong to the
+  // partner account, not the wearer: registering a second insole of the same side releases the first, and the page's own
+  // insole (the wearer's) must stay. Every device a check registers is released by a cleanup (DELETE answers 204).
+  'device-register-rules': {
+    async check(b, c) {
+      const names = c.tableRows(b.body).map(([n]) => n.replace(/`/g, ''));
+      if (names.length < 8) throw new Error(`read only ${names.length} fields from the table; it lists 8`);
+      const tag = Date.now().toString(36).toUpperCase();
+      let n = 0;
+      const next = () => `DT-${tag}-${++n}`;
+      const wrong = [];
+      const expect = (what, r, status) => { if (r.status !== status) wrong.push(`${what}: expected ${status}, the API answered ${r.status} ${r.text.slice(0, 90)}`); return r; };
+      const register = async (actor, what, body, status) => {
+        const r = await c.api(actor, 'POST', '/v1/devices', body);
+        expect(what, r, status);
+        if (r.status === 201) c.cleanups.push(releaseDevice(c, actor, body.serialNumber ?? body.id));
+        return r;
+      };
+      // serial number or id: 1 to 100 characters, equal if both are sent
+      const long = `${next()}`.padEnd(100, 'Z');
+      await register('partner', 'a 100-character serial number', { serialNumber: long, deviceType: 'generic' }, 201);
+      expect('a 101-character serial number', await c.api('partner', 'POST', '/v1/devices', { serialNumber: `${long}Z`, deviceType: 'generic' }), 400);
+      const alias = next();
+      await register('partner', 'id alone', { id: alias, deviceType: 'generic' }, 201);
+      const both = next();
+      await register('partner', 'id and serialNumber, equal', { id: both, serialNumber: both, deviceType: 'generic' }, 201);
+      expect('id and serialNumber, different', await c.api('partner', 'POST', '/v1/devices', { id: next(), serialNumber: next(), deviceType: 'generic' }), 400);
+      expect('neither id nor serialNumber', await c.api('partner', 'POST', '/v1/devices', { deviceType: 'generic' }), 400);
+      // deviceType is required; insole and generic are accepted; a made-up one is not
+      const insole = await register('partner', 'deviceType insole', { serialNumber: next(), deviceType: 'insole', deviceSide: 'left', placement: 'foot-left' }, 201);
+      if (insole.status === 201 && insole.json?.isAuthentic !== false) wrong.push(`an unknown serial number should be added as not authentic; isAuthentic is ${insole.json?.isAuthentic}`);
+      expect('no deviceType', await c.api('partner', 'POST', '/v1/devices', { serialNumber: next() }), 400);
+      expect('a made-up deviceType', await c.api('partner', 'POST', '/v1/devices', { serialNumber: next(), deviceType: 'doctest-not-a-type' }), 400);
+      // deviceSide and placement
+      await register('partner', 'deviceSide right', { serialNumber: next(), deviceType: 'insole', deviceSide: 'right' }, 201);
+      expect('a deviceSide that is not left or right', await c.api('partner', 'POST', '/v1/devices', { serialNumber: next(), deviceType: 'insole', deviceSide: 'up' }), 400);
+      const placements = ((/`foot-left`[^|]*/.exec(c.tableRows(b.body).find(([k]) => k.includes('placement'))?.[2] ?? '') ?? [''])[0].match(/`([a-z-]+)`/g) ?? []).map((p) => p.replace(/`/g, ''));
+      if (placements.length !== 6) wrong.push(`read ${placements.length} placement values from the table; it lists 6`);
+      for (const placement of placements) await register('partner', `placement ${placement}`, { serialNumber: next(), deviceType: 'generic', placement }, 201);
+      expect('a placement that is not listed', await c.api('partner', 'POST', '/v1/devices', { serialNumber: next(), deviceType: 'generic', placement: 'doctest-nope' }), 400);
+      // text limits: model and vendor 100, platform 40, hardwareRevision 64, firmwareVersion 64, a leading v dropped
+      const limits = { model: 100, vendor: 100, platform: 40, hardwareRevision: 64, firmwareVersion: 64 };
+      const full = await register('partner', 'every text field at its limit', { serialNumber: next(), deviceType: 'generic', model: 'm'.repeat(100), vendor: 'v'.repeat(100), platform: 'p'.repeat(40), hardwareRevision: 'h'.repeat(64), firmwareVersion: 'f'.repeat(64) }, 201);
+      for (const [field, max] of Object.entries(limits)) {
+        const over = { serialNumber: next(), deviceType: 'generic', [field]: 'x'.repeat(max + 1) };
+        expect(`${field} of ${max + 1} characters`, await c.api('partner', 'POST', '/v1/devices', over), 400);
+      }
+      const fw = await register('partner', 'firmwareVersion v4.38.4', { serialNumber: next(), deviceType: 'generic', firmwareVersion: 'v4.38.4' }, 201);
+      if (fw.status === 201 && fw.json?.firmwareVersion !== '4.38.4') wrong.push(`firmwareVersion "v4.38.4" is stored as "${fw.json?.firmwareVersion}", the page says a leading v is dropped`);
+      // statuses: the owner registering again, and another person registering it
+      const own = next();
+      await register('partner', 'a first registration', { serialNumber: own, deviceType: 'generic', model: 'first' }, 201);
+      const again = await c.api('partner', 'POST', '/v1/devices', { serialNumber: own, deviceType: 'generic', model: 'second' });
+      if (again.status !== 409 || again.json?.error !== 'CONFLICT' || again.json?.message !== 'You already own this device') wrong.push(`registering an owned device again answered ${again.status} "${again.json?.message}"; the page says 409 "You already own this device"`);
+      const read = await c.api('partner', 'GET', `/v1/devices/${own}`);
+      if (read.json?.model !== 'second') wrong.push(`the values sent with the 409 were not applied: model is "${read.json?.model}"`);
+      const kept = await c.api('partner', 'POST', '/v1/devices', { serialNumber: own, deviceType: 'generic' });
+      const read2 = await c.api('partner', 'GET', `/v1/devices/${own}`);
+      if (kept.status !== 409 || read2.json?.model !== 'second') wrong.push(`a field left out should keep its stored value: after a registration without model, model is "${read2.json?.model}"`);
+      const other = await c.api('dev', 'POST', '/v1/devices', { serialNumber: own, deviceType: 'generic' });
+      if (other.status !== 409 || other.json?.message !== 'Device is already registered to another user') wrong.push(`another person registering it answered ${other.status} "${other.json?.message}"; the page says 409 "Device is already registered to another user"`);
+      if (full.status === 201 && !full.json?.id) wrong.push('the registered device has no id in the answer');
+      if (wrong.length) throw new Error(wrong.join('; '));
+      return { status: 'passed', note: `${n} serial numbers tried: the id alias, every length limit, deviceType, deviceSide, ${placements.length} placements, the leading v, and the 201 and both 409 answers` };
+    },
+  },
+
+  // webhooks.md, "Manage webhooks": a webhook is created, listed, changed and deleted as the table says. The role rows
+  // (a MEMBER lists, only OWNER or ADMIN change) need a second account in the organization, which this run does not build.
+  'webhook-routes': {
+    async check(b, c) {
+      const calls = c.tableRows(b.body).map(([call]) => call.replace(/`/g, ''));
+      if (calls.length < 3) throw new Error(`read only ${calls.length} calls from the table`);
+      const appId = c.vars.get('app-id');
+      if (!appId) throw new Error('needs app-id: register-an-app.md registers the app first');
+      const wrong = [];
+      const gaps = [];
+      const made = await c.api('dev', 'POST', '/v1/webhooks', { appId, url: 'https://hooks.example.com/doctest', events: ['RECORDING_CREATED'] });
+      if (made.status !== 201) throw new Error(`creating the webhook answered ${made.status}: ${made.text.slice(0, 120)}`);
+      const id = made.json.id;
+      c.cleanups.push(dropWebhook(c, id));
+      const list = async () => (await c.api('dev', 'GET', `/v1/webhooks?appId=${appId}`)).json;
+      const mine = (rows) => (Array.isArray(rows) ? rows : []).find((w) => w.id === id);
+      const listed = mine(await list());
+      if (!listed) wrong.push('the webhook is not in the list');
+      else if ('secret' in listed) wrong.push('the list returns a secret; the page says it is never returned');
+      const patched = await c.api('dev', 'PATCH', `/v1/webhooks/${id}`, { url: 'https://hooks.example.com/doctest-2', events: ['RECORDING_UPDATED', 'CONSENT_GRANTED'], isActive: false });
+      if (patched.status !== 200) wrong.push(`PATCH answered ${patched.status}: ${patched.text.slice(0, 100)}`);
+      else {
+        const w = mine(await list());
+        if (w?.url !== 'https://hooks.example.com/doctest-2' || w?.isActive !== false || [...(w?.events ?? [])].sort().join() !== 'CONSENT_GRANTED,RECORDING_UPDATED') wrong.push(`PATCH did not change url, events and isActive: ${JSON.stringify(w)}`);
+        if ('secret' in patched.json) gaps.push('the PATCH answer carries the stored (encrypted) secret field');
+      }
+      const badUrl = await c.api('dev', 'PATCH', `/v1/webhooks/${id}`, { url: 'http://hooks.example.com/plain' });
+      if (badUrl.status !== 400) wrong.push(`PATCH with an http URL answered ${badUrl.status}, expected 400`);
+      const del = await c.api('dev', 'DELETE', `/v1/webhooks/${id}`);
+      if (del.status !== 204) wrong.push(`DELETE answered ${del.status}, expected 204`);
+      const after = mine(await list());
+      if (!after || after.isActive !== false) wrong.push(`after DELETE the webhook should be listed as inactive: ${JSON.stringify(after)}`);
+      if (wrong.length) throw new Error(wrong.join('; '));
+      return { status: 'passed', note: `create, list, change, delete as the table says; the list never carries a secret. The role rows need a second account${gaps.length ? `. API gap, not a page error: ${gaps.join('; ')}` : ''}` };
     },
   },
 

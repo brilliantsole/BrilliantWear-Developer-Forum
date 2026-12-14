@@ -179,6 +179,7 @@ If you need to catch up after an outage, read the recordings you are allowed to 
 
 ## Manage webhooks
 
+<!-- doctest: check hook=webhook-routes target=stack -->
 | Call | Does |
 |---|---|
 | `GET /v1/webhooks?appId=<app-id>` | Lists the app's webhooks. `OWNER`, `ADMIN` or `MEMBER` of the organization. The secret is never returned |
