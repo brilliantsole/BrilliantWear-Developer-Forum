@@ -34,7 +34,7 @@ Every page is a Markdown file that starts with this front matter. All five field
 title: Connect an insole over Web Bluetooth
 audience: build
 product: sdk
-last_verified: "2026-12-14 brilliantsole@7b23d5f7"
+last_verified: "2026-12-14 brilliantwear@0.0.10"
 related:
   - docs/developers/data-formats.md
 ---
@@ -89,7 +89,7 @@ Number the steps in a task page. One action per step. Say what the reader should
 ## Names
 
 - The company and platform are **BrilliantWear**. It was named BrilliantSole until 17 Apr 2026, and some public package names, URLs and repo names still say `brilliantsole`. Use the old name only when quoting a package, URL or repo exactly, and say once on the page that it is the same product.
-- Package names are exactly as published: `@brilliantwear/sdk` (relay and hub client) and `brilliantsole` (device SDK over Web Bluetooth). Always write them in code font.
+- Package names are exactly as published, always in code font: `brilliantwear` (the device SDK: Bluetooth straight to a device, from a browser or Node) and `@brilliantwear/sdk` (the hub and relay client). The device SDK was published as `brilliantsole` until version 0.0.79 and its public repository is still named `BrilliantWear-JavaScript-SDK` under the `brilliantsole` GitHub organisation. Mention the old package name only to help someone who finds it.
 - The phone app is "the hub". The web console is "the portal". Sign-in is "Continue with BrilliantWear". Hardware is "insoles" and "Sense". Name other hardware only when it ships to customers.
 
 ## Numbers, units and dates
