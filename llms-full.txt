@@ -2599,6 +2599,7 @@ The answer is a JSON array of the devices the person owns now, newest first, at 
 | `status` | `ACTIVE`, `INACTIVE`, `TRANSFERRED` or `DEREGISTERED` |
 | `isAuthentic` | `true` when the serial number is in BrilliantWear's registry of manufactured devices |
 | `model`, `vendor`, `platform`, `hardwareRevision`, `size` | The hardware description, each a string or `null` |
+| `currentFirmwareVersion` | The `firmwareVersion` last sent for the device, or `null` |
 | `registeredAt`, `updatedAt` | ISO 8601 UTC |
 | `acquiredAt` | When this person became the owner. Only in the list |
 
@@ -2630,7 +2631,7 @@ Content-Type: application/json
 | `hardwareRevision` | No | Up to 64 characters |
 | `firmwareVersion` | No | Up to 64 characters, such as `4.38.4`. A leading `v` is dropped |
 
-A field you leave out keeps its stored value. An unknown serial number is added as a device that is not authentic.
+A hardware field you leave out (`model`, `vendor`, `platform`, `hardwareRevision` or `firmwareVersion`) keeps its stored value. `deviceSide` and `placement` are replaced by what you send, so leaving one out clears it. An unknown serial number is added as a device that is not authentic.
 
 | Status | Meaning |
 |---|---|

@@ -528,17 +528,18 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
         expect(`${field} of ${max + 1} characters`, await c.api('partner', 'POST', '/v1/devices', over), 400);
       }
       const fw = await register('partner', 'firmwareVersion v4.38.4', { serialNumber: next(), deviceType: 'generic', firmwareVersion: 'v4.38.4' }, 201);
-      if (fw.status === 201 && fw.json?.firmwareVersion !== '4.38.4') wrong.push(`firmwareVersion "v4.38.4" is stored as "${fw.json?.firmwareVersion}", the page says a leading v is dropped`);
+      if (fw.status === 201 && fw.json?.currentFirmwareVersion !== '4.38.4') wrong.push(`firmwareVersion "v4.38.4" is stored as "${fw.json?.currentFirmwareVersion}", the page says a leading v is dropped`);
       // statuses: the owner registering again, and another person registering it
       const own = next();
-      await register('partner', 'a first registration', { serialNumber: own, deviceType: 'generic', model: 'first' }, 201);
-      const again = await c.api('partner', 'POST', '/v1/devices', { serialNumber: own, deviceType: 'generic', model: 'second' });
+      await register('partner', 'a first registration', { serialNumber: own, deviceType: 'generic', model: 'first', deviceSide: 'left', placement: 'foot-left' }, 201);
+      const again = await c.api('partner', 'POST', '/v1/devices', { serialNumber: own, deviceType: 'generic', model: 'second', deviceSide: 'right' });
       if (again.status !== 409 || again.json?.error !== 'CONFLICT' || again.json?.message !== 'You already own this device') wrong.push(`registering an owned device again answered ${again.status} "${again.json?.message}"; the page says 409 "You already own this device"`);
       const read = await c.api('partner', 'GET', `/v1/devices/${own}`);
-      if (read.json?.model !== 'second') wrong.push(`the values sent with the 409 were not applied: model is "${read.json?.model}"`);
+      if (read.json?.model !== 'second' || read.json?.deviceSide !== 'right') wrong.push(`the values sent with the 409 were not applied: model is "${read.json?.model}", deviceSide "${read.json?.deviceSide}"`);
       const kept = await c.api('partner', 'POST', '/v1/devices', { serialNumber: own, deviceType: 'generic' });
       const read2 = await c.api('partner', 'GET', `/v1/devices/${own}`);
-      if (kept.status !== 409 || read2.json?.model !== 'second') wrong.push(`a field left out should keep its stored value: after a registration without model, model is "${read2.json?.model}"`);
+      if (kept.status !== 409 || read2.json?.model !== 'second') wrong.push(`a hardware field left out should keep its stored value: after a registration without model, model is "${read2.json?.model}"`);
+      if (read2.json?.deviceSide !== null || read2.json?.placement !== null) wrong.push(`deviceSide and placement left out should be cleared: they are "${read2.json?.deviceSide}" and "${read2.json?.placement}"`);
       const other = await c.api('dev', 'POST', '/v1/devices', { serialNumber: own, deviceType: 'generic' });
       if (other.status !== 409 || other.json?.message !== 'Device is already registered to another user') wrong.push(`another person registering it answered ${other.status} "${other.json?.message}"; the page says 409 "Device is already registered to another user"`);
       if (full.status === 201 && !full.json?.id) wrong.push('the registered device has no id in the answer');
