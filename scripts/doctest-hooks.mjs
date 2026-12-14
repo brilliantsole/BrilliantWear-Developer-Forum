@@ -447,7 +447,7 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
       const claims = JSON.parse(Buffer.from(c.tokens.dev.access.split('.')[1], 'base64url').toString());
       const want = seconds(rows['access token']);
       if (!(claims.exp && claims.iat)) wrong.push('the access token has no exp and iat claims');
-      else if (claims.exp - claims.iat !== want) wrong.push(`the access token lives ${claims.exp - claims.iat} s; the table says ${want} s (the stack must leave JWT_ACCESS_EXPIRES_IN unset: cloud_app's own test-stack.sh sets 1h)`);
+      else if (claims.exp - claims.iat !== want) wrong.push(`the access token lives ${claims.exp - claims.iat} s; the table says ${want} s (the stack must leave JWT_ACCESS_EXPIRES_IN unset, so the API uses its default lifetime)`);
       // The ticket: one-time WebSocket ticket, "30 seconds, one use, 120 requests a minute".
       const ticket = await c.api('dev', 'POST', '/v1/ws-ticket');
       const ticketWant = seconds(rows['one-time websocket ticket']);
