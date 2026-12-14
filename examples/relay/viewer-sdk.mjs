@@ -1,6 +1,10 @@
 // Reads live frames from a relay session with @brilliantwear/sdk.
 // Run:  node relay/viewer-sdk.mjs <sessionId> [relayBase]       (relayBase default http://127.0.0.1:8788)
-// Against the real relay: BW_TOKEN=<access-token> node relay/viewer-sdk.mjs <sessionId> wss://api.brilliantwear.com
+// Against the real relay: BW_TOKEN=<access-token> node relay/viewer-sdk.mjs <sessionId> https://api.brilliantwear.com
+//
+// By default the viewer trades its token for a one-time ticket (POST /v1/ws-ticket) and connects with ?ticket=,
+// so no access token lands in a URL or a server log. Set BW_TOKEN_IN_URL=1 to use the SDK's `relay` transport,
+// which still puts the token in the URL (what the portal's Developer page shows).
 import { WebSocket } from 'ws';
 import { BrilliantWear } from '@brilliantwear/sdk';
 
@@ -13,19 +17,33 @@ if (!sessionId) {
   process.exit(1);
 }
 const wsBase = base.replace(/^http/, 'ws');
+const httpBase = base.replace(/^ws/, 'http');
+const token = process.env.BW_TOKEN ?? 'mock-token';
 
 const bw = new BrilliantWear();
 let frames = 0;
 
 bw.on('error', (e) => console.error('error:', e.message));
 
-await bw.connect({
-  transport: 'relay',
-  url: `${wsBase}/v1/relay`,
-  relaySessionId: sessionId,
-  accessToken: process.env.BW_TOKEN ?? 'mock-token',
-  reconnect: false,
-});
+if (process.env.BW_TOKEN_IN_URL) {
+  await bw.connect({
+    transport: 'relay',
+    url: `${wsBase}/v1/relay`,
+    relaySessionId: sessionId,
+    accessToken: token,
+    reconnect: false,
+  });
+} else {
+  const res = await fetch(`${httpBase}/v1/ws-ticket`, { method: 'POST', headers: { Authorization: `Bearer ${token}` } });
+  if (!res.ok) throw new Error(`ticket request failed: ${res.status}`);
+  const { ticket } = await res.json();
+  // A ticket works once, so turn off the SDK's automatic reconnect and fetch a new ticket yourself to reconnect.
+  await bw.connect({
+    transport: 'websocket',
+    url: `${wsBase}/v1/relay?role=client&sessionId=${sessionId}&ticket=${ticket}`,
+    reconnect: false,
+  });
+}
 console.log('viewer: connected');
 
 // A hub announces a device when it connects to it. A viewer that joins later hears nothing,

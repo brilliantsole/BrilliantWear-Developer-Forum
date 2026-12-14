@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>First data over Web Bluetooth</title>
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 40rem; padding: 0 1rem; }
+      pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+      button { font: inherit; padding: 0.5rem 1rem; }
+    </style>
+  </head>
+  <body>
+    <h1>First data over Web Bluetooth</h1>
+    <button id="connect">Connect a device</button>
+    <pre id="out">Wake your device, then press the button and pick it in the browser's chooser.</pre>
+
+    <script type="module">
+      import * as BW from "https://unpkg.com/brilliantwear@0.0.10/build/brilliantwear.module.js";
+
+      const out = document.getElementById("out");
+      const button = document.getElementById("connect");
+      const say = (text) => (out.textContent = text);
+
+      // CanConnect() is async in brilliantwear 0.0.10: it asks the browser whether a Bluetooth radio is available.
+      if (!(await BW.Device.CanConnect())) {
+        button.disabled = true;
+        say("No Web Bluetooth here. Use Chrome or Edge on desktop or Android, from https or localhost, with Bluetooth on.");
+      }
+
+      button.addEventListener("click", async () => {
+        try {
+          // Opens the browser's device chooser. It must run inside a click handler.
+          const device = await BW.Device.Connect();
+          if (!device) return say("No device connected.");
+
+          const latest = { name: device.name, battery: undefined, pressure: undefined, orientation: undefined };
+          const show = () => say(JSON.stringify(latest, null, 2));
+
+          device.addEventListener("batteryLevel", ({ message }) => { latest.battery = message.batteryLevel; show(); });
+          device.addEventListener("gameRotation", ({ message }) => { latest.orientation = message.gameRotationEuler; show(); });
+          device.addEventListener("pressure", ({ message }) => {
+            const { scaledSum, normalizedSum, normalizedCenter } = message.pressure;
+            latest.pressure = { scaledSum, normalizedSum, normalizedCenter };
+            show();
+          });
+          device.addEventListener("isConnected", () => { if (!device.isConnected) say("Disconnected."); });
+
+          // A sensor rate is the time between samples in milliseconds, in steps of 5. 20 ms is 50 Hz. 0 turns a sensor off.
+          await device.setSensorConfiguration({ gameRotation: 20, pressure: 20 });
+        } catch (error) {
+          say(`Could not connect: ${error.message}`);
+        }
+      });
+    </script>
+  </body>
+</html>

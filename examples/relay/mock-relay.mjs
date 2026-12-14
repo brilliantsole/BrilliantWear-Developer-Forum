@@ -1,7 +1,8 @@
 // A local stand-in for the BrilliantWear cloud relay, for trying the relay protocol without an account.
 // It follows the documented behaviour of wss://api.brilliantwear.com/v1/relay:
 //   POST /v1/relay/session            -> 201 { sessionId } (64 hex characters)
-//   GET  /v1/relay?role=hub|client&sessionId=<64 hex>&token=<token>
+//   POST /v1/ws-ticket                -> { ticket, expiresIn: 30 }: a one-time ticket for ?ticket= (30 s, single use)
+//   GET  /v1/relay?role=hub|client&sessionId=<64 hex>   with an Authorization header, ?ticket=<ticket>, or ?token=<token> (deprecated)
 //   hub frames go to every viewer, viewer frames go to the hub, at most 8 viewers per session.
 // It accepts any non-empty token. It does not check who owns a session: the real relay does.
 // Run:  node relay/mock-relay.mjs   (listens on 127.0.0.1:8788; PORT=... to change)
@@ -14,10 +15,13 @@ const SESSION_ID = /^[0-9a-f]{64}$/;
 const VIEWERS_PER_SESSION = 8;
 const VIEWER_FRAME_BYTES = 4096;
 const sessions = new Map(); // id -> { hub, viewers:Set }
+const tickets = new Set(); // unspent tickets
 
 const tokenOf = (req, url) => {
   const h = req.headers.authorization;
   if (h && /^Bearer\s+\S+/.test(h)) return h.replace(/^Bearer\s+/, '');
+  const ticket = url.searchParams.get('ticket');
+  if (ticket !== null) return tickets.delete(ticket) ? 'ticket' : null; // spent on first use, valid or not
   return url.searchParams.get('token');
 };
 
@@ -30,6 +34,13 @@ const http = createServer((req, res) => {
   if (req.method === 'POST' && url.pathname === '/v1/relay/session') {
     if (!tokenOf(req, url)) return json(401, { error: 'UNAUTHORIZED', message: 'Missing or invalid credentials' });
     return json(201, { sessionId: randomBytes(32).toString('hex') });
+  }
+  if (req.method === 'POST' && url.pathname === '/v1/ws-ticket') {
+    if (!tokenOf(req, url)) return json(401, { error: 'UNAUTHORIZED', message: 'Missing or invalid credentials' });
+    const ticket = randomBytes(32).toString('base64url');
+    tickets.add(ticket);
+    setTimeout(() => tickets.delete(ticket), 30_000).unref();
+    return json(200, { ticket, expiresIn: 30 });
   }
   json(404, { error: 'NOT_FOUND', message: 'Not found' });
 });
