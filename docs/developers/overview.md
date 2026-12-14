@@ -30,7 +30,7 @@ A fifth piece sits across all four: **Continue with BrilliantWear** lets a perso
 
 ## What it means for you
 
-- **You want to see data in the next ten minutes.** Use Web Bluetooth. Follow [Get first data over Web Bluetooth](quickstart-web-bluetooth.md).
+- **You want to see data in the next ten minutes.** Use Web Bluetooth. Follow [Get first data over Web Bluetooth](quickstart-web-bluetooth.md). To see data with no code at all, open the pressure page in the [examples gallery](https://brilliantsole.github.io/BrilliantWear-JavaScript-SDK/) in Chrome.
 - **You want to try the relay without hardware or an account.** Run the local mock relay and hub simulator in [Connect through the relay](connect-through-the-relay.md). Everything on that page runs on your own machine.
 - **You build a product that stores or analyses data.** Register an app ([Register an app](register-an-app.md)), then read [Scopes and consent](scopes-and-consent.md) before you write code. Wearer consent is a hard gate: without it the API returns `403 CONSENT_REQUIRED`.
 - **You work with an AI agent.** Point it at [`llms.txt`](../../llms.txt) and read [Use this knowledge base with an AI agent](ai-agents.md).

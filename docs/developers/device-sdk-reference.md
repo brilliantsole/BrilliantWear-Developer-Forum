@@ -85,6 +85,6 @@ BW.Device.Connect();                                                         // 
 ## Related
 
 - [Generated API documentation](https://brilliantsole.github.io/BrilliantWear-JavaScript-SDK/docs/). It is titled with the package's earlier name, `brilliantsole`, and may trail the npm version
-- [Live examples gallery](https://brilliantsole.github.io/BrilliantWear-JavaScript-SDK/). Pressure, 3D, balance and more, each runnable in Chrome
+- [Live examples gallery](https://brilliantsole.github.io/BrilliantWear-JavaScript-SDK/). Pressure, 3D, balance and more, as pages you open in Chrome. The pages loaded on 14 Dec 2026; connecting a device was not tried
 - [Data formats and units](data-formats.md)
 - [Install the SDKs](install-the-sdks.md)
