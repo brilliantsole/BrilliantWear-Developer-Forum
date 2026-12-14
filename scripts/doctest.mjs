@@ -24,6 +24,8 @@
 //                            request returned), role=body (used by the http block above it)
 //   fetch url=<url>          the URL must answer 200; with module, it must be a JavaScript module with no bare imports
 //   header path=<path>       the block is one request header: send GET <path> with it (as=, expect= as for http)
+//   check hook=<name>        above a Markdown table or list, not a code block: the hook's check() tests the facts
+//                            it states against the target (tables and lists need no comment otherwise)
 // Any attribute may be written key@stack=value to apply on that target only. Any kind may add `defer` (run after the rest of the page) and `slow` (runs only with --slow: big installs). run blocks may add frees=api|relay (stop the mock the runner
 // started on that port first), probe=<url> (must answer 200 once ready), expect-stdout=<regex>, cwd=@tmp (a fresh folder).
 // output blocks may add cmd="..." (run that command and compare its output). js may use mode=excerpt file=<path> (every
@@ -109,7 +111,30 @@ export function blocksOf(path, text = read(join(ROOT, path))) {
     const am = prev >= 0 ? ANNOT.exec(before[prev]) : null;
     blocks.push({ path, line, lang: m[3] || '', body, attrs: am ? parseAttrs(am[1]) : null });
   }
-  return blocks;
+  // A doctest comment above a Markdown table or list makes that table or list a block too (kind `check`). Unlike
+  // fenced blocks, tables and lists need no comment.
+  const fences = blocks.map((b) => [b.line, b.line + b.body.split('\n').length + 1]);
+  const lines = text.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const am = ANNOT.exec(lines[i]);
+    if (!am || fences.some(([s, e]) => i + 1 >= s && i + 1 <= e)) continue;
+    let j = i + 1;
+    while (j < lines.length && lines[j].trim() === '') j++;
+    const first = (lines[j] ?? '').trimStart();
+    const lang = first.startsWith('|') ? 'table' : /^[-*] /.test(first) ? 'list' : null;
+    if (!lang) continue;
+    const indent = lines[j].length - first.length;
+    const start = j + 1;
+    const body = [];
+    for (; j < lines.length && lines[j].trim() !== ''; j++) {
+      const l = lines[j];
+      const lead = l.length - l.trimStart().length;
+      if (lead < indent || (lang === 'table' && !l.trimStart().startsWith('|'))) break;
+      body.push(l.slice(indent));
+    }
+    blocks.push({ path, line: start, lang, body: body.join('\n'), attrs: parseAttrs(am[1]) });
+  }
+  return blocks.sort((a, b) => a.line - b.line);
 }
 
 // ---------- run state ----------
@@ -232,7 +257,17 @@ function sh(cmd, { cwd = ROOT, env = {}, timeout = 60, bg = false, ready } = {})
 // Background processes run in their own process group, so Ctrl+C in the terminal does not reach them: stop them here.
 const killAll = () => { for (const s of services) if (s.exit === null) { try { process.kill(-s.child.pid, 'SIGTERM'); } catch {} } };
 process.on('exit', killAll);
-for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { killAll(); process.exit(130); });
+// Cleanups undo what a run changed on the target (see runCleanups); a second signal exits at once.
+let stopping = false;
+for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
+  process.on(sig, async () => {
+    killAll();
+    if (stopping) process.exit(130);
+    stopping = true;
+    await Promise.race([runCleanups(), new Promise((r) => setTimeout(r, 10000))]);
+    process.exit(130);
+  });
+}
 
 async function stopServices() {
   for (const s of services.splice(0)) {
@@ -341,7 +376,32 @@ async function runHttp(b, target) {
 }
 
 const cleanups = []; // async functions the hooks leave to run at the end of the run, last in first out
-const ctx = () => ({ vars, tokens, responses, outputs, cleanups, TARGET, BASES, fill, sh, ensureMock, signIn });
+// Runs every cleanup once, newest first, on a normal end, a crash and Ctrl+C. A failed one is a failed result.
+async function runCleanups() {
+  while (cleanups.length) {
+    const fn = cleanups.pop();
+    try { await fn(); } catch (e) { console.log(`failed       cleanup: ${e.message}`); results.push({ where: 'cleanup', lang: '-', kind: '-', status: 'failed', note: e.message }); }
+  }
+}
+// A request from a hook: JSON in, { status, text, json } out, signed in as actor ('none' for no credential).
+async function api(actor, method, path, body) {
+  const headers = { Accept: 'application/json' };
+  if (actor !== 'none') {
+    if (!tokens[actor]) throw new Error(`no token for ${actor}`);
+    headers.Authorization = `Bearer ${tokens[actor].access}`;
+  }
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const res = await fetch(BASES[TARGET].api + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+  const text = await res.text();
+  let json = null;
+  try { json = JSON.parse(text); } catch {}
+  return { status: res.status, text, json };
+}
+// The cells of a Markdown table's body rows (no header, no separator), and the items of a Markdown list.
+const tableRows = (body) => body.split('\n').map((l) => l.trim()).filter((l) => l.startsWith('|')).slice(2)
+  .map((l) => l.replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
+const listItems = (body) => body.split('\n').filter((l) => /^[-*] /.test(l)).map((l) => l.slice(2).trim());
+const ctx = () => ({ vars, tokens, responses, outputs, cleanups, TARGET, BASES, fill, sh, ensureMock, signIn, api, tableRows, listItems });
 
 /** Every code line of the snippet appears in `file`, in the same order (comments and spacing ignored). */
 function excerpt(body, file) {
@@ -502,6 +562,12 @@ async function runBlock(b) {
       if (line.includes('\n') || !/^[\w-]+:\s*\S/.test(line)) throw new Error('a header block holds one "Name: value" line');
       return { status: 'passed', note: await runHttp({ ...b, body: `GET ${a.path}\n${line}` }, TARGET) };
     }
+    case 'check': {
+      // A table or list whose facts a hook checks against the target.
+      const check = HOOKS[a.hook]?.check;
+      if (!check) throw new Error(`check needs hook= naming a hook with check() in scripts/doctest-hooks.mjs`);
+      return await check(b, ctx());
+    }
     default:
       throw new Error(`unknown doctest kind "${a.kind}"`);
   }
@@ -552,7 +618,7 @@ async function main() {
     }
     if (!args.includes('--keep-services')) await stopServices();
   }
-  for (const fn of cleanups.reverse()) { try { await fn(); } catch (e) { console.log(`failed       cleanup: ${e.message}`); results.push({ where: 'cleanup', lang: '-', kind: '-', status: 'failed', note: e.message }); } }
+  await runCleanups();
   await stopServices();
   rmSync(join(ROOT, '.doctest-tmp'), { recursive: true, force: true });
   rmSync(join(ROOT, 'examples', '.doctest-tmp'), { recursive: true, force: true });
@@ -564,4 +630,4 @@ async function main() {
   process.exit(failed ? 1 : 0);
 }
 
-if (fileURLToPath(import.meta.url) === process.argv[1]) main().catch(async (e) => { console.error(e); await stopServices(); process.exit(2); });
+if (fileURLToPath(import.meta.url) === process.argv[1]) main().catch(async (e) => { console.error(e); await runCleanups(); await stopServices(); process.exit(2); });

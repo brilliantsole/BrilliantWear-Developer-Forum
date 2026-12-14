@@ -21,6 +21,7 @@ Scopes are written in upper case with underscores, for example `RECORDINGS_READ`
 
 You choose these when you [register an app](register-an-app.md). Scopes reserved for BrilliantWear's own apps are refused at registration with `403`, and this page leaves them out.
 
+<!-- doctest: check hook=scopes-table target=stack -->
 | Scope | What it lets your app do | Checked by the API |
 |---|---|---|
 | `RECORDINGS_READ` | Read recordings, sensor data, annotations and sync history. Read a device's recordings and stats | Registration scope, plus the person's consent for each recording |

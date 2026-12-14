@@ -147,7 +147,7 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
     async before(req, c) {
       if (!c.tokens.admin) throw new Error('needs DOCTEST_ADMIN_EMAIL/_PASSWORD: a platform admin sets the brand active');
       // The brand the request reads, so the hook can only change the brand the page is about.
-      const id = /\/v1\/brands\/([^/?#]+)/.exec(req.target)?.[1];
+      const id = /\/v1\/brands\/([^/?#]+)/.exec(c.fill(req.target, 'none'))?.[1];
       if (!id) throw new Error(`no brand id in ${req.target}`);
       const set = async (status) => {
         const res = await fetch(`${c.BASES.stack.api}/v1/brands/${id}`, {
@@ -159,6 +159,73 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
       await set('active');
       c.cleanups.push(() => set('draft')); // leave the stack as found, so a second run starts from a draft
       return req;
+    },
+  },
+
+  // scopes-and-consent.md, "Scopes your app can hold": an app registered with every scope in the table is accepted
+  // and holds them all. A scope for BrilliantWear's own apps is refused with 403 naming it; the test uses CARE_READ,
+  // which docs/privacy/what-apps-can-see.md names as Steady's. Runs as the developer, in the organization that
+  // register-an-app.md created (org-id); deletes what it made.
+  'scopes-table': {
+    async check(b, c) {
+      const listed = [...new Set(c.tableRows(b.body).flatMap((row) => [...row[0].matchAll(/`([A-Z][A-Z_]+)`/g)].map((m) => m[1])))];
+      if (listed.length < 5) throw new Error(`read only ${listed.length} scopes from the table`);
+      const orgId = c.vars.get('org-id');
+      if (!orgId) throw new Error('needs org-id: register-an-app.md creates the organization first');
+      const app = (scopes) => ({ orgId, name: 'doc test: scopes', scopes, redirectUris: ['https://acme.example/callback'] });
+      const made = await c.api('dev', 'POST', '/v1/app-registrations', app(listed));
+      if (made.status !== 201) throw new Error(`registering an app with the table's ${listed.length} scopes answered ${made.status}: ${made.text.slice(0, 200)}`);
+      try {
+        const held = [...(made.json.scopes ?? [])].sort();
+        if (held.join() !== [...listed].sort().join()) throw new Error(`the app holds ${held.join(', ')}; the table lists ${listed.join(', ')}`);
+      } finally {
+        const gone = await c.api('dev', 'DELETE', `/v1/app-registrations/${made.json.id}`);
+        if (gone.status !== 204) throw new Error(`deleting the test app answered ${gone.status}`);
+      }
+      const reserved = await c.api('dev', 'POST', '/v1/app-registrations', app(['CARE_READ']));
+      if (reserved.status !== 403 || !reserved.text.includes('CARE_READ')) {
+        throw new Error(`a reserved scope (CARE_READ) answered ${reserved.status}, expected 403 naming it: ${reserved.text.slice(0, 200)}`);
+      }
+      return { status: 'passed', note: `${listed.length} scopes accepted; a reserved one answers 403` };
+    },
+  },
+
+  // register-an-app.md, step 4: the redirect URI rules. The schemes and hosts come from the list itself, so a rule
+  // added to the page is tested too. Each URI is set on a throwaway app: accepted is 200, refused is 400.
+  'redirect-uris': {
+    async check(b, c) {
+      const items = c.listItems(b.body);
+      const ticks = (item) => [...item.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
+      const find = (re, what) => {
+        const item = items.find((i) => re.test(i));
+        if (!item) throw new Error(`the list no longer has an item about ${what}`);
+        return item;
+      };
+      const loopback = ticks(find(/^`http:\/\/` only for/, 'http on loopback')).filter((h) => !h.includes('://'));
+      const denied = ticks(find(/custom scheme/, 'custom schemes').split('except')[1] ?? '');
+      const never = ticks(find(/^Nothing with/, 'schemes never accepted'));
+      if (!loopback.length || !denied.length || !never.length) throw new Error('could not read the hosts and schemes from the list');
+      const accept = ['https://acme.example/callback', ...loopback.map((h) => `http://${h}:8765/callback`), 'myapp://auth/callback'];
+      const refuse = ['http://acme.example/callback', ...[...denied, ...never].map((s) => `${s}://acme.example/x`)];
+
+      const orgId = c.vars.get('org-id');
+      if (!orgId) throw new Error('needs org-id from the organization step above');
+      const made = await c.api('dev', 'POST', '/v1/app-registrations',
+        { orgId, name: 'doc test: redirect URIs', scopes: ['PROFILE_READ'], redirectUris: ['https://acme.example/callback'] });
+      if (made.status !== 201) throw new Error(`creating the test app answered ${made.status}: ${made.text.slice(0, 200)}`);
+      const wrong = [];
+      try {
+        for (const [uris, want] of [[accept, 200], [refuse, 400]]) {
+          for (const uri of uris) {
+            const r = await c.api('dev', 'PATCH', `/v1/app-registrations/${made.json.id}`, { redirectUris: [uri] });
+            if (r.status !== want) wrong.push(`${uri} answered ${r.status}, expected ${want}`);
+          }
+        }
+      } finally {
+        await c.api('dev', 'DELETE', `/v1/app-registrations/${made.json.id}`);
+      }
+      if (wrong.length) throw new Error(wrong.join('; '));
+      return { status: 'passed', note: `${accept.length} accepted and ${refuse.length} refused as the list says` };
     },
   },
 

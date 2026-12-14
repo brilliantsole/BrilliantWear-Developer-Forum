@@ -43,6 +43,8 @@ The portal steps below name the screens as the portal shows them. The API calls 
 
 3. Open **Developer**, then **New App**. Give the app a name of 1 to 200 characters.
 4. Add at least one redirect URI and up to 10. A redirect URI is where "Continue with BrilliantWear" sends the person back to your app. The API accepts:
+
+   <!-- doctest: check hook=redirect-uris target=stack -->
    - `https://` addresses.
    - `http://` only for `localhost`, `127.0.0.1` and `[::1]`, which is how a command-line tool or desktop app receives the code.
    - A custom scheme such as `myapp://auth/callback`, except `javascript`, `data`, `vbscript`, `blob`, `file`, `about` and `filesystem`.
