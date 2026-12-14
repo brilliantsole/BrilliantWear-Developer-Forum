@@ -3,7 +3,7 @@
   "info": {
     "title": "BrilliantWear REST API",
     "version": "1.0.0",
-    "description": "The routes a third-party app or partner can call, at https://api.brilliantwear.com. Every route is under /v1.\n\nThis file lists each route's method, path and path parameters, with the two credential headers. It does not yet describe request or response bodies, query parameters, or which routes need which credential: those are in the developer knowledge base (https://github.com/brilliantsole/BrilliantWear-Developer-Forum), which is the reference for behavior.\n\nSend a credential in a header, never in the URL: `Authorization: Bearer <token>` for a sign-in or OAuth token, `X-API-Key: <key>` for an app's API key."
+    "description": "The routes a third-party app or partner can call, at https://api.brilliantwear.com. Every route is under /v1.\n\nThis file lists each route's method, path and path parameters, with the two credential headers. It mostly does not describe request or response bodies or query parameters, and it does not say which routes need which credential: those are in the developer knowledge base (https://github.com/brilliantsole/BrilliantWear-Developer-Forum), which is the reference for behavior.\n\nSend a credential in a header, never in the URL: `Authorization: Bearer <token>` for a sign-in or OAuth token, `X-API-Key: <key>` for an app's API key."
   },
   "servers": [
     {
@@ -319,18 +319,6 @@
         }
       }
     },
-    "/v1/auth/verify-email/resend": {
-      "post": {
-        "tags": [
-          "Authentication"
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
     "/v1/auth/verify-email/{token}": {
       "get": {
         "tags": [
@@ -353,10 +341,10 @@
         }
       }
     },
-    "/v1/brands/managed": {
-      "get": {
+    "/v1/auth/verify-email/resend": {
+      "post": {
         "tags": [
-          "Brands"
+          "Authentication"
         ],
         "responses": {
           "200": {
@@ -471,6 +459,18 @@
         }
       }
     },
+    "/v1/brands/managed": {
+      "get": {
+        "tags": [
+          "Brands"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
     "/v1/consent": {
       "get": {
         "tags": [
@@ -527,74 +527,6 @@
         }
       },
       "post": {
-        "tags": [
-          "Devices"
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/v1/devices/hierarchy": {
-      "get": {
-        "tags": [
-          "Devices"
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/v1/devices/pairs": {
-      "get": {
-        "tags": [
-          "Devices"
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "Devices"
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/v1/devices/pairs/{pairId}": {
-      "delete": {
-        "tags": [
-          "Devices"
-        ],
-        "parameters": [
-          {
-            "schema": {
-              "type": "string"
-            },
-            "in": "path",
-            "name": "pairId",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/v1/devices/transfers/pending": {
-      "get": {
         "tags": [
           "Devices"
         ],
@@ -767,6 +699,74 @@
             "name": "deviceId",
             "required": true
           }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/v1/devices/hierarchy": {
+      "get": {
+        "tags": [
+          "Devices"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/v1/devices/pairs": {
+      "get": {
+        "tags": [
+          "Devices"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Devices"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/v1/devices/pairs/{pairId}": {
+      "delete": {
+        "tags": [
+          "Devices"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "path",
+            "name": "pairId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/v1/devices/transfers/pending": {
+      "get": {
+        "tags": [
+          "Devices"
         ],
         "responses": {
           "200": {
@@ -1099,28 +1099,6 @@
         }
       }
     },
-    "/v1/organizations/{orgId}/fleet/eligible-devices": {
-      "get": {
-        "tags": [
-          "Organizations"
-        ],
-        "parameters": [
-          {
-            "schema": {
-              "type": "string"
-            },
-            "in": "path",
-            "name": "orgId",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
     "/v1/organizations/{orgId}/fleet/{deviceId}": {
       "delete": {
         "tags": [
@@ -1211,7 +1189,7 @@
         }
       }
     },
-    "/v1/organizations/{orgId}/hosts": {
+    "/v1/organizations/{orgId}/fleet/eligible-devices": {
       "get": {
         "tags": [
           "Organizations"
@@ -1233,7 +1211,7 @@
         }
       }
     },
-    "/v1/organizations/{orgId}/hosts/summary": {
+    "/v1/organizations/{orgId}/hosts": {
       "get": {
         "tags": [
           "Organizations"
@@ -1285,7 +1263,7 @@
         }
       }
     },
-    "/v1/organizations/{orgId}/members": {
+    "/v1/organizations/{orgId}/hosts/summary": {
       "get": {
         "tags": [
           "Organizations"
@@ -1307,8 +1285,8 @@
         }
       }
     },
-    "/v1/organizations/{orgId}/members/invite": {
-      "post": {
+    "/v1/organizations/{orgId}/members": {
+      "get": {
         "tags": [
           "Organizations"
         ],
@@ -1387,6 +1365,28 @@
         }
       }
     },
+    "/v1/organizations/{orgId}/members/invite": {
+      "post": {
+        "tags": [
+          "Organizations"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "path",
+            "name": "orgId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
     "/v1/organizations/{orgId}/partner-device-grants": {
       "get": {
         "tags": [
@@ -1399,6 +1399,36 @@
             },
             "in": "path",
             "name": "orgId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{orgId}/partner-device-grants/{grantId}": {
+      "delete": {
+        "tags": [
+          "Organizations"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "path",
+            "name": "orgId",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "path",
+            "name": "grantId",
             "required": true
           }
         ],
@@ -1453,164 +1483,6 @@
         }
       }
     },
-    "/v1/organizations/{orgId}/partner-device-grants/{grantId}": {
-      "delete": {
-        "tags": [
-          "Organizations"
-        ],
-        "parameters": [
-          {
-            "schema": {
-              "type": "string"
-            },
-            "in": "path",
-            "name": "orgId",
-            "required": true
-          },
-          {
-            "schema": {
-              "type": "string"
-            },
-            "in": "path",
-            "name": "grantId",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/v1/organizations/{orgId}/studies": {
-      "get": {
-        "tags": [
-          "Organizations"
-        ],
-        "parameters": [
-          {
-            "schema": {
-              "type": "string"
-            },
-            "in": "path",
-            "name": "orgId",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "Organizations"
-        ],
-        "parameters": [
-          {
-            "schema": {
-              "type": "string"
-            },
-            "in": "path",
-            "name": "orgId",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/v1/organizations/{orgId}/training-use": {
-      "get": {
-        "tags": [
-          "Organizations"
-        ],
-        "summary": "Whether members may opt in to BrilliantWear's model training",
-        "parameters": [
-          {
-            "schema": {
-              "type": "string"
-            },
-            "in": "path",
-            "name": "orgId",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      },
-      "put": {
-        "tags": [
-          "Organizations"
-        ],
-        "summary": "Set the organization's training-use setting (OWNER or ADMIN)",
-        "parameters": [
-          {
-            "schema": {
-              "type": "string"
-            },
-            "in": "path",
-            "name": "orgId",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/v1/partners/{orgId}/plan": {
-      "get": {
-        "tags": [
-          "Partners"
-        ],
-        "parameters": [
-          {
-            "schema": {
-              "type": "string"
-            },
-            "in": "path",
-            "name": "orgId",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      },
-      "put": {
-        "tags": [
-          "Partners"
-        ],
-        "parameters": [
-          {
-            "schema": {
-              "type": "string"
-            },
-            "in": "path",
-            "name": "orgId",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
     "/v1/privacy/access": {
       "get": {
         "tags": [
@@ -1630,75 +1502,6 @@
           "Privacy"
         ],
         "summary": "Who viewed or changed my data, by day",
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/v1/privacy/ccpa-optout": {
-      "post": {
-        "tags": [
-          "Privacy"
-        ],
-        "summary": "CCPA opt-out — do not sell or share my personal information",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "optOut"
-                ],
-                "properties": {
-                  "optOut": {
-                    "type": "boolean"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "optOut": {
-                      "type": "boolean"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/privacy/deletion-link/cancel": {
-      "post": {
-        "tags": [
-          "Privacy"
-        ],
-        "summary": "Cancel a deletion request from the emailed link",
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/v1/privacy/deletion-link/confirm": {
-      "post": {
-        "tags": [
-          "Privacy"
-        ],
-        "summary": "Confirm a deletion request from the emailed link",
         "responses": {
           "200": {
             "description": "Default Response"
@@ -1852,41 +1655,6 @@
         }
       }
     },
-    "/v1/privacy/training": {
-      "get": {
-        "tags": [
-          "Privacy"
-        ],
-        "summary": "My training-use consent, the current notice and my history",
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      },
-      "put": {
-        "tags": [
-          "Privacy"
-        ],
-        "summary": "Turn on training use by accepting the current notice",
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "Privacy"
-        ],
-        "summary": "Turn off training use",
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
     "/v1/recordings": {
       "get": {
         "tags": [
@@ -1898,18 +1666,6 @@
           }
         }
       },
-      "post": {
-        "tags": [
-          "Recordings"
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/v1/recordings/export-bulk": {
       "post": {
         "tags": [
           "Recordings"
@@ -2025,8 +1781,8 @@
         }
       }
     },
-    "/v1/recordings/{recordingId}/annotations/auto-from-steps": {
-      "post": {
+    "/v1/recordings/{recordingId}/annotations/{annotationId}": {
+      "delete": {
         "tags": [
           "Recordings"
         ],
@@ -2038,6 +1794,14 @@
             "in": "path",
             "name": "recordingId",
             "required": true
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "path",
+            "name": "annotationId",
+            "required": true
           }
         ],
         "responses": {
@@ -2047,7 +1811,7 @@
         }
       }
     },
-    "/v1/recordings/{recordingId}/annotations/auto-from-swings": {
+    "/v1/recordings/{recordingId}/annotations/auto-from-steps": {
       "post": {
         "tags": [
           "Recordings"
@@ -2081,36 +1845,6 @@
             },
             "in": "path",
             "name": "recordingId",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/v1/recordings/{recordingId}/annotations/{annotationId}": {
-      "delete": {
-        "tags": [
-          "Recordings"
-        ],
-        "parameters": [
-          {
-            "schema": {
-              "type": "string"
-            },
-            "in": "path",
-            "name": "recordingId",
-            "required": true
-          },
-          {
-            "schema": {
-              "type": "string"
-            },
-            "in": "path",
-            "name": "annotationId",
             "required": true
           }
         ],
@@ -2375,6 +2109,18 @@
         }
       }
     },
+    "/v1/recordings/export-bulk": {
+      "post": {
+        "tags": [
+          "Recordings"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
     "/v1/registry/apps": {
       "get": {
         "tags": [
@@ -2477,50 +2223,6 @@
       "post": {
         "tags": [
           "Organizations"
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/v1/workspaces/invites/{token}": {
-      "get": {
-        "tags": [
-          "Organizations"
-        ],
-        "parameters": [
-          {
-            "schema": {
-              "type": "string"
-            },
-            "in": "path",
-            "name": "token",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/v1/workspaces/invites/{token}/accept": {
-      "post": {
-        "tags": [
-          "Organizations"
-        ],
-        "parameters": [
-          {
-            "schema": {
-              "type": "string"
-            },
-            "in": "path",
-            "name": "token",
-            "required": true
-          }
         ],
         "responses": {
           "200": {
