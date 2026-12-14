@@ -52,6 +52,8 @@ function windowSeconds(text) {
 // The rate-limit headers of an answer, as numbers.
 const rateHeaders = (r) => ({ limit: Number(r.headers.get('x-ratelimit-limit')), remaining: Number(r.headers.get('x-ratelimit-remaining')), reset: Number(r.headers.get('x-ratelimit-reset')) });
 
+// Cleanup for a webhook a check made (DELETE deactivates it and answers 204).
+const dropWebhook = (c, id) => async () => { const d = await c.api('dev', 'DELETE', `/v1/webhooks/${id}`); if (d.status !== 204) throw new Error(`deactivating webhook ${id} answered ${d.status}`); };
 // An app a check made: deleted (switched off) when the run ends, also after a failure or Ctrl+C.
 function throwaway(c, id) {
   c.cleanups.push(async () => {
@@ -216,6 +218,7 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
       const r = await c.api('none', 'GET', '/v1/registry/apps');
       const got = rateHeaders(r);
       if (got.limit !== limit) throw new Error(`GET /v1/registry/apps carries x-ratelimit-limit ${got.limit}; the page says ${limit}`);
+      // An upper bound: a counter that earlier requests started shows less than the whole window.
       if (!(got.reset > 0 && got.reset <= window)) throw new Error(`x-ratelimit-reset is ${got.reset} s; the window is ${window} s`);
       return { status: 'passed', note: `${limit} per ${window} s on an ordinary route` };
     },
@@ -260,7 +263,7 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
           else if (!(got.reset > 0 && got.reset <= window)) wrong.push(`${method} ${path}: reset ${got.reset} s is outside the ${window} s window`);
         }
       }
-      if (!routes) throw new Error('read no routes from the table');
+      if (routes < 8) throw new Error(`read only ${routes} routes from the table; it lists 8`);
       if (wrong.length) throw new Error(wrong.join('; '));
       return { status: 'passed', note: `${routes} routes carry the documented limit and window` };
     },
@@ -271,21 +274,21 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
   'webhook-events': {
     async check(b, c) {
       const events = c.tableRows(b.body).map(([name]) => (name.match(/`([A-Z_]+)`/) ?? [])[1]).filter(Boolean);
-      if (events.length < 3) throw new Error(`read only ${events.length} events from the table`);
+      if (events.length < 5) throw new Error(`read only ${events.length} events from the table`);
       const appId = c.vars.get('app-id');
       if (!appId) throw new Error('needs app-id: register-an-app.md registers the app first');
       const url = 'https://hooks.example.com/doctest';
       const wrong = [];
       for (const event of events) {
         const r = await c.api('dev', 'POST', '/v1/webhooks', { appId, url, events: [event] });
-        if (r.status === 201) c.cleanups.push(async () => { await c.api('dev', 'DELETE', `/v1/webhooks/${r.json.id}`); });
+        if (r.status === 201) c.cleanups.push(dropWebhook(c, r.json.id));
         if (r.status !== 201) wrong.push(`${event} answered ${r.status}: ${r.text.slice(0, 100)}`);
         else if (!(r.json.events ?? []).includes(event)) wrong.push(`${event} was accepted but the webhook lists ${(r.json.events ?? []).join(', ')}`);
       }
       const unknown = await c.api('dev', 'POST', '/v1/webhooks', { appId, url, events: ['NOT_AN_EVENT'] });
       if (unknown.status !== 400) {
         wrong.push(`an unknown event name answered ${unknown.status}, expected 400`);
-        if (unknown.status === 201) c.cleanups.push(async () => { await c.api('dev', 'DELETE', `/v1/webhooks/${unknown.json.id}`); });
+        if (unknown.status === 201) c.cleanups.push(dropWebhook(c, unknown.json.id));
       }
       if (wrong.length) throw new Error(wrong.join('; '));
       return { status: 'passed', note: `${events.length} events accepted; an unknown one refused` };
@@ -298,15 +301,18 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
   'errors-table': {
     async check(b, c) {
       const rows = c.tableRows(b.body).map(([status, codes]) => ({ status: Number(status), codes: [...codes.matchAll(/`([\w]+)`/g)].map((m) => m[1]) }));
-      if (rows.length < 10) throw new Error(`read only ${rows.length} rows from the table`);
+      if (rows.length < 15) throw new Error(`read only ${rows.length} rows from the table`);
       // A unique slug: the second request with it is the conflict.
       const slug = `doctest-conflict-${Date.now().toString(36)}`;
       const first = await c.api('dev', 'POST', '/v1/organizations', { name: 'Doc test conflict', slug });
       if (first.status !== 201) throw new Error(`creating the first organization answered ${first.status}: ${first.text.slice(0, 120)}`);
+      const orgId = first.json?.id ?? first.json?.orgId;
+      if (!orgId) throw new Error('the created organization has no id in the answer, so it cannot be removed');
+      c.cleanups.push(async () => { const d = await c.api('dev', 'DELETE', `/v1/organizations/${orgId}`, undefined, { 'X-Org-Id': orgId }); if (d.status !== 204) throw new Error(`removing the doc-test organization answered ${d.status}: ${d.text.slice(0, 100)}`); });
       const tries = [
         [400, 'VALIDATION_ERROR', () => c.api('none', 'POST', '/v1/auth/login', {})],
         [401, 'UNAUTHORIZED', () => c.api('none', 'GET', '/v1/devices')],
-        [403, 'FORBIDDEN', () => c.api('dev', 'GET', '/v1/admin/users')],
+        [403, 'FORBIDDEN', () => c.api('dev', 'GET', '/v1/devices', undefined, { 'X-Org-Id': 'doctest-not-my-org' })],
         [404, 'NOT_FOUND', () => c.api('dev', 'GET', '/v1/webhooks?appId=doctest-no-such-app')],
         [409, 'CONFLICT', () => c.api('dev', 'POST', '/v1/organizations', { name: 'Doc test conflict', slug })],
       ];
@@ -329,12 +335,12 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
   'auth-errors': {
     async check(b, c) {
       const rows = c.tableRows(b.body).map(([status, code, message]) => ({ status: Number(status), code: code.replace(/`/g, ''), message: message.replace(/`/g, '') }));
-      if (rows.length < 5) throw new Error(`read only ${rows.length} rows from the table`);
+      if (rows.length < 7) throw new Error(`read only ${rows.length} rows from the table`);
       const tries = {
         'Authentication required': () => c.api('none', 'GET', '/v1/devices'),
-        'Invalid API key': () => c.api('none', 'GET', '/v1/devices', undefined, { 'X-API-Key': 'bw_live_0123456789abcdef0123456789abcdef' }),
+        'Invalid API key': () => c.api('none', 'GET', '/v1/devices', undefined, { 'X-API-Key': `bw_live_${'x'.repeat(32)}` }),
         'Invalid or expired access token': () => c.api('none', 'GET', '/v1/devices', undefined, { Authorization: 'Bearer not-a-token' }),
-        'Invalid email or password': () => c.api('none', 'POST', '/v1/auth/login', { email: 'doctest-nobody@example.com', password: 'doctest-wrong-password-1' }),
+        'Invalid email or password': () => c.api('none', 'POST', '/v1/auth/login', { email: `doctest-nobody-${Date.now().toString(36)}@example.com`, password: 'doctest-wrong-password-1' }),
       };
       const wrong = [];
       let tried = 0;

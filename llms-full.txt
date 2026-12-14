@@ -3419,14 +3419,14 @@ Every route allows 1,000 requests in a 60-second window, counted per client IP a
 |---|---|
 | Limit | 1,000 requests |
 | Window | 60 seconds |
-| Counted per | The client IP address on most routes. A person (or your app, for an API key) on routes that sign you in first: ingest, sync and the media uploads |
+| Counted per | The client IP address on most routes. A person (or your app, for an API key) on routes that sign you in first: ingest and sync |
 | IPv6 | An IPv6 client counts by its /64 network, so changing the last 64 bits does not give a new allowance |
 
 The limit runs before most routes read your credential, so on those routes it counts the address your calls come from, not your API key. Servers that share one outbound address share one allowance. If several of your services call from the same address, count them together.
 
 ## Headers
 
-Every answer carries these headers, including errors.
+Answers carry these headers, errors included, once the API has counted the request. An answer sent before the count has none: a path that does not exist, and on ingest and sync a refused credential, a refused scope, a third upload at once, or a busy API.
 
 | Header | Meaning |
 |---|---|
@@ -3463,7 +3463,7 @@ Some limits count something other than requests.
 |---|---|---|
 | Wrong MFA codes | 5 in 15 minutes per account | `429` |
 | Wrong current password on a password change | 5 in 15 minutes per account | `429` |
-| Uploads in flight on ingest, sync and media, per sender | 2 at a time | `429`, with a retry hint of 2 seconds in the nested error body |
+| Uploads in flight on ingest and sync, per sender | 2 at a time | `429`, with a retry hint of 2 seconds in the nested error body |
 | Large uploads when the API is busy | n/a | `503`, with a retry hint of 5 seconds in the nested error body |
 
 The upload answers use the nested error body in [Errors](errors.md#the-nested-error-body): `{ "error": { "code": "rate_limited", "message": "...", "retryAfterMs": 2000 } }`.
