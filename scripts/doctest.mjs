@@ -34,7 +34,8 @@
 // Placeholders such as <access-token>, <app-id> or <recording-id> are filled from the run: the stack target signs in the
 // test accounts and captures ids as the pages create them. Stack env: DOCTEST_API_URL, DOCTEST_DEV_EMAIL/_PASSWORD,
 // DOCTEST_WEARER_EMAIL/_PASSWORD, DOCTEST_PARTNER_EMAIL/_PASSWORD, DOCTEST_ADMIN_EMAIL/_PASSWORD (a BrilliantWear platform
-// admin, which only the brand pages need), DOCTEST_BRAND_ID.
+// admin, which only the brand pages need), DOCTEST_BRAND_ID. The API must run with its default token lifetime (leave
+// JWT_ACCESS_EXPIRES_IN unset): the authentication page's Limits table is checked against it.
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
