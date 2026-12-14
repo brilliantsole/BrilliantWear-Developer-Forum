@@ -132,6 +132,13 @@ Audience: wear, run, build, ai | Product: platform | Last verified: 2026-12-14 p
 
 To connect an insole or Sense you need a BrilliantWear account and Google Chrome on a Windows or Mac laptop or desktop that has Bluetooth. You can sign in and read your recordings from any browser, including on a phone.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/what-you-need-dark.svg">
+  <img alt="A laptop with a browser, a Bluetooth link and a pair of insoles" src="../assets/illustrations/what-you-need.svg" width="720">
+</picture>
+
+*A computer with Chrome and Bluetooth, and your insoles.*
+
 ## Account
 
 - An email address you can open, and a password of 10 characters or more. The portal is at https://portal.brilliantwear.com/.
@@ -206,6 +213,15 @@ Burst measures athletic performance for training and fun. Its own note says: "It
 7. Burst shows your tier for that jump. The six tiers are Spark, Charge, Surge, Blaze, Nova and Supernova, and norms are marked "Early norms" until community data replaces them. You can take **2 more jumps · best of 3**.
 8. On **Save it. Get ranked.**, choose **Continue with BrilliantWear**, **Email me a code**, or **Later**. With an email code, type the 6-digit code on **Enter your 6-digit code**. If you choose **Later**, Burst shows **Saved on this device only · Save to account** on your results. Select **Save to account** to keep them.
 9. After you sign in, Burst asks **What should we call you?** Type a name or select **Skip for now**.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../assets/illustrations/burst-vertical-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="../../assets/illustrations/burst-vertical-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/burst-vertical-dark.svg">
+  <img alt="The Vertical jump in four poses: hold still, a quick dip, straight up with the arms high, and a landing on the same spot with the legs nearly straight" src="../../assets/illustrations/burst-vertical.svg" width="720">
+</picture>
+
+*The Vertical jump: hold still, dip, explode straight up, land where you took off. Burst measures the height off the floor.*
 
 ## Result
 
@@ -334,6 +350,15 @@ Steady is a web app from BrilliantWear. It turns insole readings into everyday w
 8. When both insoles are connected and you wear them, **Your insoles** says **Streaming**. If you have not taken a first step yet, a card titled **Say hello to your feet** appears. Select **Start**, press your toes into the floor three times (or tap the insole on screen three times). Sitting is fine. It takes about 20 seconds and ends on **First steps!**.
 9. Look at the card titled **Getting started** on Today. It has four items that tick themselves off: **Add your name**, **Connect your insoles**, **Wear them for a week** and **Invite someone to look out for you**. Items you have not done have a **Go** button. **Hide** removes the card.
 10. Go about your day wearing the insoles. Steady measures while they are connected.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../assets/illustrations/steady-hello-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="../../assets/illustrations/steady-hello-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/steady-hello-dark.svg">
+  <img alt="A person stands and presses their toes into the floor three times; the toe sensors of the insole light up" src="../../assets/illustrations/steady-hello.svg" width="720">
+</picture>
+
+*Say hello to your feet: press your toes into the floor three times, standing or sitting. The toe sensors take the press.*
 
 ## Result
 
@@ -649,6 +674,15 @@ Each insole has:
 - A 9-axis motion sensor (acceleration, rotation rate and magnetic field, each on three axes).
 - 2 haptic motors, one at the front and one at the rear. Each can be driven on its own.
 
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../assets/illustrations/insole-at-a-glance-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="../../assets/illustrations/insole-at-a-glance-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/insole-at-a-glance-dark.svg">
+  <img alt="A right insole seen from above, with its 8 pressure sensors and 2 haptic motors labelled" src="../../assets/illustrations/insole-at-a-glance.svg" width="720">
+</picture>
+
+*A right insole from above, the big-toe side on the left. Teal marks the 8 pressure sensors.*
+
 You get a left insole and a right insole. An insole tells the portal which foot it is, so you do not choose a side when you set one up. The insole charges inside the shoe, and it has no off switch: it stays on until the battery runs out.
 
 In the portal an insole is listed with the type **Smart Footwear**.
@@ -714,6 +748,13 @@ Each pressure sensor reports a whole number that rises as you press harder. The 
 A raw value has no unit. BrilliantWear publishes no calibration curve and no accuracy figure, so a value does not convert to kPa or newtons.
 
 An insole has 8 pressure sensors. The Sense foot sensor has 16 per side.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/insole-pair-dark.svg">
+  <img alt="A left and a right insole seen from above, each with 8 pressure sensors in mirrored places" src="../../assets/illustrations/insole-pair.svg" width="720">
+</picture>
+
+*The 8 sensors of a left and a right insole, as you look down at your feet. The left insole is the mirror of the right.*
 
 ## What it means for you
 
@@ -1683,6 +1724,15 @@ Brilliant Sense is a small module you wear on a wrist, ankle, leg or shoe. It me
 
 With the BrilliantWear SDK, a device connects straight to your app. In a browser, that is over Web Bluetooth. A recording reaches the BrilliantWear cloud only if an app you use sends it there. The BrilliantWear phone app (the hub) also reports to the cloud while it is connected, without any recording: device health (battery, charging state, signal, link quality, firmware version and last seen) and details of the phone (platform, model, language, system and app version). This page covers the SDK path. It does not list everything the phone app sends.
 
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/illustrations/data-flow-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="../assets/illustrations/data-flow-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/data-flow-dark.svg">
+  <img alt="Insoles send data over Bluetooth to your app; a recording reaches the BrilliantWear cloud only if your app sends it; the BrilliantWear phone app also reports device health while it is connected; apps and people you allow can see a recording" src="../assets/illustrations/data-flow.svg" width="720">
+</picture>
+
+*Where insole data goes. Your app receives it first; the cloud holds a recording only if your app sends one.*
+
 ### What a recording stores
 
 When an app records for you in the portal, BrilliantWear stores:
@@ -2325,6 +2375,13 @@ The rotation quaternions use a three.js-style frame:
 - To place a model of an insole in a three.js scene, copy the quaternion onto an object that lies along z with its top toward +y.
 - On real walking recordings of a pair of insoles (7 Nov 2026), y was vertical. With the SDK's frame, push-off read as heel-up positive pitch of about +65 degrees and landing as toes-up negative pitch. Both insoles of a pair use the same convention.
 - If your app uses z-up axes, convert once at the edge: for a vector, `x_app = −z_sdk`, `y_app = −x_sdk`, `z_app = y_sdk`, with `w` unchanged for a quaternion.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/insole-axes-dark.svg">
+  <img alt="A right insole lying flat with the SDK axes drawn from its middle: +x to the right, +y up out of the top, +z toward the heel" src="../assets/illustrations/insole-axes.svg" width="720">
+</picture>
+
+*The SDK frame on a right insole lying flat: +x to the right, +y up out of the top, +z toward the heel.*
 
 ## Pressure sensors
 
@@ -5565,6 +5622,13 @@ Los pasos detallados de las guías están en inglés.
 
 Para conectar una plantilla o un Sense necesitas una cuenta de BrilliantWear y Google Chrome en una laptop o computadora de escritorio con Windows o Mac que tenga Bluetooth. Puedes iniciar sesión y ver tus grabaciones desde cualquier navegador, incluso en un teléfono.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/what-you-need-dark.svg">
+  <img alt="Una laptop con un navegador, una conexión Bluetooth y un par de plantillas" src="../../assets/illustrations/what-you-need.svg" width="720">
+</picture>
+
+*Una computadora con Chrome y Bluetooth, y tus plantillas.*
+
 ## Cuenta
 
 - Una dirección de correo que puedas abrir y una contraseña de 10 caracteres o más. El portal está en https://portal.brilliantwear.com/.
@@ -5746,6 +5810,13 @@ Audience: wear, run, build, ai | Product: platform | Last verified: 2026-12-14 p
 各步驟的詳細指南目前只有英文版。
 
 要連接鞋墊或 Sense，你需要一個 BrilliantWear 帳號，以及一台有藍牙的 Windows 或 Mac 筆電或桌機，並安裝 Google Chrome。你可以用任何瀏覽器登入並查看錄製內容，手機也可以。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/what-you-need-dark.svg">
+  <img alt="一台開著瀏覽器的筆電、藍牙連線和一雙鞋墊" src="../../assets/illustrations/what-you-need.svg" width="720">
+</picture>
+
+*一台有 Chrome 與藍牙的電腦，以及你的鞋墊。*
 
 ## 帳號
 

@@ -38,7 +38,7 @@ With the BrilliantWear SDK, a device connects straight to your app. In a browser
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/illustrations/data-flow-narrow-dark.svg">
   <source media="(max-width: 600px)" srcset="../assets/illustrations/data-flow-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/data-flow-dark.svg">
-  <img alt="Insoles send data over Bluetooth to your app; a recording reaches the BrilliantWear cloud only if your app sends it; the phone app also reports device health; only apps and people you allow see a recording" src="../assets/illustrations/data-flow.svg" width="720">
+  <img alt="Insoles send data over Bluetooth to your app; a recording reaches the BrilliantWear cloud only if your app sends it; the BrilliantWear phone app also reports device health while it is connected; apps and people you allow can see a recording" src="../assets/illustrations/data-flow.svg" width="720">
 </picture>
 
 *Where insole data goes. Your app receives it first; the cloud holds a recording only if your app sends one.*

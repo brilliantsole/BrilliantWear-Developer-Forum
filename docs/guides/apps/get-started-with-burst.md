@@ -39,7 +39,7 @@ Burst measures athletic performance for training and fun. Its own note says: "It
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../assets/illustrations/burst-vertical-narrow-dark.svg">
   <source media="(max-width: 600px)" srcset="../../assets/illustrations/burst-vertical-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/burst-vertical-dark.svg">
-  <img alt="The Vertical jump in four poses: hold still, a quick dip, straight up with the arms high, and a landing on the same spot" src="../../assets/illustrations/burst-vertical.svg" width="720">
+  <img alt="The Vertical jump in four poses: hold still, a quick dip, straight up with the arms high, and a landing on the same spot with the legs nearly straight" src="../../assets/illustrations/burst-vertical.svg" width="720">
 </picture>
 
 *The Vertical jump: hold still, dip, explode straight up, land where you took off. Burst measures the height off the floor.*
