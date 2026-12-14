@@ -301,7 +301,7 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
   'errors-table': {
     async check(b, c) {
       const rows = c.tableRows(b.body).map(([status, codes]) => ({ status: Number(status), codes: [...codes.matchAll(/`([\w]+)`/g)].map((m) => m[1]) }));
-      if (rows.length < 15) throw new Error(`read only ${rows.length} rows from the table`);
+      if (rows.length < 17) throw new Error(`read only ${rows.length} rows from the table; it lists 17`);
       // A unique slug: the second request with it is the conflict.
       const slug = `doctest-conflict-${Date.now().toString(36)}`;
       const first = await c.api('dev', 'POST', '/v1/organizations', { name: 'Doc test conflict', slug });

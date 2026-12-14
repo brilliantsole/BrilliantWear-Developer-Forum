@@ -14,7 +14,7 @@ related:
 
 # Rate limits
 
-Every route allows 1,000 requests in a 60-second window, counted per client IP address on most routes and per person on the upload routes. When you go over, the API answers `429` with a `Retry-After` header in seconds. Wait that long, then try again.
+Every route allows 1,000 requests in a 60-second window, counted per client IP address on most routes and per person on ingest and sync. When you go over, the API answers `429` with a `Retry-After` header in seconds. Wait that long, then try again.
 
 ## The default limit
 

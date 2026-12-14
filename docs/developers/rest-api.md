@@ -31,7 +31,7 @@ The BrilliantWear REST API lives at `https://api.brilliantwear.com`. Every route
 | Large numbers | A 64-bit counter, such as a storage byte count, is returned as a string |
 | Browsers | The API answers cross-origin browser requests only for BrilliantWear's own sites. Call it from your server |
 | Errors | `{ "error": "<CODE>", "message": "<text>" }`. See [Errors](errors.md) |
-| Rate limits | 1,000 calls a minute by default, with `X-RateLimit-*` headers on every answer. See [Rate limits](rate-limits.md) |
+| Rate limits | 1,000 calls a minute by default, with `X-RateLimit-*` headers on the answers the limit counts. See [Rate limits](rate-limits.md) |
 
 ### Pagination
 

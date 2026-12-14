@@ -3411,7 +3411,7 @@ Audience: build, ai | Product: api | Last verified: 2026-12-14 cloud_app@4161fd3
 
 # Rate limits
 
-Every route allows 1,000 requests in a 60-second window, counted per client IP address on most routes and per person on the upload routes. When you go over, the API answers `429` with a `Retry-After` header in seconds. Wait that long, then try again.
+Every route allows 1,000 requests in a 60-second window, counted per client IP address on most routes and per person on ingest and sync. When you go over, the API answers `429` with a `Retry-After` header in seconds. Wait that long, then try again.
 
 ## The default limit
 
@@ -3807,7 +3807,7 @@ The BrilliantWear REST API lives at `https://api.brilliantwear.com`. Every route
 | Large numbers | A 64-bit counter, such as a storage byte count, is returned as a string |
 | Browsers | The API answers cross-origin browser requests only for BrilliantWear's own sites. Call it from your server |
 | Errors | `{ "error": "<CODE>", "message": "<text>" }`. See [Errors](errors.md) |
-| Rate limits | 1,000 calls a minute by default, with `X-RateLimit-*` headers on every answer. See [Rate limits](rate-limits.md) |
+| Rate limits | 1,000 calls a minute by default, with `X-RateLimit-*` headers on the answers the limit counts. See [Rate limits](rate-limits.md) |
 
 ### Pagination
 
