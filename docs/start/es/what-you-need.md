@@ -17,6 +17,13 @@ Los pasos detallados de las guías están en inglés.
 
 Para conectar una plantilla o un Sense necesitas una cuenta de BrilliantWear y Google Chrome en una laptop o computadora de escritorio con Windows o Mac que tenga Bluetooth. Puedes iniciar sesión y ver tus grabaciones desde cualquier navegador, incluso en un teléfono.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/what-you-need-dark.svg">
+  <img alt="Una laptop con un navegador, una conexión Bluetooth y un par de plantillas" src="../../assets/illustrations/what-you-need.svg" width="720">
+</picture>
+
+*Una computadora con Chrome y Bluetooth, y tus plantillas.*
+
 ## Cuenta
 
 - Una dirección de correo que puedas abrir y una contraseña de 10 caracteres o más. El portal está en https://portal.brilliantwear.com/.
