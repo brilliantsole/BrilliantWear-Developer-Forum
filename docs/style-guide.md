@@ -45,7 +45,7 @@ related:
 | `title` | Sentence case. Names the task or the thing. It is also the H1. Never changes once published, because links and AI indexes use it. |
 | `audience` | `wear`, `run`, `build` or `ai`, or a list of them. |
 | `product` | One of: `platform`, `insoles`, `sense`, `hub`, `portal`, `fleet`, `api`, `relay`, `webhooks`, `sdk`, `partner-sdk`, `apps`. A named app (for example `steady`) is allowed only when the app is live to everyone. |
-| `last_verified` | The date you checked the page, then `repo@sha` or `package@version` of what you checked it against. Quote the value. Update it whenever you re-check, even with no edit. |
+| `last_verified` | The date you checked the page, then one or more `repo@sha` or `package@version` of what you checked it against, separated by spaces. Quote the value. Update it whenever you re-check, even with no edit. |
 | `related` | Paths from the repo root to pages a reader or agent should open next. Every path must exist. |
 
 ### File names and places

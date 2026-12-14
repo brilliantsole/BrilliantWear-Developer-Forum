@@ -1,5 +1,323 @@
 [
   {
+    "path": "docs/developers/ai-agents.md",
+    "title": "Use this knowledge base with an AI agent",
+    "audience": [
+      "ai",
+      "build"
+    ],
+    "product": "platform",
+    "last_verified": "2026-12-14 brilliantwear-kb@kb-dev-1214 cloud_app@4161fd39",
+    "summary": "An AI agent can read every page here as plain Markdown, find the right page from a generated index, and judge how current each page is from its front matter. For building against the platform, the developer MCP server adds tools that check your manifest and run your worker on synthetic data. Neither route needs a BrilliantWear account to read.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/ai-agents.md"
+  },
+  {
+    "path": "docs/developers/authentication.md",
+    "title": "Authentication",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "api",
+    "last_verified": "2026-12-14 cloud_app@4161fd39",
+    "summary": "The REST API at https://api.brilliantwear.com accepts three kinds of credential: an access token from signing in, an API key for your server, and an OAuth token for a person who approved your app. You always send the credential in a header. A token in the URL is ignored on REST routes.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/authentication.md"
+  },
+  {
+    "path": "docs/developers/connect-through-the-relay.md",
+    "title": "Connect through the relay",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "relay",
+    "last_verified": "2026-12-14 @brilliantwear/sdk@0.1.0 cloud_app@4161fd39",
+    "summary": "The cloud relay carries live sensor frames from a person's hub to a viewer, such as your app, over a WebSocket. This page gets you to your first frames in about three minutes on your own machine, with no account and no hardware, then shows the same connection with your account and the BrilliantWear phone app.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/connect-through-the-relay.md"
+  },
+  {
+    "path": "docs/developers/continue-with-brilliantwear.md",
+    "title": "Add Continue with BrilliantWear to your app",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "api",
+    "last_verified": "2026-12-14 cloud_app@4161fd39",
+    "summary": "\"Continue with BrilliantWear\" is the OAuth 2.0 authorization code flow with PKCE (Proof Key for Code Exchange, method S256). Your app sends the person to BrilliantWear, they approve, and you exchange the one-time code for a 15-minute access token and a 30-day refresh token. There is no client secret: the PKCE verifier proves the request is yours.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/continue-with-brilliantwear.md"
+  },
+  {
+    "path": "docs/developers/data-formats.md",
+    "title": "Data formats and units",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "sdk",
+    "last_verified": "2026-12-14 brilliantwear@0.0.10 @brilliantwear/sdk@0.1.0 cloud_app@4161fd39",
+    "summary": "A BrilliantWear sensor reading looks different in each of the three places you meet it: as an event from the device SDK, as a frame on the relay, and as a row you upload to the cloud API. This page gives the shape, axes and units for the first two, says which values are confirmed and which you should check on your own device, and points to the ingest page for the third.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/data-formats.md"
+  },
+  {
+    "path": "docs/developers/device-sdk-reference.md",
+    "title": "Device SDK reference",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "sdk",
+    "last_verified": "2026-12-14 brilliantwear@0.0.10",
+    "summary": "The names below are the ones you need to read an insole or a Sense with brilliantwear 0.0.10: connect, configure sensors, listen for values, and pair a left and a right insole. Each name was checked against the published package. The generated API documentation lists everything else.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/device-sdk-reference.md"
+  },
+  {
+    "path": "docs/developers/devices-api.md",
+    "title": "Devices API",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "api",
+    "last_verified": "2026-12-14 cloud_app@4161fd39",
+    "summary": "The devices routes register a wearable to a person, list the devices a person owns, and read a device's recordings and statistics. They act for a person: use a user access token or an OAuth token, never an API key.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/devices-api.md"
+  },
+  {
+    "path": "docs/developers/errors.md",
+    "title": "API errors",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "api",
+    "last_verified": "2026-12-14 cloud_app@4161fd39",
+    "summary": "An error answer carries an HTTP status and a JSON body with two fields: error, a stable upper-case code, and message, text for a person. Branch on the status and error, never on message.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/errors.md"
+  },
+  {
+    "path": "docs/developers/ingest-recordings.md",
+    "title": "Ingest recordings",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "api",
+    "last_verified": "2026-12-14 cloud_app@4161fd39",
+    "summary": "You create a recording, send sensor frames to it in batches, close it, and read the stored rows back. A batch carries an idempotencyKey, so a retried upload never writes the same rows twice.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/ingest-recordings.md"
+  },
+  {
+    "path": "docs/developers/install-the-sdks.md",
+    "title": "Install the SDKs",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "sdk",
+    "last_verified": "2026-12-14 brilliantwear@0.0.10 @brilliantwear/sdk@0.1.0",
+    "summary": "BrilliantWear publishes two JavaScript packages. Install brilliantwear to talk Bluetooth to a device from a browser or Node. Install @brilliantwear/sdk to read a device through a hub or the cloud relay. Most apps need only one of them.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/install-the-sdks.md"
+  },
+  {
+    "path": "docs/developers/licences.md",
+    "title": "Licences",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "sdk",
+    "last_verified": "2026-12-14 brilliantwear@0.0.10 @brilliantwear/sdk@0.1.0",
+    "summary": "Every version of the BrilliantWear JavaScript packages on npm today is licensed under the MIT licence. The device SDK's public source repository now carries a Business Source Licence 1.1 for new versions. A published version keeps the licence it was published under, so check the license field of the exact version you install.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/licences.md"
+  },
+  {
+    "path": "docs/developers/mcp-server.md",
+    "title": "Developer MCP server",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "api",
+    "last_verified": "2026-12-14 cloud_app@4161fd39",
+    "summary": "BrilliantWear runs a remote MCP (Model Context Protocol) server at https://api.brilliantwear.com/mcp. Connect it to Claude Code or any MCP client and the model can read the API spec, validate your app manifest, register extension schemas for your own app, and run your worker against synthetic sensor data. The developer tools never touch any real person's data. A second, separate scope lets a connected AI app read summaries of your own data, and only if you approve it.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/mcp-server.md"
+  },
+  {
+    "path": "docs/developers/overview.md",
+    "title": "Build on BrilliantWear",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "platform",
+    "last_verified": "2026-12-14 brilliantwear@0.0.10 @brilliantwear/sdk@0.1.0 cloud_app@4161fd39",
+    "summary": "You can get BrilliantWear sensor data into your own app in four ways: straight from a device over Web Bluetooth, through the phone app and the cloud relay, from the REST API, or as a webhook. Pick by where your code runs and whether you need a BrilliantWear account. The shortest path, Web Bluetooth, needs only a device and a Chromium browser.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/overview.md"
+  },
+  {
+    "path": "docs/developers/quickstart-web-bluetooth.md",
+    "title": "Get first data over Web Bluetooth",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "sdk",
+    "last_verified": "2026-12-14 brilliantwear@0.0.10",
+    "summary": "You can read pressure and orientation from a BrilliantWear insole or Sense in a web page with one HTML file, no account and no server code. The page loads the brilliantwear package, opens your browser's device chooser, and prints live values.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/quickstart-web-bluetooth.md"
+  },
+  {
+    "path": "docs/developers/rate-limits.md",
+    "title": "Rate limits",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "api",
+    "last_verified": "2026-12-14 cloud_app@4161fd39",
+    "summary": "Every route allows 1,000 requests in a 60-second window, counted per client IP address on most routes and per person on the upload routes. When you go over, the API answers 429 with a Retry-After header in seconds. Wait that long, then try again.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/rate-limits.md"
+  },
+  {
+    "path": "docs/developers/register-an-app.md",
+    "title": "Register an app and get an API key",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 cloud_app@4161fd39",
+    "summary": "You register an app in the portal under an organization you own or administer. The registration gives you an app ID, an API key that is shown once, and the list of scopes your app may ask for.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/register-an-app.md"
+  },
+  {
+    "path": "docs/developers/relay-websocket.md",
+    "title": "Relay WebSocket reference",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "relay",
+    "last_verified": "2026-12-14 cloud_app@4161fd39 @brilliantwear/sdk@0.1.0",
+    "summary": "The relay is one WebSocket endpoint, wss://api.brilliantwear.com/v1/relay, that joins a person's hub to the viewers of that person's session. Every frame the hub sends goes to every viewer, and every message a viewer sends goes to the hub. The relay does not read or change the frames.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/relay-websocket.md"
+  },
+  {
+    "path": "docs/developers/rest-api.md",
+    "title": "REST API overview",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "api",
+    "last_verified": "2026-12-14 cloud_app@4161fd39",
+    "summary": "The BrilliantWear REST API lives at https://api.brilliantwear.com. Every route is under /v1, bodies are JSON, times are ISO 8601 in UTC, and stored measurements are metric. Authenticate with a header; see Authentication.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/rest-api.md"
+  },
+  {
+    "path": "docs/developers/scopes-and-consent.md",
+    "title": "Scopes and consent",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "api",
+    "last_verified": "2026-12-14 cloud_app@4161fd39",
+    "summary": "A scope names a kind of access your app may ask for. Consent is a person's own yes to your app for a scope. To read a person's data your app needs both, and consent is checked on every request, so a withdrawal takes effect on the next call.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/scopes-and-consent.md"
+  },
+  {
+    "path": "docs/developers/webhooks.md",
+    "title": "Webhooks",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "webhooks",
+    "last_verified": "2026-12-14 cloud_app@4161fd39",
+    "summary": "A webhook is an HTTPS address on your server that BrilliantWear calls when a recording or a consent changes. Each call is a signed JSON POST. Verify the X-BW-Signature header against the raw body, answer with any 2xx, and expect the same delivery more than once.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/webhooks.md"
+  },
+  {
+    "path": "docs/partners/branded-apps.md",
+    "title": "Branded apps",
+    "audience": [
+      "build",
+      "run",
+      "ai"
+    ],
+    "product": "platform",
+    "last_verified": "2026-12-14 cloud_app@4161fd39",
+    "summary": "A hardware partner has a brand: a display name, a key colour, an optional logo, and an ordered list of BrilliantWear apps its customers see. A brand can only narrow the public catalog: it lists apps the registry has released, never more. Anyone can read a live brand without signing in. Your owners and admins edit it. BrilliantWear creates the brand and sets it live.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/branded-apps.md"
+  },
+  {
+    "path": "docs/partners/data-grants.md",
+    "title": "Data grants",
+    "audience": [
+      "build",
+      "run",
+      "ai"
+    ],
+    "product": "api",
+    "last_verified": "2026-12-14 cloud_app@4161fd39",
+    "summary": "A partner can read two kinds of data, each through its own grant. Your own apps' sessions and labels are readable per wearer, only for wearers who consent to that app. A fixed list of device facts is readable for devices you made, only after a customer organization's owner accepts your single-use offer. Neither grant reaches sensor samples, recordings or a person's identity.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/data-grants.md"
+  },
+  {
+    "path": "docs/partners/fleet-console.md",
+    "title": "Fleet console",
+    "audience": [
+      "build",
+      "run",
+      "ai"
+    ],
+    "product": "fleet",
+    "last_verified": "2026-12-14 cloud_app@4161fd39",
+    "summary": "The fleet console lets an enterprise operator, or a hardware partner overseeing its customers, manage the people, groups, apps and limits of a fleet of devices, with a tamper-evident audit trail. It is available to organizations BrilliantWear has set up: a customer fleet exists only after it is created, and the console never shows a wearer's data unless that wearer said yes.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/fleet-console.md"
+  },
+  {
+    "path": "docs/partners/overview.md",
+    "title": "Partner platform overview",
+    "audience": [
+      "build",
+      "run",
+      "ai"
+    ],
+    "product": "platform",
+    "last_verified": "2026-12-14 cloud_app@4161fd39",
+    "summary": "A hardware partner or an enterprise operator gets an organization on BrilliantWear, a portal to run it, and a small set of controlled ways to manage devices and see data. Wearer consent is always the minimum: a partner never sees more about a person than that person has agreed to, and a partner never sees streams or recordings through any partner route.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/overview.md"
+  },
+  {
+    "path": "docs/partners/partner-api-quickstart.md",
+    "title": "Partner API quickstart",
+    "audience": [
+      "build",
+      "run",
+      "ai"
+    ],
+    "product": "api",
+    "last_verified": "2026-12-14 cloud_app@4161fd39",
+    "summary": "From a hardware partner organization that BrilliantWear has created for you, to your first partner call: sign in, find your brand, set its app list and read it back as the public sees it. It takes about eight calls. You need an account that is an owner or admin of your partner organization.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/partner-api-quickstart.md"
+  },
+  {
+    "path": "docs/partners/partner-portal.md",
+    "title": "Partner portal",
+    "audience": [
+      "build",
+      "run",
+      "ai"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 cloud_app@4161fd39",
+    "summary": "The portal at https://portal.brilliantwear.com is where a partner or enterprise organization manages its members and invites, its device list and the phones its devices run on, and sees which areas are on. Each action below also has an API call; the portal calls the same routes. Usage data about people appears only where wearers consent, and is covered in Data grants.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/partner-portal.md"
+  },
+  {
     "path": "docs/style-guide.md",
     "title": "Documentation style guide",
     "audience": [

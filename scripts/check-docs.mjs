@@ -75,8 +75,8 @@ for (const [path, { data, body }] of pages) {
       const aud = [].concat(data.audience || []);
       for (const a of aud) if (!AUDIENCES.has(a)) err(path, 1, `front matter: audience "${a}" is not one of ${[...AUDIENCES].join(', ')}`);
       if (data.product && !PRODUCTS.has(data.product) && !/^app:[a-z0-9-]+$/.test(data.product)) err(path, 1, `front matter: product "${data.product}" is not in the style guide list (apps: use "app:<slug>" for a live app)`);
-      const lv = /^(\d{4}-\d{2}-\d{2}) (\S+@\S+)$/.exec(data.last_verified || '');
-      if (!lv) err(path, 1, 'front matter: last_verified must be "YYYY-MM-DD repo@sha" (or package@version)');
+      const lv = /^(\d{4}-\d{2}-\d{2})((?: \S+@\S+)+)$/.exec(data.last_verified || '');
+      if (!lv) err(path, 1, 'front matter: last_verified must be "YYYY-MM-DD" then one or more repo@sha or package@version');
       else {
         const age = (today - new Date(lv[1])) / 86400000;
         if (age > 90) warn(path, 1, `stale: last_verified is ${Math.floor(age)} days old`);

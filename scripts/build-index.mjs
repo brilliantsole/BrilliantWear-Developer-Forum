@@ -68,7 +68,7 @@ for (const [, name] of [...SECTIONS, [null, 'Other']]) {
   md += `## ${name}\n\n| Page | For | Product | Last verified |\n|---|---|---|---|\n`;
   for (const p of rows) {
     const link = '../' + p.path;
-    md += `| [${esc(p.title)}](${p.path.replace(/^docs\//, '')}) | ${p.audience.join(', ')} | ${p.product} | ${esc(p.last_verified.replace(/^(\S+) .*@(\S+)$/, '$1 · $2'))} |\n`;
+    md += `| [${esc(p.title)}](${p.path.replace(/^docs\//, '')}) | ${p.audience.join(', ')} | ${p.product} | ${esc(p.last_verified)} |\n`;
     void link;
   }
   md += '\n';
