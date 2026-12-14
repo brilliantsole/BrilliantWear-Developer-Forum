@@ -323,6 +323,38 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
     },
   },
 
+  // authentication.md, "Errors": each row that a request can produce without special state is produced, and the
+  // status, code and exact message are read back. Locked accounts, revoked sessions and MFA need state this run does
+  // not build; the note counts them.
+  'auth-errors': {
+    async check(b, c) {
+      const rows = c.tableRows(b.body).map(([status, code, message]) => ({ status: Number(status), code: code.replace(/`/g, ''), message: message.replace(/`/g, '') }));
+      if (rows.length < 5) throw new Error(`read only ${rows.length} rows from the table`);
+      const tries = {
+        'Authentication required': () => c.api('none', 'GET', '/v1/devices'),
+        'Invalid API key': () => c.api('none', 'GET', '/v1/devices', undefined, { 'X-API-Key': 'bw_live_0123456789abcdef0123456789abcdef' }),
+        'Invalid or expired access token': () => c.api('none', 'GET', '/v1/devices', undefined, { Authorization: 'Bearer not-a-token' }),
+        'Invalid email or password': () => c.api('none', 'POST', '/v1/auth/login', { email: 'doctest-nobody@example.com', password: 'doctest-wrong-password-1' }),
+      };
+      const wrong = [];
+      let tried = 0;
+      for (const [message, send] of Object.entries(tries)) {
+        const row = rows.find((r) => r.message === message);
+        if (!row) { wrong.push(`the table has no row with the message "${message}"`); continue; }
+        const r = await send();
+        tried++;
+        if (r.status !== row.status || r.json?.error !== row.code || r.json?.message !== message) {
+          wrong.push(`"${message}": the table says ${row.status} ${row.code}; the API answered ${r.status} ${r.json?.error} "${r.json?.message}"`);
+        }
+      }
+      // "No credential, or only a ?token=": the query-string token is not a credential.
+      const q = await c.api('none', 'GET', '/v1/devices?token=doctest');
+      if (q.status !== 401 || q.json?.message !== 'Authentication required') wrong.push(`a request with only ?token= answered ${q.status} "${q.json?.message}", expected 401 "Authentication required"`);
+      if (wrong.length) throw new Error(wrong.join('; '));
+      return { status: 'passed', note: `${tried + 1} causes produced with the documented status, code and message; ${rows.length - tried} rows need a state this run does not build` };
+    },
+  },
+
   // register-an-app.md, step 4: the redirect URI rules (its app is deleted at the end of the run, as above). The schemes and hosts come from the list itself, so a rule
   // added to the page is tested too. Each URI is set on a throwaway app: accepted is 200, refused is 400.
   'redirect-uris': {

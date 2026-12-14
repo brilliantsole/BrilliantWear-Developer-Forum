@@ -409,13 +409,14 @@ async function runCleanups() {
   }
 }
 // A request from a hook: JSON in, { status, text, json } out, signed in as actor ('none' for no credential).
-async function api(actor, method, path, body) {
+async function api(actor, method, path, body, extraHeaders = {}) {
   const headers = { Accept: 'application/json' };
   if (actor !== 'none') {
     if (!tokens[actor]) throw new Error(`no token for ${actor}`);
     headers.Authorization = `Bearer ${tokens[actor].access}`;
   }
   if (body !== undefined) headers['Content-Type'] = 'application/json';
+  Object.assign(headers, extraHeaders); // after the actor's own, so a check can send a wrong credential
   const res = await fetch(BASES[TARGET].api + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
   const text = await res.text();
   let json = null;

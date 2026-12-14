@@ -140,6 +140,7 @@ A user access token acts in the person's personal organization unless you send `
 
 ## Errors
 
+<!-- doctest: check hook=auth-errors target=stack -->
 | Status | Code | Message | Cause |
 |---|---|---|---|
 | 401 | `UNAUTHORIZED` | `Authentication required` | No credential, or only a `?token=` |
