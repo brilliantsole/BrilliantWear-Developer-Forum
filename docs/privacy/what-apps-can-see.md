@@ -24,7 +24,7 @@ When an app asks to sign you in, it sends you to a BrilliantWear page, not a pag
 - A note that says where you will be returned, and "You can revoke access at any time."
 - Two buttons, **Deny** and **Approve**.
 
-**Deny** sends you back to the app with an "access denied" answer, and nothing is shared. **Approve** gives the app a sign-in limited to the permissions on the screen. Each approval is written to a log, with the app, the permissions, and the time.
+**Deny** sends you back to the app with an "access denied" answer, and nothing is shared. **Approve** gives the app a sign-in limited to the permissions on the screen.
 
 The page refuses to continue, and shares nothing, if the app is not registered or has been switched off, or if the return address in the link is not one the app registered.
 
@@ -58,10 +58,10 @@ An app can ask for a subset of these lines. The consent screen shows only what t
 
 - **An app gets only what you approve.** A request that needs a permission the app does not hold is refused.
 - **Your profile stays small unless you allow more.** Any app you sign in to learns your account ID. Without **Read your basic profile**, that is all it learns about you. With it, the app also learns your email address, whether it is verified, and your plan.
-- **Reading your recordings takes your consent each time.** For every request to read one of your recordings, the platform checks that you hold a live access consent for that app. If you do not, the request is refused. In the recording details an app reads, your account ID and your device IDs are replaced with codes that do not reveal the real ones.
+- **Reading your recordings needs your consent.** The platform refuses a request to read one of your recordings unless you hold a live access consent for that app.
 - **You take access back with one action.** On the Access page, select **Revoke** next to the app. The app stops reading your data right away, and its sign-ins end. See [Control who can see your data](control-who-can-see-your-data.md).
 - **Your data stays yours.** You can download it or ask for your account to be deleted at any time. See [Export or delete your data](export-or-delete-your-data.md).
-- The privacy policy on brilliantwear.com says: "We do not sell your personal information." The same policy also lists the kinds of providers BrilliantWear may share information with; read it at https://brilliantwear.com/pages/privacy-policy.
+- For how BrilliantWear itself handles personal information, read the privacy policy at https://brilliantwear.com/pages/privacy-policy.
 
 ## Limits
 
