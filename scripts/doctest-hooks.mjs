@@ -662,10 +662,39 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
       expect('a stranger editing', await c.api('wearer', 'PUT', `/v1/brands/${id}`, { displayName: 'x' }), 403);
       expect('editing an unknown brand', await c.api('partner', 'PUT', '/v1/brands/doctest-no-such-brand', { displayName: 'x' }), 404);
       const apiKey = c.vars.get('api-key');
-      if (apiKey) expect('an API key editing', await c.api('none', 'PUT', `/v1/brands/${id}`, { displayName: 'x' }, { 'X-API-Key': apiKey }), 403);
+      if (!apiKey) throw new Error('needs api-key: register-an-app.md registers the app first');
+      expect('an API key editing', await c.api('none', 'PUT', `/v1/brands/${id}`, { displayName: 'x' }, { 'X-API-Key': apiKey }), 403);
       await before.restore();
       if (wrong.length) throw new Error(wrong.join('; '));
       return { status: 'passed', note: `the owner's edit and four refusals, the draft read as public, owner and stranger, and the 401, 403 and 404 answers; BrilliantWear's own rights need its admin account` };
+    },
+  },
+
+  // data-grants.md, "Who can call it": each caller the table names and this run can build gets the documented answer, and
+  // the 404s for a non-member, BrilliantWear staff and an unknown app are the same answer. A member without a role, a
+  // pending invite, an inactive app and a closed organization need state this run does not build.
+  'data-view-callers': {
+    async check(b, c) {
+      const rows = c.tableRows(b.body);
+      if (rows.length < 5) throw new Error(`read only ${rows.length} rows from the table; it lists 5`);
+      const appId = c.vars.get('app-id');
+      const apiKey = c.vars.get('api-key');
+      if (!appId || !apiKey) throw new Error('needs app-id and api-key: register-an-app.md registers the app first');
+      const path = `/v1/app-registrations/${appId}/data/sessions?limit=5`;
+      const wrong = [];
+      const expect = (what, r, status) => { if (r.status !== status) wrong.push(`${what}: expected ${status}, the API answered ${r.status} ${r.text.slice(0, 90)}`); return r; };
+      expect('a member with the OWNER role', await c.api('dev', 'GET', path), 200);
+      expect('no sign-in', await c.api('none', 'GET', path), 401);
+      expect('an API key', await c.api('none', 'GET', path, undefined, { 'X-API-Key': apiKey }), 403);
+      const stranger = expect('a person who is not a member', await c.api('wearer', 'GET', path), 404);
+      const other = expect('another organization\'s owner', await c.api('partner', 'GET', path), 404);
+      const unknown = expect('an unknown app', await c.api('dev', 'GET', '/v1/app-registrations/doctest-no-such-app/data/sessions?limit=5'), 404);
+      let staff = null;
+      if (c.tokens.admin) staff = expect('BrilliantWear staff', await c.api('admin', 'GET', path), 404);
+      const same = [stranger, other, unknown, staff].filter(Boolean).map((r) => r.text);
+      if (new Set(same).size > 1) wrong.push(`the 404 answers differ, the page says they are the same: ${[...new Set(same)].map((t) => t.slice(0, 70)).join(' | ')}`);
+      if (wrong.length) throw new Error(wrong.join('; '));
+      return { status: 'passed', note: `${staff ? 6 : 5} callers answered as the table says, the 404s identical; the member-without-a-role, pending-invite, inactive-app and closed-organization rows need state this run does not build` };
     },
   },
 

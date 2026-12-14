@@ -37,6 +37,7 @@ Authorization: Bearer <access-token>
 
 **Who can call it.** A signed-in person who is an accepted member of the organization that owns the app, with the role `OWNER`, `ADMIN`, `APP_OWNER` or `APP_COLLABORATOR`. The organization must be open and the app active.
 
+<!-- doctest: check hook=data-view-callers target=stack -->
 | Caller | Answer |
 |---|---|
 | Not signed in | `401` |
