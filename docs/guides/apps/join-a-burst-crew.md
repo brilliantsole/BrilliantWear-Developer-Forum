@@ -36,7 +36,7 @@ To join with a link, open the link. It goes to the same card at step 4.
 To start a crew:
 
 1. Open the **Crew** tab and select **Create a crew**.
-2. Type a **Crew name** of up to 32 letters, numbers and spaces, at least 2 characters. Pick a colour. If you are 13 to 17, Burst generates the name and you select **Shuffle** for another one.
+2. Type a **Crew name** of up to 32 letters, numbers and spaces, at least 2 characters. Pick a color. If you are 13 to 17, Burst generates the name and you select **Shuffle** for another one.
 3. Select **Create crew**.
 4. Select **Invite** on the crew's **Members** screen. The sheet titled **Invite to** and the crew name shows a code and a QR code. Select **Send invite** to share the link, or type an address under **Email an invite** and select **Email**.
 5. As the crew's creator you can also set one monthly goal. Select **Set a crew goal** for the month, choose what the crew counts, and select **Set the goal**.

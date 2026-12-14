@@ -12,13 +12,13 @@ related:
 
 # Get started with Data Lab
 
-Data Lab is for people who run insole research sessions. Sign in at datalab.brilliantwear.com as an owner or admin of an organisation, add a participant with a code and consent, choose a protocol, connect the insoles, and press **Begin session**.
+Data Lab is for people who run insole research sessions. Sign in at datalab.brilliantwear.com as an owner or admin of an organization, add a participant with a code and consent, choose a protocol, connect the insoles, and press **Begin session**.
 
-Data Lab is not for wearers. Its sign-in page says "Operators only": platform admins, or owners and admins of the organisation that owns the participants. Results are wellness and performance information only.
+Data Lab is not for wearers. Its sign-in page says "Operators only": platform admins, or owners and admins of the organization that owns the participants. Results are wellness and performance information only.
 
 ## Before you start
 
-- You need a BrilliantWear account that is an owner or admin of an organisation. If it is not, **Lab overview** shows "This account is not an owner or admin of any organisation, so it can't run Data Lab sessions." See [Create an organization](../portal/create-an-organization.md) and [Invite people](../portal/invite-people.md).
+- You need a BrilliantWear account that is an owner or admin of an organization. If it is not, **Lab overview** shows "This account is not an owner or admin of any organisation, so it can't run Data Lab sessions." See [Create an organization](../portal/create-an-organization.md) and [Invite people](../portal/invite-people.md).
 - Use desktop Chrome or Edge on macOS, Windows or ChromeOS for real devices. Data Lab says: "Use desktop Chrome or Edge on macOS / Windows / ChromeOS (not Safari or Firefox)."
 - Put the laptop within about 3 m (10 ft) of the participant with a clear line to them. Data Lab's quality check suggests this when the delivered rate is low.
 - Have your consent form ready. Data Lab records the form's version, the date signed and the video choice.

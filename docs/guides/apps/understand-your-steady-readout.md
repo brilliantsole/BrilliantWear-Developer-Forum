@@ -15,7 +15,7 @@ Steady compares you only with your own usual, never with other people. It needs 
 
 ## How it works
 
-**What Steady measures.** While you wear your insoles, Steady sorts each second into sitting, standing, walking and similar. It measures each walk longer than five seconds, how steady you stand when you stand still, and each time you rise from a chair. From these it keeps a daily summary and compares eleven measures with your usual, including walking time, steps, walking pace, estimated walking speed, estimated stride length, how even your steps are, time on both feet while walking, favouring one side, sway while standing, time to stand up, and unsteady moments.
+**What Steady measures.** While you wear your insoles, Steady sorts each second into sitting, standing, walking and similar. It measures each walk longer than five seconds, how steady you stand when you stand still, and each time you rise from a chair. From these it keeps a daily summary and compares eleven measures with your usual, including walking time, steps, walking pace, estimated walking speed, estimated stride length, how even your steps are, time on both feet while walking, favoring one side, sway while standing, time to stand up, and unsteady moments.
 
 **Your usual.** For each measure, your usual comes from your recent days of wear. A day counts toward your usual only if you wore the insoles for at least 60 minutes that day. The newest few days are held back, so a new change cannot hide inside its own baseline.
 
