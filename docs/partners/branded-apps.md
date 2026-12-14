@@ -110,7 +110,7 @@ All three are `GET` and need no sign-in.
 
 ### The brand
 
-<!-- doctest: http as=none target=stack id=brand -->
+<!-- doctest: http as=none target=stack id=brand hook=activate-brand -->
 ```http
 GET /v1/brands/acme-wearables
 ```

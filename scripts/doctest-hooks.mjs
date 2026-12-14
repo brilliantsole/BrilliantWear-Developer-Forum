@@ -141,6 +141,21 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
   // partner-api-quickstart.md: two different slugs from the registry where the page writes <app-slug> twice.
   'two-slugs': { body: (body) => { let i = 0; const slugs = ['basic', 'pressure']; return body.replace(/"<app-slug>"/g, () => `"${slugs[i++] ?? 'basic'}"`); } },
 
+  // branded-apps.md: a brand is a draft, and 404 to the public, until BrilliantWear sets it active. The test plays the
+  // BrilliantWear admin once, before the first public read.
+  'activate-brand': {
+    async before(req, c) {
+      if (!c.tokens.admin) throw new Error('needs DOCTEST_ADMIN_EMAIL/_PASSWORD: a platform admin sets the brand active');
+      const id = c.vars.get('brand-id');
+      const res = await fetch(`${c.BASES.stack.api}/v1/brands/${id}`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${c.tokens.admin.access}` },
+        body: JSON.stringify({ status: 'active', reason: 'doc test' }),
+      });
+      if (!res.ok) throw new Error(`the admin could not set ${id} active: ${res.status} ${(await res.text()).slice(0, 200)}`);
+      return req;
+    },
+  },
+
   // data-grants.md: the first page of a list has no cursor yet.
   'first-page': { before: (req) => ({ ...req, target: req.target.replace(/&cursor=<cursor>/, '') }) },
 };

@@ -27,7 +27,7 @@ An approval is not consent to read data. After the person approves, you still ne
 
 1. Make the PKCE values. The verifier is a random secret that you keep. The challenge is its SHA-256 hash, base64url encoded. `state` is a random value you check when the person comes back.
 
-   <!-- doctest: run id=pkce -->
+   <!-- doctest: run id=pkce target=mock,stack -->
    ```bash
    node examples/oauth-pkce.mjs
    ```

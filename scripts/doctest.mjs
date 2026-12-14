@@ -31,7 +31,8 @@
 //
 // Placeholders such as <access-token>, <app-id> or <recording-id> are filled from the run: the stack target signs in the
 // test accounts and captures ids as the pages create them. Stack env: DOCTEST_API_URL, DOCTEST_DEV_EMAIL/_PASSWORD,
-// DOCTEST_WEARER_EMAIL/_PASSWORD, DOCTEST_PARTNER_EMAIL/_PASSWORD, DOCTEST_BRAND_ID.
+// DOCTEST_WEARER_EMAIL/_PASSWORD, DOCTEST_PARTNER_EMAIL/_PASSWORD, DOCTEST_ADMIN_EMAIL/_PASSWORD (a BrilliantWear platform
+// admin, which only the brand pages need), DOCTEST_BRAND_ID.
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -528,7 +529,7 @@ async function main() {
   }
   if (TARGET === 'stack') {
     if (!BASES.stack.api) { console.error('--target stack needs DOCTEST_API_URL'); process.exit(2); }
-    for (const actor of ['dev', 'wearer', 'partner']) await signIn(actor);
+    for (const actor of ['dev', 'wearer', 'partner', 'admin']) if (actor !== 'admin' || stackEnv('ADMIN_EMAIL')) await signIn(actor);
     vars.set('user-id', tokens.wearer.userId);
     if (stackEnv('BRAND_ID')) vars.set('brand-id', stackEnv('BRAND_ID'));
   }

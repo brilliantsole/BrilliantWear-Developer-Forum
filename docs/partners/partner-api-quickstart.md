@@ -93,7 +93,7 @@ Every request below is shown with placeholders. The shapes come from the API sou
 
    Then, with no `Authorization` header, read what the public and a phone see:
 
-   <!-- doctest: http as=none target=stack -->
+   <!-- doctest: http as=none target=stack expect=404 -->
    ```http
    GET /v1/registry/apps?brand=<brand-id>
    ```
