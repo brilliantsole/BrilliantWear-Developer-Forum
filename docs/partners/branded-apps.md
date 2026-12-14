@@ -21,6 +21,7 @@ The examples use an invented brand called "Acme Wearables" with the id `acme-wea
 
 A brand has these fields.
 
+<!-- doctest: check hook=brand-fields target=stack -->
 | Field | Rule |
 |---|---|
 | `id` | Lowercase slug, 2 to 40 letters, digits and dashes. Fixed when BrilliantWear creates the brand. `managed` is reserved. |
@@ -37,6 +38,7 @@ The brand owner's organization id is never in a public answer.
 
 ## Who can do what
 
+<!-- doctest: check hook=brand-permissions target=stack -->
 | Action | Who |
 |---|---|
 | Read a live brand and its apps | Anyone, no sign-in |

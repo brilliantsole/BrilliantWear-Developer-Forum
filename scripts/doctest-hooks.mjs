@@ -61,6 +61,23 @@ function refused(what, r, wrong, gaps) {
 }
 // Cleanup for a device a check registered: the owner releases it (DELETE answers 204).
 const releaseDevice = (c, actor, serial) => async () => { const d = await c.api(actor, 'DELETE', `/v1/devices/${serial}`); if (d.status !== 204) throw new Error(`releasing device ${serial} answered ${d.status}`); };
+// The brand the partner pages use (the run's seeded one), and a way to put its name, color and logo back.
+const brandId = (c) => {
+  const id = c.vars.get('brand-id');
+  if (!id) throw new Error('needs brand-id: the stack harness seeds the brand');
+  return id;
+};
+async function restoreBrand(c, id) {
+  const read = await c.api('partner', 'GET', `/v1/brands/${id}`);
+  if (read.status !== 200) throw new Error(`reading the brand as its owner answered ${read.status}: ${read.text.slice(0, 100)}`);
+  const brand = read.json;
+  const restore = async () => {
+    const r = await c.api('partner', 'PUT', `/v1/brands/${id}`, { displayName: brand.displayName, keyColor: brand.keyColor, logoUrl: brand.logoUrl ?? null });
+    if (r.status !== 200) throw new Error(`putting the brand back answered ${r.status}: ${r.text.slice(0, 100)}`);
+  };
+  c.cleanups.push(restore);
+  return { brand, restore };
+}
 // Cleanup for a webhook a check made (DELETE deactivates it and answers 204).
 const dropWebhook = (c, id) => async () => { const d = await c.api('dev', 'DELETE', `/v1/webhooks/${id}`); if (d.status !== 204) throw new Error(`deactivating webhook ${id} answered ${d.status}`); };
 // An app a check made: deleted (switched off) when the run ends, also after a failure or Ctrl+C.
@@ -582,6 +599,73 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
       if (!after || after.isActive !== false) wrong.push(`after DELETE the webhook should be listed as inactive: ${JSON.stringify(after)}`);
       if (wrong.length) throw new Error(wrong.join('; '));
       return { status: 'passed', note: `create, list, change, delete as the table says; the list never carries a secret. The role rows need a second account${gaps.length ? `. API gap, not a page error: ${gaps.join('; ')}` : ''}` };
+    },
+  },
+
+  // branded-apps.md, "The brand": each field's rule is tried as the brand's owner (the partner account). The brand's name,
+  // color and logo are put back the way they were when the check ends, also on a failure or Ctrl+C.
+  'brand-fields': {
+    async check(b, c) {
+      const names = c.tableRows(b.body).map(([n]) => n.replace(/`/g, ''));
+      if (names.length < 9) throw new Error(`read only ${names.length} fields from the table; it lists 9`);
+      const id = brandId(c);
+      const put = (body) => c.api('partner', 'PUT', `/v1/brands/${id}`, body);
+      const before = await restoreBrand(c, id);
+      const wrong = [];
+      const expect = (what, r, status) => { if (r.status !== status) wrong.push(`${what}: expected ${status}, the API answered ${r.status} ${r.text.slice(0, 90)}`); return r; };
+      const color = expect('keyColor #AABBCC', await put({ keyColor: '#AABBCC' }), 200);
+      if (color.status === 200 && color.json?.keyColor !== '#aabbcc') wrong.push(`keyColor is stored as "${color.json?.keyColor}", the page says lower case`);
+      expect('keyColor red', await put({ keyColor: 'red' }), 400);
+      expect('keyColor #abc', await put({ keyColor: '#abc' }), 400);
+      expect('displayName of 80 characters', await put({ displayName: 'n'.repeat(80) }), 200);
+      expect('displayName of 81 characters', await put({ displayName: 'n'.repeat(81) }), 400);
+      expect('an empty displayName', await put({ displayName: '' }), 400);
+      const logo = expect('a logoUrl with upper-case scheme and host', await put({ logoUrl: 'HTTPS://CDN.Example.com/logo.png' }), 200);
+      if (logo.status === 200 && logo.json?.logoUrl !== 'https://cdn.example.com/logo.png') wrong.push(`logoUrl is stored as "${logo.json?.logoUrl}", the page says its normalized form`);
+      expect('a logoUrl that is not https', await put({ logoUrl: 'http://cdn.example.com/a.png' }), 400);
+      expect('a logoUrl with a space', await put({ logoUrl: 'https://cdn.example.com/a b.png' }), 400);
+      expect('a logoUrl with credentials', await put({ logoUrl: 'https://user:pass@cdn.example.com/a.png' }), 400);
+      const prefix = 'https://cdn.example.com/';
+      expect('a logoUrl of 300 characters', await put({ logoUrl: prefix + 'a'.repeat(300 - prefix.length) }), 200);
+      expect('a logoUrl of 301 characters', await put({ logoUrl: prefix + 'a'.repeat(301 - prefix.length) }), 400);
+      const none = expect('a null logoUrl', await put({ logoUrl: null }), 200);
+      if (none.status === 200 && none.json?.logoUrl !== null) wrong.push(`logoUrl null is stored as "${none.json?.logoUrl}"`);
+      expect('a change that is only a reason', await put({ reason: 'doctest' }), 400);
+      await before.restore();
+      if (wrong.length) throw new Error(wrong.join('; '));
+      return { status: 'passed', note: `keyColor, displayName and logoUrl tried at their edges; ${names.length - 3} fields (status, apps, requiredTargets and the rest) are covered by the permissions table or need BrilliantWear's account` };
+    },
+  },
+  // branded-apps.md, "Who can do what": what the brand's owner may and may not do, and what a stranger sees.
+  'brand-permissions': {
+    async check(b, c) {
+      const rows = c.tableRows(b.body);
+      if (rows.length < 4) throw new Error(`read only ${rows.length} rows from the table; it lists 4`);
+      const id = brandId(c);
+      const before = await restoreBrand(c, id);
+      const wrong = [];
+      const expect = (what, r, status) => { if (r.status !== status) wrong.push(`${what}: expected ${status}, the API answered ${r.status} ${r.text.slice(0, 90)}`); return r; };
+      const live = before.brand.status === 'active';
+      // The owner may edit name, color and logo.
+      expect('the owner editing the display name', await c.api('partner', 'PUT', `/v1/brands/${id}`, { displayName: before.brand.displayName }), 200);
+      // The owner may not go live, take it back, turn off the credit, or set targets: 403.
+      expect(live ? 'the owner taking a live brand back to draft' : 'the owner setting the brand active', await c.api('partner', 'PUT', `/v1/brands/${id}`, { status: live ? 'draft' : 'active' }), 403);
+      if (before.brand.poweredByBrilliantWear) expect('the owner turning off poweredByBrilliantWear', await c.api('partner', 'PUT', `/v1/brands/${id}`, { poweredByBrilliantWear: false }), 403);
+      expect('the owner setting requiredTargets', await c.api('partner', 'PUT', `/v1/brands/${id}`, { requiredTargets: [] }), 403);
+      // Reading: a draft is 404 to the public and readable by its managers; a live brand is public.
+      const pub = await c.api('none', 'GET', `/v1/brands/${id}`);
+      expect(live ? 'the public reading a live brand' : 'the public reading a draft brand', pub, live ? 200 : 404);
+      expect('the owner reading the brand', await c.api('partner', 'GET', `/v1/brands/${id}`), 200);
+      expect('a stranger (another account) reading the brand', await c.api('wearer', 'GET', `/v1/brands/${id}`), live ? 200 : 404);
+      // The answers table: no token is 401, a stranger editing is 403, an unknown brand is 404.
+      expect('editing with no sign-in', await c.api('none', 'PUT', `/v1/brands/${id}`, { displayName: 'x' }), 401);
+      expect('a stranger editing', await c.api('wearer', 'PUT', `/v1/brands/${id}`, { displayName: 'x' }), 403);
+      expect('editing an unknown brand', await c.api('partner', 'PUT', '/v1/brands/doctest-no-such-brand', { displayName: 'x' }), 404);
+      const apiKey = c.vars.get('api-key');
+      if (apiKey) expect('an API key editing', await c.api('none', 'PUT', `/v1/brands/${id}`, { displayName: 'x' }, { 'X-API-Key': apiKey }), 403);
+      await before.restore();
+      if (wrong.length) throw new Error(wrong.join('; '));
+      return { status: 'passed', note: `the owner's edit and four refusals, the draft read as public, owner and stranger, and the 401, 403 and 404 answers; BrilliantWear's own rights need its admin account` };
     },
   },
 
