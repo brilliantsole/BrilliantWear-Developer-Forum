@@ -21,6 +21,13 @@ Each insole has:
 - A 9-axis motion sensor (acceleration, rotation rate and magnetic field, each on three axes).
 - 2 haptic motors, one at the front and one at the rear. Each can be driven on its own.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/insole-at-a-glance-dark.svg">
+  <img alt="A right insole seen from above, with its 8 pressure sensors, 2 haptic motors and the charge ring named" src="../../assets/illustrations/insole-at-a-glance.svg" width="720">
+</picture>
+
+*A right insole from above, the big-toe side on the left. Teal marks the 8 pressure sensors.*
+
 You get a left insole and a right insole. An insole tells the portal which foot it is, so you do not choose a side when you set one up. The insole charges inside the shoe, and it has no off switch: it stays on until the battery runs out.
 
 In the portal an insole is listed with the type **Smart Footwear**.

@@ -20,6 +20,13 @@ A raw value has no unit. BrilliantWear publishes no calibration curve and no acc
 
 An insole has 8 pressure sensors. The Sense foot sensor has 16 per side.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/insole-pair-dark.svg">
+  <img alt="A left and a right insole seen from above, each with 8 pressure sensors in mirrored places" src="../../assets/illustrations/insole-pair.svg" width="720">
+</picture>
+
+*The 8 sensors of a left and a right insole, as you look down at your feet. The left insole is the mirror of the right.*
+
 ## What it means for you
 
 - **One sensor over time.** A higher value means harder pressure on that sensor, so you can watch one sensor rise and fall within a session.

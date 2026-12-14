@@ -14,6 +14,13 @@ related:
 
 To connect an insole or Sense you need a BrilliantWear account and Google Chrome on a Windows or Mac laptop or desktop that has Bluetooth. You can sign in and read your recordings from any browser, including on a phone.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/what-you-need-dark.svg">
+  <img alt="A laptop with a browser, a Bluetooth link and a pair of insoles" src="../assets/illustrations/what-you-need.svg" width="720">
+</picture>
+
+*A computer with Chrome and Bluetooth, and your insoles.*
+
 ## Account
 
 - An email address you can open, and a password of 10 characters or more. The portal is at https://portal.brilliantwear.com/.
