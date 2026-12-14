@@ -3590,8 +3590,8 @@ The portal steps below name the screens as the portal shows them. The API calls 
 
    `slug` is 2 to 50 characters: lower-case letters, digits and hyphens. A slug already in use returns `409 CONFLICT`.
 
-3. Open the organization's **App registrations** tab, then **New app registration**. Give the app a name of 1 to 200 characters. (**New app** on the **Developer** page, shown as **Create an app** before you have any, is something else: it makes an app-store listing and gives no API key.)
-4. Enter a redirect URI: where "Continue with BrilliantWear" sends the person back to your app. The form takes one. Through the API a registration holds 1 to 10, as in the request under step 6. The API accepts:
+3. Open the organization's **App registrations** tab, then **New app registration**. Give the app a name of 1 to 200 characters. (**New app** on the **Developer** page, and **Create an app** there while you have no listings, are something else: they make an app-store listing and give no API key.)
+4. Enter a redirect URI: where "Continue with BrilliantWear" sends the person back to your app. The form takes one. Through the API you can register 1 to 10, as in the request under step 6. The API accepts:
 
    - `https://` addresses.
    - `http://` only for `localhost`, `127.0.0.1` and `[::1]`, which is how a command-line tool or desktop app receives the code.

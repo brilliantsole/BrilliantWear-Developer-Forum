@@ -117,6 +117,7 @@ export function blocksOf(path, text = read(join(ROOT, path))) {
   // Lines inside a backtick fence, a ~~~ fence or a multi-line HTML comment hold no live annotations.
   const fenced = new Set(blocks.flatMap((b) => Array.from({ length: b.body.split('\n').length + 2 }, (_, k) => b.line + k)));
   for (let i = 0, open = null; i < lines.length; i++) {
+    if (!open && fenced.has(i + 1)) continue; // inside a backtick fence, ~~~ and <!-- are sample text
     const t = lines[i].trim();
     if (open) { fenced.add(i + 1); if ((open === '~' && /^~{3,}\s*$/.test(t)) || (open === '<' && t.includes('-->'))) open = null; continue; }
     if (/^~{3,}/.test(t)) { open = '~'; fenced.add(i + 1); } else if (t.startsWith('<!--') && !t.includes('-->')) { open = '<'; fenced.add(i + 1); }
@@ -645,6 +646,7 @@ async function main() {
     }
     if (!args.includes('--keep-services')) await stopServices();
   }
+  if (stopping) return new Promise(() => {}); // a signal came during the last block: its handler finishes the run
   await runCleanups();
   await stopServices();
   rmSync(join(ROOT, '.doctest-tmp'), { recursive: true, force: true });
