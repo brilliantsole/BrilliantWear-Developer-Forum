@@ -21,7 +21,7 @@ Steady compares you only with your own usual, never with other people. It needs 
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../assets/illustrations/steady-measures-narrow-dark.svg">
   <source media="(max-width: 600px)" srcset="../../assets/illustrations/steady-measures-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/steady-measures-dark.svg">
-  <img alt="Three people wearing insoles, the insoles marked in teal inside their shoes: one walking, one standing still, and one half-way up from a chair" src="../../assets/illustrations/steady-measures.svg" width="720">
+  <img alt="Three people wearing insoles, the insoles marked in teal under their feet: one walking, one standing still, and one rising from a chair" src="../../assets/illustrations/steady-measures.svg" width="720">
 </picture>
 
 *What Steady measures while you wear your insoles: your walks, standing still, and rising from a chair.*
