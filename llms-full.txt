@@ -572,6 +572,20 @@ Other relay frames map the device values like this:
 
 Values are rounded to 6 decimals.
 
+## Units by path
+
+The device SDK and the cloud ingest page state different units for acceleration. The API stores what you send and does not convert (see [Ingest recordings](ingest-recordings.md)), so convert at the edge of your app.
+
+| Value | Device SDK and relay | Cloud ingest |
+|---|---|---|
+| `linearAcceleration` | g, gravity removed | m/s², per BrilliantWear's sensor catalogue |
+| `acceleration`, `gravity` | The accelerometer scale. About 1 at rest if the unit is g | m/s². About 9.81 at rest |
+| `gyroscope` | Degrees per second | Degrees per second |
+| `magnetometer` | Device scale, not labelled by the SDK | µT |
+| Rotation quaternions | Unitless | Unitless |
+
+To upload SDK acceleration, multiply by 9.80665 first, after you check on your own device that the vector length at rest is about 1. Record what you send in `sensorConfig.units`. Which unit is the right one for each path has not been settled between the SDK and the cloud catalogue, so treat the table as what each side states today.
+
 ## Timestamps
 
 Frames carry `timestamp` in milliseconds since 1 Jan 1970. The device sends only the low 16 bits of its millisecond clock. The SDK completes the rest from the host's clock when the frame arrives, so a timestamp is good to within the Bluetooth delay, not exact device time. Use differences between frames of one device. Do not compare timestamps of two devices to the millisecond. A device clock wrap is corrected when the difference exceeds 60 seconds.
@@ -586,7 +600,7 @@ Frames carry `timestamp` in milliseconds since 1 Jan 1970. The device sends only
 
 - Sensor types in the SDK's list that are not on insoles or Sense, such as heart-rate or trackpad types, do nothing on those devices.
 - The SDK does not attach units to values. The Basis column above says where each unit comes from and where you should check it.
-- Metric only: every unit here is metric. Convert for display in your own UI.
+- Metric and degrees only: every unit here is metric or an angle. Convert for display in your own UI.
 
 ## Related
 
@@ -1978,7 +1992,7 @@ The areas of the API that serve BrilliantWear's own apps, staff and billing are 
 
 ## Interactive reference
 
-The API source serves a Swagger UI at `/docs` and the OpenAPI document at `/docs/json`. In production they are off unless the operator switches them on, so do not depend on them at `api.brilliantwear.com`. This knowledge base is the supported reference.
+The hosted API at `api.brilliantwear.com` does not serve an interactive reference or an OpenAPI document (checked 14 Dec 2026). This knowledge base is the supported reference.
 
 ## First request
 

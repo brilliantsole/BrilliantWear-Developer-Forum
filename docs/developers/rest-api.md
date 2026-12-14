@@ -65,7 +65,7 @@ The areas of the API that serve BrilliantWear's own apps, staff and billing are 
 
 ## Interactive reference
 
-The API source serves a Swagger UI at `/docs` and the OpenAPI document at `/docs/json`. In production they are off unless the operator switches them on, so do not depend on them at `api.brilliantwear.com`. This knowledge base is the supported reference.
+The hosted API at `api.brilliantwear.com` does not serve an interactive reference or an OpenAPI document (checked 14 Dec 2026). This knowledge base is the supported reference.
 
 ## First request
 
