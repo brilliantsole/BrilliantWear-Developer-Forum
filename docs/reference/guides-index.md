@@ -1,0 +1,64 @@
+---
+title: Guide index for apps and AI agents
+audience: [build, ai]
+product: platform
+last_verified: "2026-12-14 portal@4161fd39"
+related:
+  - docs/start/start-as-a-builder.md
+  - docs/start/start-as-a-wearer.md
+  - docs/start/start-as-an-operator.md
+---
+
+# Guide index for apps and AI agents
+
+`docs/reference/guides.json` is a machine-readable map from each BrilliantWear feature to the page that explains it, the place in the product where a person meets it, and the kind of reader who needs it. An app, an assistant or a script can read it to find the right page for a feature without searching.
+
+## File layout
+
+The file is JSON, version `brilliantwear-guides/1`. It has these top-level keys:
+
+| Key | Holds |
+|---|---|
+| `schema` | The format version, `brilliantwear-guides/1`. |
+| `generated` | The date the file was built, as `YYYY-MM-DD`. |
+| `about` | One sentence on what the file is for. |
+| `kb` | `repo`, `blob_base` and `raw_base`. Add an article path to `blob_base` to get the page on GitHub. Add it to `raw_base` to get the Markdown. |
+| `groups` | The three kinds of reader: `wear`, `run`, `build`, each with a short description. |
+| `features` | One entry per feature. |
+
+## A feature entry
+
+| Field | Meaning |
+|---|---|
+| `id` | A stable identifier, such as `portal.devices.setup`. The first part names the place: `portal`, `devices`, `privacy` or `app.<name>`. |
+| `name` | What the feature is called. |
+| `surface` | Where it lives: `portal`, `device`, or `app:<name>` for a BrilliantWear web app. |
+| `article` | The path of the main page, relative to the repository root. |
+| `also` | Other pages worth showing next to it, such as a troubleshooting page. Optional. |
+| `appears_in` | The places a person meets the feature. Each has `surface` (`portal`, `site`, `email` or `app:<name>`), `route`, `element` and `kind`. |
+| `keywords` | Words a person might use to ask about the feature. |
+| `groups` | Which kinds of reader need it: `wear`, `run`, `build`. |
+
+## Use it
+
+1. Find the feature by `id`, or search `name` and `keywords`.
+2. Read the page at `raw_base` plus `article`.
+3. Show or link the page where the person is. The `appears_in` list says which screen that is.
+
+An app can show a help link beside a control by looking up the feature for that control and linking its `article`.
+
+## Limits
+
+- It lists only features a customer can use today, and only features that have a page. A feature missing from the file has no page yet or is not available.
+- `route` values are portal paths as of the date in `last_verified`. A screen can move before this file is rebuilt.
+- The file maps features to pages. It does not hold the page text or the person's progress.
+
+## Errors
+
+- **A page path in `article` does not exist.** The file is out of date. Report it in Discussions, in Q&A, with the feature `id`.
+
+## Related
+
+- [Start if you wear BrilliantWear](../start/start-as-a-wearer.md)
+- [Start if you run BrilliantWear for other people](../start/start-as-an-operator.md)
+- [Start if you build on BrilliantWear](../start/start-as-a-builder.md)
