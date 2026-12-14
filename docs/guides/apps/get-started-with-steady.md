@@ -42,10 +42,10 @@ Steady is a web app from BrilliantWear. It turns insole readings into everyday w
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../assets/illustrations/steady-hello-narrow-dark.svg">
   <source media="(max-width: 600px)" srcset="../../assets/illustrations/steady-hello-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/illustrations/steady-hello-dark.svg">
-  <img alt="A person stands and presses their toes into the floor three times; the insole lights up under the toes" src="../../assets/illustrations/steady-hello.svg" width="720">
+  <img alt="A person stands and presses their toes into the floor three times, beside a right insole with the area under the toes marked in teal" src="../../assets/illustrations/steady-hello.svg" width="720">
 </picture>
 
-*Say hello to your feet: press your toes into the floor three times, standing or sitting. The insole feels each press.*
+*Say hello to your feet: press your toes into the floor three times. Sitting is fine.*
 
 ## Result
 
