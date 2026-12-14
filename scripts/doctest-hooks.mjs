@@ -426,7 +426,7 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
       expect('no parameters', all, 200);
       if (all.status === 200 && Array.isArray(all.json) && all.json.length > 1000) wrong.push(`no limit returned ${all.json.length} rows; the page says the default is 1,000`);
       if (wrong.length) throw new Error(wrong.join('; '));
-      return { status: 'passed', note: `type, offset, from and to, deviceId and the limit default behave as the table says${gaps.length ? `. API gap, not a page error: ${gaps.join('; ')}` : ''}` };
+      return { status: 'passed', note: `type, offset, from and to and deviceId are accepted or refused as the table says, and no more than the default 1,000 rows come back. Not tried: inclusive bounds, that deviceId filters${gaps.length ? `. API gap, not a page error: ${gaps.join('; ')}` : ''}` };
     },
   },
 
