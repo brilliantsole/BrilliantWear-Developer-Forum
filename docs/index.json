@@ -1,5 +1,378 @@
 [
   {
+    "path": "docs/start/start-as-a-builder.md",
+    "title": "Start if you build on BrilliantWear",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "platform",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "Create an account, switch on Developer mode in Settings, register an app to get an API key, and read the developer pages for the rest.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/start-as-a-builder.md"
+  },
+  {
+    "path": "docs/start/start-as-a-wearer.md",
+    "title": "Start if you wear BrilliantWear",
+    "audience": [
+      "wear"
+    ],
+    "product": "platform",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "Create an account, connect your insoles or Sense from Chrome on a computer, make a short recording and look at it. Then try an app and check who can see your data.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/start-as-a-wearer.md"
+  },
+  {
+    "path": "docs/start/start-as-an-operator.md",
+    "title": "Start if you run BrilliantWear for other people",
+    "audience": [
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "Create an account, create an organization, connect one device to check your kit, add your devices to the organization's fleet and invite your team. Then check what your organization can and cannot see.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/start-as-an-operator.md"
+  },
+  {
+    "path": "docs/start/what-you-need.md",
+    "title": "What you need to use BrilliantWear",
+    "audience": [
+      "wear",
+      "run",
+      "build",
+      "ai"
+    ],
+    "product": "platform",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "To connect an insole or Sense you need a BrilliantWear account and Google Chrome on a Windows or Mac laptop or desktop that has Bluetooth. You can sign in and read your recordings from any browser, including on a phone.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/what-you-need.md"
+  },
+  {
+    "path": "docs/guides/apps/get-started-with-burst.md",
+    "title": "Get started with Burst",
+    "audience": [
+      "wear"
+    ],
+    "product": "app:burst",
+    "last_verified": "2026-12-14 burst@c7a1819",
+    "summary": "Open burst.brilliantwear.com on a computer with Chrome, tell Burst your birth month and year, connect both insoles, run the short Charge-Up calibration, and take your first Vertical jump. You see where it ranks before you are asked to sign in.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/apps/get-started-with-burst.md"
+  },
+  {
+    "path": "docs/guides/apps/get-started-with-data-lab.md",
+    "title": "Get started with Data Lab",
+    "audience": [
+      "run"
+    ],
+    "product": "app:datalab",
+    "last_verified": "2026-12-14 datalab@3c31b80",
+    "summary": "Data Lab is for people who run insole research sessions. Sign in at datalab.brilliantwear.com as an owner or admin of an organization, add a participant with a code and consent, choose a protocol, connect the insoles, and press Begin session.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/apps/get-started-with-data-lab.md"
+  },
+  {
+    "path": "docs/guides/apps/get-started-with-steady.md",
+    "title": "Get started with Steady",
+    "audience": [
+      "wear"
+    ],
+    "product": "app:steady",
+    "last_verified": "2026-12-14 steady@a842487",
+    "summary": "Open steady.brilliantwear.com, choose Get started, and either press Start now, no-sign-up or sign in with Continue with BrilliantWear or an email code. Then connect both insoles with Find insoles and wear them for about a week while Steady learns how you usually walk.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/apps/get-started-with-steady.md"
+  },
+  {
+    "path": "docs/guides/apps/invite-someone-to-watch-your-steady-days.md",
+    "title": "Invite someone to your Steady circle",
+    "audience": [
+      "wear"
+    ],
+    "product": "app:steady",
+    "last_verified": "2026-12-14 steady@a842487",
+    "summary": "Open Circle from Today, choose Invite family or Invite clinician, and send the person the invite code or link. They sign in with a 6-digit emailed code, and you choose what they see and can remove them at any time.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/apps/invite-someone-to-watch-your-steady-days.md"
+  },
+  {
+    "path": "docs/guides/apps/join-a-burst-crew.md",
+    "title": "Join a Burst crew",
+    "audience": [
+      "wear"
+    ],
+    "product": "app:burst",
+    "last_verified": "2026-12-14 burst@c7a1819",
+    "summary": "Open the Crew tab in Burst, select Join with a code, type the 8-character code a crew member gave you, then select Find the crew and Join. A crew holds up to 30 members, and you can be in up to 3 crews.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/apps/join-a-burst-crew.md"
+  },
+  {
+    "path": "docs/guides/apps/understand-your-steady-readout.md",
+    "title": "Understand your Steady readout",
+    "audience": [
+      "wear"
+    ],
+    "product": "app:steady",
+    "last_verified": "2026-12-14 steady@a842487",
+    "summary": "Steady compares you only with your own usual, never with other people. It needs about a week of wear to build that usual. Steady is not a medical device.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/apps/understand-your-steady-readout.md"
+  },
+  {
+    "path": "docs/guides/devices/choose-an-insole-size.md",
+    "title": "Choose an insole size",
+    "audience": [
+      "wear"
+    ],
+    "product": "insoles",
+    "last_verified": "2026-12-03 support-kb@faq",
+    "summary": "Pick the insole size that matches your US shoe size in the table below: S, M, L or XL. If you are between sizes or below a US men's 5, write to info@brilliantwear.com.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/devices/choose-an-insole-size.md"
+  },
+  {
+    "path": "docs/guides/devices/insole-and-sense-at-a-glance.md",
+    "title": "Insoles and Sense at a glance",
+    "audience": [
+      "wear",
+      "ai"
+    ],
+    "product": "insoles",
+    "last_verified": "2026-12-14 sdk@3e2b160d",
+    "summary": "BrilliantWear insoles measure pressure under each foot and foot motion, and can buzz you. Sense is a compact motion module with a haptic motor, and it can add a foot sensor with 16 pressure points per side. Both are for wellness and research use, not for medical assessment or diagnosis.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/devices/insole-and-sense-at-a-glance.md"
+  },
+  {
+    "path": "docs/guides/devices/read-pressure-values.md",
+    "title": "Read pressure values",
+    "audience": [
+      "wear",
+      "build",
+      "ai"
+    ],
+    "product": "insoles",
+    "last_verified": "2026-12-14 sdk@3e2b160d",
+    "summary": "Pressure from BrilliantWear insoles and the Sense foot sensor is a raw sensor value, not kPa or newtons. Use it to compare how much one sensor is pressed against itself over time. Calibrate against a reference to turn it into force.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/devices/read-pressure-values.md"
+  },
+  {
+    "path": "docs/guides/portal/accept-an-invitation.md",
+    "title": "Accept an invitation to an organization",
+    "audience": [
+      "wear",
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "You accept an invitation by opening the link in the invitation email and selecting the Join button while signed in with the same email address the invitation was sent to. The link works for 14 days.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/accept-an-invitation.md"
+  },
+  {
+    "path": "docs/guides/portal/add-devices-to-the-fleet.md",
+    "title": "Add devices to your organization's device fleet",
+    "audience": [
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "The device fleet is the organization's list of the devices its team uses. You add a device from the Device fleet tab, and only the account that registered the device can add it.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/add-devices-to-the-fleet.md"
+  },
+  {
+    "path": "docs/guides/portal/create-an-account.md",
+    "title": "Create a BrilliantWear account",
+    "audience": [
+      "wear",
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "You create an account in the portal with an email address and a password of at least 10 characters, then open the verification link we email you before you can sign in. The portal is at https://portal.brilliantwear.com/.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/create-an-account.md"
+  },
+  {
+    "path": "docs/guides/portal/create-an-organization.md",
+    "title": "Create an organization",
+    "audience": [
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "Any signed-in user can create an organization from Organizations in the left menu with a name and a short address-style name called a slug, and becomes its owner at once. An organization holds your team, a device fleet, and app keys.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/create-an-organization.md"
+  },
+  {
+    "path": "docs/guides/portal/export-recordings.md",
+    "title": "Download your recordings",
+    "audience": [
+      "wear",
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "The portal downloads a recording as a CSV file or a JSON file, as a single self-contained HTML viewer, or, for up to 20 recordings at once, as a zip of CSV or JSON files. Every download keeps the stored metric units, whatever your units setting says.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/export-recordings.md"
+  },
+  {
+    "path": "docs/guides/portal/install-an-app-from-the-app-store.md",
+    "title": "Install an app from the App store",
+    "audience": [
+      "wear",
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "Open App store in the portal, find the app, and select Launch to open it on its own website, or Install to add it to your account. The portal has no button to remove an installed app. You take back an app's access on the Access page.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/install-an-app-from-the-app-store.md"
+  },
+  {
+    "path": "docs/guides/portal/invite-people.md",
+    "title": "Invite people to your organization",
+    "audience": [
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "An organization owner or admin invites someone by email from the Members tab, and the person becomes a member only when they accept the invitation with that same email address within 14 days. They do not need an account yet.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/invite-people.md"
+  },
+  {
+    "path": "docs/guides/portal/join-or-leave-a-study.md",
+    "title": "Join or leave a study",
+    "audience": [
+      "wear",
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "You join a study on the Studies page: open Browse, pick the organization that runs it, select Enroll, then Confirm. You leave it with Withdraw on My enrollments.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/join-or-leave-a-study.md"
+  },
+  {
+    "path": "docs/guides/portal/make-a-recording.md",
+    "title": "Make a recording",
+    "audience": [
+      "wear",
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "You record from the Session Recording card on the Devices page: connect each device over Bluetooth, select Start Recording, then Stop Recording. Keep the Chrome tab open until the recording says it is saved.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/make-a-recording.md"
+  },
+  {
+    "path": "docs/guides/portal/reset-your-password.md",
+    "title": "Reset your password",
+    "audience": [
+      "wear",
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "If you can sign in, you change your password in Settings and the portal signs your other devices out. The portal sign-in page has no forgotten-password link today, so if you cannot sign in and do not know your password, email info@brilliantwear.com.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/reset-your-password.md"
+  },
+  {
+    "path": "docs/guides/portal/set-up-a-device.md",
+    "title": "Set up your first device in the portal",
+    "audience": [
+      "wear",
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "The Set up a device guide on the Devices page finds your insole or Brilliant Sense over Bluetooth, adds it to your account and saves a first recording, in a few short screens. You need Chrome or Edge, and you close the guide at any step without changing anything.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/set-up-a-device.md"
+  },
+  {
+    "path": "docs/guides/portal/switch-units-and-theme.md",
+    "title": "Switch between metric and imperial units",
+    "audience": [
+      "wear",
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "You choose metric or imperial in Settings, on the Display card. The choice changes how the portal shows measurements to you, not what it stores: stored data, downloads and the API stay metric.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/switch-units-and-theme.md"
+  },
+  {
+    "path": "docs/guides/portal/turn-on-two-step-sign-in.md",
+    "title": "Turn on two-step sign-in",
+    "audience": [
+      "wear",
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "Two-step sign-in adds a 6-digit code from an authenticator app to your password. You turn it on in Settings, and you must save the eight backup codes shown during setup, because they are your way in if you lose the app. It is off until you turn it on.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/turn-on-two-step-sign-in.md"
+  },
+  {
+    "path": "docs/guides/portal/view-a-recording.md",
+    "title": "View and annotate a recording",
+    "audience": [
+      "wear",
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "You open a recording from Recordings in the left menu. Its page shows when it was made, charts of the sensor values, and a Pressure map, and you can mark time windows with labels called annotations.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/view-a-recording.md"
+  },
+  {
+    "path": "docs/privacy/control-who-can-see-your-data.md",
+    "title": "Control who can see your data",
+    "audience": [
+      "wear"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "Open Access in the portal to see the apps, people and studies it lists, and to take any of them away with one button. Removing access takes effect immediately. Access is not the only privacy control. The Privacy & data card in Settings has its own switches, and each one has a note that says what it does.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/privacy/control-who-can-see-your-data.md"
+  },
+  {
+    "path": "docs/privacy/export-or-delete-your-data.md",
+    "title": "Export or delete your data",
+    "audience": [
+      "wear"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "In the portal, open Settings and find the card Privacy & data. Download saves a JSON file of your account data to your computer at once. Request deletion starts an account deletion that only goes ahead after you confirm by email, and it runs 24 hours after you confirm. You can cancel until then.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/privacy/export-or-delete-your-data.md"
+  },
+  {
+    "path": "docs/privacy/what-apps-can-see.md",
+    "title": "What apps can see",
+    "audience": [
+      "wear",
+      "ai"
+    ],
+    "product": "platform",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "An app built by another developer that asks to sign you in with BrilliantWear gets only the permissions listed on its consent screen, and nothing before you select Approve. You can take that access back at any time on the Access page.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/privacy/what-apps-can-see.md"
+  },
+  {
+    "path": "docs/privacy/what-the-devices-measure.md",
+    "title": "What the devices measure",
+    "audience": [
+      "wear",
+      "ai"
+    ],
+    "product": "platform",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "The insoles measure how hard you press on the ground and how your foot moves. They have no camera and no microphone. A recording keeps those pressure and motion values with the time, and the BrilliantWear cloud holds a recording only if an app you use sends it there.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/privacy/what-the-devices-measure.md"
+  },
+  {
+    "path": "docs/privacy/what-your-organization-can-see.md",
+    "title": "What your organization can see",
+    "audience": [
+      "wear",
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "Joining a clinic, team or workplace organization does not open your recordings to it. A recording is yours until you file it to a team. Only that team's owners and admins can then open it, and each time one does, it shows on your Access page.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/privacy/what-your-organization-can-see.md"
+  },
+  {
     "path": "docs/developers/ai-agents.md",
     "title": "Use this knowledge base with an AI agent",
     "audience": [
@@ -316,6 +689,193 @@
     "last_verified": "2026-12-14 cloud_app@4161fd39",
     "summary": "The portal at https://portal.brilliantwear.com is where a partner or enterprise organization manages its members and invites, its device list and the phones its devices run on, and sees which areas are on. Each action below also has an API call; the portal calls the same routes. Usage data about people appears only where wearers consent, and is covered in Data grants.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/partner-portal.md"
+  },
+  {
+    "path": "docs/reference/guides-index.md",
+    "title": "Guide index for apps and AI agents",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "platform",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "docs/reference/guides.json is a machine-readable map from each BrilliantWear feature to the page that explains it, the place in the product where a person meets it, and the kind of reader who needs it. An app, an assistant or a script can read it to find the right page for a feature without searching.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/reference/guides-index.md"
+  },
+  {
+    "path": "docs/troubleshooting/app-wont-connect-to-my-insoles.md",
+    "title": "My app does not connect to my insoles",
+    "audience": [
+      "wear"
+    ],
+    "product": "apps",
+    "last_verified": "2026-12-14 steady@a842487 burst@c7a1819 datalab@3c31b80",
+    "summary": "Steady, Burst and Data Lab connect to insoles through Web Bluetooth in your browser. Use Chrome (or Edge) on a computer, put both insoles in your shoes, and select Find insoles. Pick one insole per press, so press it twice.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/troubleshooting/app-wont-connect-to-my-insoles.md"
+  },
+  {
+    "path": "docs/troubleshooting/bluetooth-unavailable.md",
+    "title": "The browser cannot use Bluetooth",
+    "audience": [
+      "wear"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "To connect an insole or Sense from the portal you need Chrome on a Windows or Mac laptop or desktop. iPhone and iPad browsers cannot connect devices, and neither can Safari or Firefox. You can still sign in, open your recordings and download them from those browsers.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/troubleshooting/bluetooth-unavailable.md"
+  },
+  {
+    "path": "docs/troubleshooting/cannot-sign-in.md",
+    "title": "I cannot sign in",
+    "audience": [
+      "wear",
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "Most sign-in failures at https://portal.brilliantwear.com/ come from an unverified email address, a wrong password, a short lock after repeated failures, or a wrong two-step code. Find the message you see below.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/troubleshooting/cannot-sign-in.md"
+  },
+  {
+    "path": "docs/troubleshooting/device-not-found.md",
+    "title": "My device does not appear when I scan",
+    "audience": [
+      "wear"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "If Chrome's list is empty or closes before you pick a device, check that the device is charged, any foot sensor is plugged in all the way, Bluetooth is on, and no other tab or app is connected to the device. Then press Scan again.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/troubleshooting/device-not-found.md"
+  },
+  {
+    "path": "docs/troubleshooting/device-wont-register.md",
+    "title": "A device will not add to my account",
+    "audience": [
+      "wear"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "A connected device can still record when it is not on your account. If the setup guide says a device is registered to another account, already on your account, or would replace another, the sections below say what each message means and what to do.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/troubleshooting/device-wont-register.md"
+  },
+  {
+    "path": "docs/troubleshooting/invitation-problems.md",
+    "title": "Invitation problems",
+    "audience": [
+      "wear",
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "An invitation to an organization works once, for 14 days, and only for the email address it was sent to. Most problems are an old link, a different address, or a newer invitation that replaced the one you opened.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/troubleshooting/invitation-problems.md"
+  },
+  {
+    "path": "docs/troubleshooting/recording-wont-save.md",
+    "title": "A recording stopped or did not upload",
+    "audience": [
+      "wear"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "Keep the Chrome tab open and the computer awake until you press Stop recording. A recording goes up to your account every few seconds, so if a tab closes early you lose only what had not gone up yet. Look for the recording on the Recordings page.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/troubleshooting/recording-wont-save.md"
+  },
+  {
+    "path": "docs/start/es/start-as-a-builder.md",
+    "title": "Empieza si desarrollas sobre BrilliantWear",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "platform",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "Los pasos detallados de las guías están en inglés.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/es/start-as-a-builder.md"
+  },
+  {
+    "path": "docs/start/es/start-as-a-wearer.md",
+    "title": "Empieza si usas BrilliantWear",
+    "audience": [
+      "wear"
+    ],
+    "product": "platform",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "Los pasos detallados de las guías están en inglés.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/es/start-as-a-wearer.md"
+  },
+  {
+    "path": "docs/start/es/start-as-an-operator.md",
+    "title": "Empieza si administras BrilliantWear para otras personas",
+    "audience": [
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "Los pasos detallados de las guías están en inglés.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/es/start-as-an-operator.md"
+  },
+  {
+    "path": "docs/start/es/what-you-need.md",
+    "title": "Lo que necesitas para usar BrilliantWear",
+    "audience": [
+      "wear",
+      "run",
+      "build",
+      "ai"
+    ],
+    "product": "platform",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "Los pasos detallados de las guías están en inglés.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/es/what-you-need.md"
+  },
+  {
+    "path": "docs/start/zh-hant/start-as-a-builder.md",
+    "title": "如果你要在 BrilliantWear 上開發，從這裡開始",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "platform",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "各步驟的詳細指南目前只有英文版。",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/zh-hant/start-as-a-builder.md"
+  },
+  {
+    "path": "docs/start/zh-hant/start-as-a-wearer.md",
+    "title": "如果你要穿戴 BrilliantWear，從這裡開始",
+    "audience": [
+      "wear"
+    ],
+    "product": "platform",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "各步驟的詳細指南目前只有英文版。",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/zh-hant/start-as-a-wearer.md"
+  },
+  {
+    "path": "docs/start/zh-hant/start-as-an-operator.md",
+    "title": "如果你要為他人管理 BrilliantWear，從這裡開始",
+    "audience": [
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "各步驟的詳細指南目前只有英文版。",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/zh-hant/start-as-an-operator.md"
+  },
+  {
+    "path": "docs/start/zh-hant/what-you-need.md",
+    "title": "使用 BrilliantWear 需要準備什麼",
+    "audience": [
+      "wear",
+      "run",
+      "build",
+      "ai"
+    ],
+    "product": "platform",
+    "last_verified": "2026-12-14 portal@4161fd39",
+    "summary": "各步驟的詳細指南目前只有英文版。",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/zh-hant/what-you-need.md"
   },
   {
     "path": "docs/style-guide.md",

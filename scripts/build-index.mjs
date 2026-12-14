@@ -16,9 +16,13 @@ const SECTIONS = [
   ['docs/partners/', 'Partners'],
   ['docs/reference/', 'Reference'],
   ['docs/troubleshooting/', 'Troubleshooting'],
+  ['docs/start/es/', 'Start here in Spanish'],
+  ['docs/start/zh-hant/', 'Start here in Traditional Chinese'],
 ];
-const sectionOf = (p) => (SECTIONS.find(([d]) => p.startsWith(d)) || [null, 'Other'])[1];
-const order = (p) => { const i = SECTIONS.findIndex(([d]) => p.startsWith(d)); return i < 0 ? 99 : i; };
+// The longest matching folder wins, so a translated folder is not folded into its parent.
+const match = (p) => SECTIONS.map((s, i) => [s, i]).filter(([[d]]) => p.startsWith(d)).sort((a, b) => b[0][0].length - a[0][0].length)[0];
+const sectionOf = (p) => (match(p) ? match(p)[0][1] : 'Other');
+const order = (p) => (match(p) ? match(p)[1] : 99);
 
 const pages = [];
 for (const f of walk(join(ROOT, 'docs'))) {

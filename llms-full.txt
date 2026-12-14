@@ -4,6 +4,1771 @@
 
 ---
 
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/start/start-as-a-builder.md
+Audience: build, ai | Product: platform | Last verified: 2026-12-14 portal@4161fd39
+
+# Start if you build on BrilliantWear
+
+Create an account, switch on **Developer mode** in **Settings**, register an app to get an API key, and read the developer pages for the rest.
+
+## Before you start
+
+- Read [What you need to use BrilliantWear](what-you-need.md). Connecting a device needs Chrome on a Windows or Mac laptop or desktop.
+- A device is optional for reading the API documents. It is needed to read real data back.
+
+## Steps
+
+1. [Create a BrilliantWear account](../guides/portal/create-an-account.md).
+2. In the portal, open **Settings** and turn on **Developer mode**. Its note says it "Shows the Developer tab: app registrations, API keys, webhooks."
+3. [Set up your first device](../guides/portal/set-up-a-device.md) and [make a recording](../guides/portal/make-a-recording.md) so you have real data to read back through the API.
+4. Read [Get first data over Web Bluetooth](../developers/quickstart-web-bluetooth.md) to see data from a device in your own page.
+5. [Register an app](../developers/register-an-app.md) to get your keys.
+6. Read what an app can receive and what a person sees when it asks for it: [What apps can see](../privacy/what-apps-can-see.md).
+
+## Result
+
+You have an account with the **Developer** tab, a registered app, a recording to read back, and the permission list your app will ask a person to approve.
+
+## If it does not work
+
+- **You do not see the Developer tab:** check that **Developer mode** is on in **Settings**, then reload the portal.
+- **Bluetooth is not available:** [The browser cannot use Bluetooth](../troubleshooting/bluetooth-unavailable.md).
+- **A question the pages do not answer:** ask in this repository's Discussions, in Q&A. Say what you ran and what you saw.
+
+## Related
+
+- [Insoles and Sense at a glance](../guides/devices/insole-and-sense-at-a-glance.md)
+- [Read pressure values](../guides/devices/read-pressure-values.md)
+- [Start if you wear BrilliantWear](start-as-a-wearer.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/start/start-as-a-wearer.md
+Audience: wear | Product: platform | Last verified: 2026-12-14 portal@4161fd39
+
+# Start if you wear BrilliantWear
+
+Create an account, connect your insoles or Sense from Chrome on a computer, make a short recording and look at it. Then try an app and check who can see your data.
+
+## Before you start
+
+- Read [What you need to use BrilliantWear](what-you-need.md). You need Chrome on a Windows or Mac laptop or desktop, with Bluetooth on.
+- Have your insoles or Sense charged and with you. If you have not chosen insole sizes yet, see [Choose an insole size](../guides/devices/choose-an-insole-size.md).
+
+## Steps
+
+1. [Create a BrilliantWear account](../guides/portal/create-an-account.md) and verify your email.
+2. In Chrome, open **Devices** and follow [Set up your first device in the portal](../guides/portal/set-up-a-device.md). The guide scans for the device and adds it to your account.
+3. [Make a recording](../guides/portal/make-a-recording.md). A minute of walking is enough.
+4. [View and annotate a recording](../guides/portal/view-a-recording.md) to see what the device measured.
+5. Try an app. [Get started with Steady](../guides/apps/get-started-with-steady.md) shows your walking compared with your own usual. [Get started with Burst](../guides/apps/get-started-with-burst.md) runs a first jump test.
+6. Look at who can see your data. [Control who can see your data](../privacy/control-who-can-see-your-data.md) shows every study and app that has access, and each one has a withdraw or revoke button.
+
+## Result
+
+You have a recording on your account, an app that read from your device, and a list of what has access to your data.
+
+## If it does not work
+
+- **The portal says Bluetooth is not available:** [The browser cannot use Bluetooth](../troubleshooting/bluetooth-unavailable.md).
+- **Your device does not appear when you scan:** [My device does not appear when I scan](../troubleshooting/device-not-found.md).
+- **A recording stopped early:** [A recording stopped or did not upload](../troubleshooting/recording-wont-save.md).
+- **You cannot sign in:** [I cannot sign in](../troubleshooting/cannot-sign-in.md).
+- **Anything else:** write to info@brilliantwear.com with the exact message on your screen.
+
+## Related
+
+- [Insoles and Sense at a glance](../guides/devices/insole-and-sense-at-a-glance.md)
+- [Export or delete your data](../privacy/export-or-delete-your-data.md)
+- [What the devices measure](../privacy/what-the-devices-measure.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/start/start-as-an-operator.md
+Audience: run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# Start if you run BrilliantWear for other people
+
+Create an account, create an organization, connect one device to check your kit, add your devices to the organization's fleet and invite your team. Then check what your organization can and cannot see.
+
+## Before you start
+
+- Read [What you need to use BrilliantWear](what-you-need.md). Connecting devices needs Chrome on a Windows or Mac laptop or desktop, with Bluetooth on.
+- Decide who will own the organization. The person who creates it becomes its owner. Owners and admins invite people and manage the fleet.
+
+## Steps
+
+1. [Create a BrilliantWear account](../guides/portal/create-an-account.md). Then [turn on two-step sign-in](../guides/portal/turn-on-two-step-sign-in.md), which is worth doing for an account that holds other people's access.
+2. [Create an organization](../guides/portal/create-an-organization.md) from **Organizations**. Your **Personal** workspace cannot take invitations, so a team needs its own organization.
+3. Connect one device to check your kit. Follow [Set up your first device in the portal](../guides/portal/set-up-a-device.md), then [make a recording](../guides/portal/make-a-recording.md) and [look at it](../guides/portal/view-a-recording.md).
+4. [Add your devices to the organization's device fleet](../guides/portal/add-devices-to-the-fleet.md). A device joins a fleet only from the account that registered it.
+5. [Invite people to your organization](../guides/portal/invite-people.md). Each invitation works once, for 14 days, for the address it was sent to. People accept it as in [Accept an invitation](../guides/portal/accept-an-invitation.md).
+6. Read [What your organization can see](../privacy/what-your-organization-can-see.md) so you can tell your members, before they record, what you see and what you do not. Members choose which recordings they file to your team.
+7. If you run research sessions with insoles, read [Get started with Data Lab](../guides/apps/get-started-with-data-lab.md).
+
+## Result
+
+You have an organization with a verified owner account, a fleet with at least one device, and a team that has been invited. You know what each role can see.
+
+## If it does not work
+
+- **An invited person cannot join:** [Invitation problems](../troubleshooting/invitation-problems.md).
+- **A device will not add to your account or fleet:** [A device will not add to my account](../troubleshooting/device-wont-register.md).
+- **Bluetooth is not available:** [The browser cannot use Bluetooth](../troubleshooting/bluetooth-unavailable.md).
+- **Anything else:** write to info@brilliantwear.com with the exact message on your screen.
+
+## Related
+
+- [Control who can see your data](../privacy/control-who-can-see-your-data.md)
+- [Insoles and Sense at a glance](../guides/devices/insole-and-sense-at-a-glance.md)
+- [Start if you wear BrilliantWear](start-as-a-wearer.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/start/what-you-need.md
+Audience: wear, run, build, ai | Product: platform | Last verified: 2026-12-14 portal@4161fd39
+
+# What you need to use BrilliantWear
+
+To connect an insole or Sense you need a BrilliantWear account and Google Chrome on a Windows or Mac laptop or desktop that has Bluetooth. You can sign in and read your recordings from any browser, including on a phone.
+
+## Account
+
+- An email address you can open, and a password of 10 characters or more. The portal is at https://portal.brilliantwear.com/.
+- You open a verification link we email you before you can sign in. See [Create a BrilliantWear account](../guides/portal/create-an-account.md).
+- You can add two-step sign-in with an authenticator app. See [Turn on two-step sign-in](../guides/portal/turn-on-two-step-sign-in.md).
+
+## Computer and browser
+
+- **To connect a device:** Chrome on a Windows or Mac laptop or desktop. The portal's setup guide asks for this. The **Devices** page also names Microsoft Edge and other Chromium desktop browsers, and the guide's browser check also accepts Chrome and Edge on Android. The computer needs a Bluetooth adapter, switched on.
+- **To read recordings, change settings and manage an organization:** any current browser.
+- **Not able to connect a device:** iPhone and iPad browsers, Safari and Firefox. If you try, the portal says so and tells you what to do. See [The browser cannot use Bluetooth](../troubleshooting/bluetooth-unavailable.md).
+
+## Devices
+
+- **Insoles:** a left and a right insole in one size, S, M, L or XL. See [Choose an insole size](../guides/devices/choose-an-insole-size.md).
+- **Sense:** a compact motion module, with an optional foot sensor.
+- What each one measures: [Insoles and Sense at a glance](../guides/devices/insole-and-sense-at-a-glance.md).
+
+## Apps
+
+These apps are open to everyone today. Each has its own address and signs you in with **Continue with BrilliantWear**.
+
+| App | What it is for | Address |
+|---|---|---|
+| Steady | Everyday walking and balance, compared with your own usual | https://steady.brilliantwear.com/ |
+| Burst | Jumping and sprinting tests and competitions | https://burst.brilliantwear.com/ |
+| Data Lab | Research sessions with insoles | https://datalab.brilliantwear.com/ |
+
+## Language and units
+
+The portal is in English, Spanish and Traditional Chinese. Pick the language on the sign-in page or in **Settings**. **Settings** also switches between metric and imperial. See [Switch between metric and imperial units](../guides/portal/switch-units-and-theme.md).
+
+## Limits
+
+- BrilliantWear is for wellness and research. Nothing it shows is a medical assessment, a diagnosis or a risk score.
+- Pressure values are raw sensor values, not kPa or newtons. See [Read pressure values](../guides/devices/read-pressure-values.md).
+- To ask a question or report a problem, write to info@brilliantwear.com or post in this repository's Discussions.
+
+## Related
+
+- [Start if you wear BrilliantWear](start-as-a-wearer.md)
+- [Start if you run BrilliantWear for other people](start-as-an-operator.md)
+- [Start if you build on BrilliantWear](start-as-a-builder.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/apps/get-started-with-burst.md
+Audience: wear | Product: app:burst | Last verified: 2026-12-14 burst@c7a1819
+
+# Get started with Burst
+
+Open burst.brilliantwear.com on a computer with Chrome, tell Burst your birth month and year, connect both insoles, run the short Charge-Up calibration, and take your first Vertical jump. You see where it ranks before you are asked to sign in.
+
+Burst measures athletic performance for training and fun. Its own note says: "It isn't a medical device and doesn't assess health."
+
+## Before you start
+
+- Use Chrome on a computer for real insoles. Burst's own message when the browser cannot connect reads: "This browser can't connect to insoles. Use Chrome on a computer, or try the demo."
+- Wear both insoles, charged, and stand on a flat floor with room to jump. Burst's own line: "No setup beyond your insoles and a flat floor."
+- You must be 13 or older. Under 13 cannot create a Burst account.
+- You do not need an account for your first jump. You need one for boards, leagues and crews.
+- Burst does not ask for your weight. The Charge-Up calibration learns your stance from the insoles.
+
+## Steps
+
+1. Open `https://burst.brilliantwear.com/`. The first screen shows the BURST title and "HOW EXPLOSIVE ARE YOU?" with three buttons: **Let's go · about a minute**, **Try the demo (no insoles)** and **I already have an account**.
+2. Select **Let's go · about a minute**. The screen titled **When were you born?** has a month list and a year list. Burst says it compares you with athletes your age. Select **Continue**.
+3. On the screen titled **Step into your insoles.**, put both insoles in your shoes. Burst brings back insoles this browser used before. The screen reads **Waiting for both insoles…** until both are there. If they do not show up by themselves, select **Find insoles**. Your browser opens its own list of nearby devices. Choose one insole. Select **Find insoles** again for the other, because the browser adds one device per pick. When both are connected the screen reads **Insoles live** and asks you to stand still. Select **Continue**.
+4. Charge-Up calibration starts. It takes about 20 seconds. First it says **STAND TALL. BE STILL.** and may say **Shift a little** left or right to even out your weight. Then it says **3 SMALL HOPS**. Hop three times, only high enough to clear the floor. It ends on **DIALED IN.** If you hear no tones, Burst suggests you check your silent switch.
+5. Take your first jump. The test is **Vertical**: a jump straight up off both feet, arms free. The coach reads: "Arms free. Swing them. Quick dip, then explode straight up. Land where you took off, legs nearly straight." Stand still until the screen reads **LOCKED · jump when ready**, then jump.
+6. On **Where does that rank?**, choose **Men**, **Women** or **Open** under **Compete in**. Open means everyone together. Under **Where do you train?** you can enter a postal code for your area, or select **Skip · rank me nationally and globally**. Select **Rank me**.
+7. Burst shows your tier for that jump. The six tiers are Spark, Charge, Surge, Blaze, Nova and Supernova, and norms are marked "Early norms" until community data replaces them. You can take **2 more jumps · best of 3**.
+8. On **Save it. Get ranked.**, choose **Continue with BrilliantWear**, **Email me a code**, or **Later**. With an email code, type the 6-digit code on **Enter your 6-digit code**. If you choose **Later**, Burst shows **Saved on this device only · Save to account** on your results. Select **Save to account** to keep them.
+9. After you sign in, Burst asks **What should we call you?** Type a name or select **Skip for now**.
+
+## Result
+
+You are on **Home**. Five tabs run along the bottom or side: **Home**, **Progress**, **Test**, **Compete** and **Crew**. Home says **Start here** and "Your first number takes about 2 minutes." After your first test, Progress, Compete and Crew fill in with your results.
+
+## What Burst measures
+
+| Test | What it measures | Counts toward boards |
+|---|---|---|
+| Vertical | Jump off both feet, arms free. Best of 3 valid jumps. | Yes |
+| Single-leg Vertical | The same jump off one foot, left and right. | Yes |
+| Spring 10/5 | One jump, then ten quick bounces. | Yes |
+| First Step | Reaction and first step after a random GO, in eight directions. | Yes |
+| 5-Step Burst | A sprint start from GO to the fifth foot contact. | Yes |
+| Readiness Check | Three easy-max jumps against your own baseline. | No |
+| Broad Jump | Horizontal distance. Burst marks it beta. | No |
+
+Your **Burst Score** is a 0 to 100 number that compares you with athletes your age. It appears once you have a Vertical plus one more test. Settings has a **Units** choice, **in · ft** or **cm · m**. Burst stores heights and distances in centimetres.
+
+Only sensor-verified results count on public boards. Results from simulated insoles, and everything in the demo, stay off boards and leagues.
+
+## If it does not work
+
+- **Burst says "Sorry, you can't create a Burst account right now."** The age you entered is under 13, so Burst does not let you continue. Select **Back to start**.
+- **The screen stays on Waiting for both insoles…** Put both insoles in your shoes and select **Find insoles**. If there is no **Find insoles** button, your browser does not offer Web Bluetooth. See [My app does not connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md).
+- **Burst says "NO STEP-IN · Hold still for a second before you jump."** Stand still a second before the dip.
+- **Burst says "COULDN'T READ THAT ONE · Check your insoles sit flat, then go again."** Reseat the insoles in your shoes and jump again.
+- **You want to try Burst without insoles.** Select **Try the demo (no insoles)**. The banner reads "DEMO · simulated insoles · results aren't ranked".
+- **Burst asks you to calibrate again.** Burst asks for the short Charge-Up again after some time, or when the insoles are new. Run it again.
+
+## Related
+
+- [Join a Burst crew](join-a-burst-crew.md)
+- [My app does not connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md)
+- [Insoles and Sense at a glance](../devices/insole-and-sense-at-a-glance.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/apps/get-started-with-data-lab.md
+Audience: run | Product: app:datalab | Last verified: 2026-12-14 datalab@3c31b80
+
+# Get started with Data Lab
+
+Data Lab is for people who run insole research sessions. Sign in at datalab.brilliantwear.com as an owner or admin of an organization, add a participant with a code and consent, choose a protocol, connect the insoles, and press **Begin session**.
+
+Data Lab is not for wearers. Its sign-in page says "Operators only". It is for platform admins, and for owners and admins of the organization that owns the participants. Results are wellness and performance information only.
+
+## Before you start
+
+- You need a BrilliantWear account that is an owner or admin of an organization. If it is not, **Lab overview** shows "This account is not an owner or admin of any organisation, so it can't run Data Lab sessions." See [Create an organization](../portal/create-an-organization.md) and [Invite people](../portal/invite-people.md).
+- Use desktop Chrome or Edge on macOS, Windows or ChromeOS for real devices. Data Lab says: "Use desktop Chrome or Edge on macOS / Windows / ChromeOS (not Safari or Firefox)."
+- Put the laptop within about 3 m (10 ft) of the participant with a clear line to them. Data Lab's quality check suggests this when the delivered rate is low.
+- Have your consent form ready. Data Lab records the form's version, the date signed and the video choice.
+- To practise with no hardware, add `?mock=1&sim=1` to the address. The sign-in page says this gives a demo backend and simulated devices.
+
+## Steps
+
+1. Open `https://datalab.brilliantwear.com/`. The page is titled **Sign in to Data Lab**. Select **Continue with BrilliantWear**, or type your email, select **Email me a code**, then type the 6-digit code under **Code** and select **Sign in**. If your account uses two-step sign-in, Data Lab says **This account uses two-step sign-in** and sends you to the BrilliantWear sign-in page. Your sign-in lasts for this browser tab only. Closing the tab signs you out.
+2. The top of the page has five links: **Home**, **Participants**, **Protocols**, **Sessions** and **Coverage**. A **Metric** and **Imperial** switch changes how measurements show. Data Lab stores and sends metric values only.
+3. Open **Participants** and select **Add participant**. The screen says "No participants yet" until you do.
+4. Choose a **Cohort**: **S — Steady** (gait and balance), **B — Burst** (athletes, 13 and over, with guardian consent for under 18) or **X — other apps**.
+5. Fill in the characteristics the protocols need. Each group says "Why we ask". Never type a name, initials, birthday, email or phone number. Data Lab checks free-text fields for these and refuses them.
+6. Fill in **Consent**: **Consent form version**, **Date signed**, and whether the participant opted in to video. If the age is 13 to 17, tick that a parent or guardian signed and that the participant gave their own assent. Nobody under 13 takes part: Data Lab shows "Nobody under 13 takes part." and the server refuses the record.
+7. Select **Add participant**. The server assigns a code such as S-001, B-001 or X-001. Keep the list that links codes to real people yourself, outside Data Lab.
+8. Open **Protocols**. Search by name, device or group, or use the category buttons. Each row shows the protocol's length in minutes, number of trials, version and devices it needs. Select **Run…**, choose the participant under **Choose participant…**, then select **Open runner**. Only participants eligible for that protocol are listed.
+9. The runner has five steps. **1 Setup** is a checklist where you tick every item. **2 Devices** lists the roles the protocol needs. Select **Find insoles or Sense units…** and choose a device in your browser's list, one device per pick. Select **Apply sensor settings & check**. The session stays locked until every required device streams at 90% or more of its rate, unless the protocol sets a different figure. **3 Session labels** holds required labels and the **Begin session** button.
+10. After **Begin session**, **4 Trials** shows one **Start** button per trial. Each trial runs with a countdown and cues, and you can redo or mark a trial invalid. When all trials are saved, **5 Finish** uploads the session. The result reads **Session complete** with a server status and quality-check results.
+11. Open **Sessions** to review it. Select a session to fill in labels after video review, check quality, or exclude it from datasets. The server re-runs the quality check after each save.
+12. Open **Coverage** to see who to recruit next. A participant counts in a cell once they have a passing session of that protocol.
+
+## Result
+
+**Home**, titled **Lab overview**, shows recent sessions, QC status, coverage against targets, and the four numbers **Sessions, 7 days**, **QC passed**, **Values to fill** and **Waiting to upload**. **Start a session** takes you to **Protocols**.
+
+The card **On this computer: not uploaded yet** appears at the top of **Home** until a captured session has uploaded. A session that stopped halfway resumes from **Home**.
+
+## Privacy and consent as Data Lab does it
+
+- Participants are codes only.
+- Video is a separate opt-in on the consent form. Data Lab records the choice but does not stop you filming: if there is no opt-in on file the runner warns you to film only if the person agreed.
+- Under 18 needs guardian consent and the participant's own assent.
+- To withdraw a participant, open their page and select **Withdraw participant…**. Their sessions are excluded from every dataset that is not yet frozen. You can also choose to delete the recordings and their sensor data.
+
+## If it does not work
+
+- **"No Web Bluetooth in this browser".** Use desktop Chrome or Edge. See [My app does not connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md).
+- **A device is "below rate".** Keep the laptop within about 3 m with a clear line, close other Bluetooth devices, and keep the tab in front. A device talks to one host at a time, so disconnect it from anything else first.
+- **"No data from" a device during a trial.** Check the battery and distance, then redo the trial.
+- **"Too many Data Lab reads" or "changes".** The limits are 600 reads and 120 changes a minute per person. Wait a minute.
+
+## Related
+
+- [Create an organization](../portal/create-an-organization.md)
+- [Invite people](../portal/invite-people.md)
+- [My app does not connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/apps/get-started-with-steady.md
+Audience: wear | Product: app:steady | Last verified: 2026-12-14 steady@a842487
+
+# Get started with Steady
+
+Open steady.brilliantwear.com, choose **Get started**, and either press **Start now, no-sign-up** or sign in with **Continue with BrilliantWear** or an email code. Then connect both insoles with **Find insoles** and wear them for about a week while Steady learns how you usually walk.
+
+Steady is a web app from BrilliantWear. It turns insole readings into everyday walking and balance measures and compares each day with your own usual. It is not a medical device.
+
+## Before you start
+
+- You need your insoles, charged. Insoles have no off switch, so a charged pair is already on. See [Insoles and Sense at a glance](../devices/insole-and-sense-at-a-glance.md).
+- To connect real insoles from a browser, use a browser that has Web Bluetooth, such as Chrome or Edge on a computer. Steady shows its **Find insoles** button only when the browser offers Web Bluetooth. If it does not, see [My app does not connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md).
+- You do not need insoles to look around. The **Explore with sample data** button on the first screen opens Steady with made-up data.
+
+## Steps
+
+1. Open `https://steady.brilliantwear.com/`. The first screen is titled **Steady by BrilliantWear** and has three buttons: **Get started**, **I already have an account** and **I have an invite code**. A card below them holds **Explore with sample data**.
+2. Select **Get started**. Under **How will you use Steady?**, tick every way that applies and select **Continue**. The three choices are **For myself**, **For someone I care about** and **With people I look after professionally**. Steady asks once. You can change the answer later in Settings, under **Ways you use Steady**. If you are not sure, choose **For myself**.
+3. Choose how to sign in. On the next screen, which opens with **Let's get you set up** when you chose **For myself** only, you have three options:
+   - **Start now, no-sign-up** appears only when **For myself** is the only choice you made. It starts at once with no account. You can sign in later to share with family; Steady then moves the days and checks you have so far to your account.
+   - **Continue with BrilliantWear** is one tap if you are already signed in to BrilliantWear on this device.
+   - An email code. Type your first name and your email, then select **Email me a code**.
+4. If you chose the email code, open the email. The screen says **Check your email**. Type the 6-digit code from the email into **Code**. Steady continues by itself when the sixth digit is in; you can also select **Continue**. The email says the code expires in 15 minutes. **Send again in 30s** counts down before you can ask for a new code. **Use a different email** takes you back.
+5. Open **Today**. Under your greeting you see a card titled **Insoles not connected** with a **Find insoles** button. A small dot at the top right shows the state of your insoles; select it to open **Your insoles**.
+6. Put both insoles in your shoes. Steady reconnects insoles that this browser has used before. If none come back, select **Find insoles**. Your browser opens its own list of nearby devices. Choose one insole and confirm.
+7. The card now reads **One insole connected** and **The other one is not connected yet.** Select **Find insoles** again and choose the second insole. Each connected insole shows **L** or **R** and its battery percentage on the card.
+8. When both insoles are connected and you wear them, **Your insoles** says **Streaming**. If you have not taken a first step yet, a card titled **Say hello to your feet** appears. Select **Start**, press your toes into the floor three times (or tap the insole on screen three times). Sitting is fine. It takes about 20 seconds and ends on **First steps!**.
+9. Look at the card titled **Getting started** on Today. It has four items that tick themselves off: **Add your name**, **Connect your insoles**, **Wear them for a week** and **Invite someone to look out for you**. Items you have not done have a **Go** button. **Hide** removes the card.
+10. Go about your day wearing the insoles. Steady measures while they are connected.
+
+## Result
+
+You are on **Today**, signed in or using **Start now**. **Your insoles** says **Streaming** while you wear them. Until Steady has seven days of wear to compare with, the readout says **Learning your usual**. After that it compares each day with your own usual; see [Understand your Steady readout](understand-your-steady-readout.md).
+
+What the first days look like:
+
+- **Day 1.** **Today** shows your Steadiness, Walking and Balance dials as empty outlines until there is data. Two actions sit under **Next**: **Steady Check**, which says "Your first check takes about 6 minutes", and **Balance practice**.
+- **The first week.** The **Getting started** item **Wear them for a week** first suggests you go about your day while Steady learns how you usually move. Once days have been counted it changes to "Day 1 of 7" and counts up.
+- **Settings.** The **Units** choice switches walking speed, stride length and sway between metric (m, mm) and imperial (ft, in). Steady stores and sends metric only.
+
+Steady's screens carry the line: "Steady shows everyday measurements and changes from this person's own usual. It does not diagnose, treat or predict falls."
+
+## If it does not work
+
+- **There is no Find insoles button.** Your browser does not offer Web Bluetooth, or both insoles are already connected. See [My app does not connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md).
+- **No email arrives.** The code screen says it can take a minute and to check spam. Wait for **Send again in 30s** to finish, then select **Send a new code**.
+- **Steady says "Enter your email address, like name@example.com."** The address is not in a valid form. Fix it and select **Email me a code** again.
+- **"Couldn't reach BrilliantWear. Check your connection."** The sign-in could not start. Check your connection and try again.
+- **The code does not work.** Codes last 15 minutes. Select **Send a new code** and use the newest one.
+- **The Say hello to your feet card is missing.** It appears once both insoles stream (or in the sample-data demo). Connect and wear the insoles first.
+
+## Related
+
+- [Understand your Steady readout](understand-your-steady-readout.md)
+- [Invite someone to your Steady circle](invite-someone-to-watch-your-steady-days.md)
+- [My app does not connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md)
+- [Insoles and Sense at a glance](../devices/insole-and-sense-at-a-glance.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/apps/invite-someone-to-watch-your-steady-days.md
+Audience: wear | Product: app:steady | Last verified: 2026-12-14 steady@a842487
+
+# Invite someone to your Steady circle
+
+Open **Circle** from **Today**, choose **Invite family** or **Invite clinician**, and send the person the invite code or link. They sign in with a 6-digit emailed code, and you choose what they see and can remove them at any time.
+
+In Steady the people who look out for you are your **circle**. An alert email from Steady calls it your "Steady care circle". This page says circle.
+
+## Before you start
+
+- You need a Steady account, not the **Start now, no-sign-up** mode. In that mode **Today** shows a **Share with family** card and the **Your circle** screen shows **Sign in to share**, because there is no account to share from yet. Select **Sign in with my email** and finish sign-in first. See [Get started with Steady](get-started-with-steady.md).
+- You need the person's email address if you want Steady to send the invite for you. Without one you can share the code or link yourself.
+
+## Steps
+
+1. On **Today**, find the card that says **No one in your circle yet** and select **Invite**. If people are already in your circle, the button reads **Circle**. You can also use **Go** on the **Getting started** item **Invite someone to look out for you**.
+2. On **Your circle**, select **Invite family** or **Invite clinician**. The sheet is titled **Invite someone**. Its switch, **Who**, has **Family or friend** and **Clinician**.
+3. Type **Their name**. Type **Their mobile number or email**. Steady sends the invite for you when you type an email address.
+4. Select **Send invite**.
+5. The next sheet reads **Invite sent to** the name you typed, or **Share this with** the name when Steady did not send it. It shows an 8-character code in two groups of four. Select **Send as a text from my phone** to open a text message with the link and code, or **Share another way** (when your browser offers sharing). Select **Done** when you finish.
+6. To choose what the person sees, select **What they see** next to their name once they have joined. The sheet is titled **What** the person's first name **sees**. Switch each line on or off, then select **Save**.
+
+## What the invited person sees and does
+
+1. They get an email, or the link or code from you. The email says you invited them to your Steady circle and has a button, **Join {your name}'s circle**. It also prints the code and says it is valid for 7 days.
+2. On the Steady page the heading reads "{your name} invited you to their Steady circle". They type their name and email and select **Email me a code**, or select **Continue with BrilliantWear**. No password is needed.
+3. They type the 6-digit code and select **Join {your name}'s circle**. If they are already signed in to Steady, one button, **Join {your name}'s circle**, does it.
+4. They land on **People you look out for**. With one person, Steady opens that person's dashboard straight away. Each person shows a status in words: **Steady**, **A little different**, **Worth a check-in**, **Learning your usual**, **No recent data**, or **Needs you** when an alert is open.
+
+If the invite has expired or was used, the page says "This invite has expired or was already used. Ask for a new one." The person can still create an account.
+
+## What they can and cannot see
+
+By default a family member sees four things: how you are doing overall and what changed, your walking time and steps, alerts, and your Steady Check results. A clinician sees more by default: every line below, including detailed walking measures, balance, sway and standing up, notes, and **Set check-ins, exercises and alert sensitivity**.
+
+The **What they see** sheet has one line for each thing you can share. This table describes them in plain words:
+
+| Line on the sheet | What it covers |
+|---|---|
+| How they're doing overall, and what changed | The status. This line is always on and cannot be switched off. |
+| Walking time and steps | Daily walking minutes and step counts. |
+| The line about alerts | Alerts, and the alert emails below. |
+| Steady Check results | Results of your 6-minute Steady Check. |
+| Detailed walking measures | Gait measures. |
+| Balance, sway and standing up | Balance measures. |
+| The line about notes and logged events | Notes and events you or your circle add. |
+| Set check-ins, exercises and alert sensitivity | Offered for clinicians only. |
+
+Circle members see only what you share. They cannot create alerts. They can mark an alert as seen, add a note, send you a cheer, and leave your circle.
+
+Steady's Settings screen says the same in one line: you choose who sees what on the **Circle** screen, and you can remove anyone at any time.
+
+## How alerts reach them
+
+Steady sends an alert email to each active circle member whose alerts line is on, when you ask for help or when an alert is waiting for your answer. The email names you and links to Steady. It does not carry health details. Its subject is "Steady: {your name} may need you".
+
+Limits the server enforces on these emails:
+
+- At most 10 alert emails a day to one person about one wearer (a day is a UTC day).
+- At most 50 alert emails a day to one person across everyone they look out for.
+- At most 6 rounds of alert emails an hour for one wearer.
+
+Past a limit the alert is still saved and shows in the person's **Alerts** list in Steady. Only the email is skipped. The last email of a day says more alerts will show in Steady, not by email.
+
+A change from your usual, such as "A few changes from usual", appears as an alert in Steady. It is not emailed.
+
+## Limits on invites
+
+- An invite code works once and expires after 7 days.
+- You can have up to 20 open invites. Cancel one to make room.
+- Steady emails up to 10 invites a day for you, and one email address can receive up to 3 Steady invite emails a day from all senders. Past a limit, share the code yourself.
+- Text delivery of invites is off as of 14 Dec 2026, so a mobile number in the box does not send anything. Share the code or link yourself.
+
+## Result
+
+The person appears on **Your circle** under their name, marked **Family** or **Clinician**, with the date they joined. Until they accept, the invite sits under **Waiting to join** with its code, its expiry date and a **Cancel** button.
+
+## Stop sharing
+
+1. Open **Your circle** and select **What they see** next to the person.
+2. To share less, switch lines off and select **Save**.
+3. To remove the person, select **Remove {first name} from my circle**. Steady shows "{name} removed from your circle."
+4. To withdraw a pending invite, select **Cancel** next to it under **Waiting to join**.
+
+The person can also leave. On your page in their own view they select **Leave {your first name}'s circle**, then **Leave circle**.
+
+## If it does not work
+
+- **Steady says "Too many open invites — cancel one first".** You have 20 open invites. Cancel some.
+- **Steady says "You've sent a lot of invites today. Try again tomorrow, or share the code yourself."** You reached the daily limit of emailed invites. Share the code.
+- **Steady says "That invite can't be emailed right now. Share the invite code yourself instead."** The address reached its daily limit. Share the code.
+- **Steady says "Enter a mobile number like (555) 123-4567, or an email address."** The box holds something that is neither.
+- **The person says the invite is invalid.** It was used, cancelled or is older than 7 days. Send a new one.
+- **"You can't join your own circle."** You opened your own invite. Send it to someone else.
+
+## Related
+
+- [Get started with Steady](get-started-with-steady.md)
+- [Understand your Steady readout](understand-your-steady-readout.md)
+- [Control who can see your data](../../privacy/control-who-can-see-your-data.md)
+- [What apps can see](../../privacy/what-apps-can-see.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/apps/join-a-burst-crew.md
+Audience: wear | Product: app:burst | Last verified: 2026-12-14 burst@c7a1819
+
+# Join a Burst crew
+
+Open the **Crew** tab in Burst, select **Join with a code**, type the 8-character code a crew member gave you, then select **Find the crew** and **Join**. A crew holds up to 30 members, and you can be in up to 3 crews.
+
+A crew is a group of friends who train together in Burst. You need a Burst account to be in one, because crew members see your personal bests. The same page also covers starting a crew.
+
+## Before you start
+
+- Finish your first jump and save your results to an account. A signed-out visitor sees **Save to account to join** or **Save to account to create** instead. See [Get started with Burst](get-started-with-burst.md).
+- To join, you need an invite from a member. It is an 8-character code, or a link, or a QR code to scan. A code works once and lasts 7 days.
+- You can be in at most 3 crews. Burst says: "You're in 3 crews, the most you can join. Leave one to make a new crew."
+
+## Steps
+
+To join with a code:
+
+1. Open the **Crew** tab. If you have no crews, the screen reads "Training's better with backup." Select **Join with a code**. If you have crews, select **Join with a code** under **Add another crew**.
+2. In the sheet titled **Join with a code**, type the code. Typing it in lower case, with or without the hyphen, works.
+3. Select **Find the crew**.
+4. Check the card. It names who invited you, the crew, how many members it has and how many days the invite is good for. It lists what a crew does: "Cheer each other's PBs with six preset reactions", "Chase one monthly goal together" and "Readiness and balance gaps are never posted".
+5. Select **Join** followed by the crew name. The button then reads **You're in**.
+
+To join with a link, open the link. It goes to the same card at step 4.
+
+To start a crew:
+
+1. Open the **Crew** tab and select **Create a crew**.
+2. Type a **Crew name** of up to 32 letters, numbers and spaces, at least 2 characters. Pick a color. If you are 13 to 17, Burst generates the name and you select **Shuffle** for another one.
+3. Select **Create crew**.
+4. Select **Invite** on the crew's **Members** screen. The sheet titled **Invite to** and the crew name shows a code and a QR code. Select **Send invite** to share the link, or type an address under **Email an invite** and select **Email**.
+5. As the crew's creator you can also set one monthly goal. Select **Set a crew goal** for the month, choose what the crew counts, and select **Set the goal**.
+
+## What other members can see
+
+Members of your crew see:
+
+- Your name and avatar. Adults type their own name. Burst generates names for ages 13 to 17.
+- Your personal bests, tiers and streaks, shown as moments the crew can react to with six preset reactions.
+- How many days you trained this week, and when you last trained ("Trained today", "Trained yesterday").
+- Your place on the crew board, which you can sort by **Gain**, **Streaks** or **Sessions**.
+
+Burst's own text says readiness and balance gaps are never posted to a crew.
+
+Ghost mode hides you from public boards. Burst says: "Ghost mode is on. Your crew sees you; public boards don't."
+
+## Limits
+
+- Crew size: up to 30 members. A full crew shows "This crew is full (30 members)."
+- Crews per person: up to 3.
+- Invite codes: 8 characters, one use, 7 days. A crew can have up to 30 open invites. One person can make up to 20 invites a day.
+- Emailed invites: up to 10 a day from one person, and one address can receive up to 3 crew invite emails a day. Past a limit, share the code yourself.
+- Ages 13 to 17 can be in crews but cannot email or text invites, and their crew names are generated. They share the code in person or let others scan it.
+- Text invites need Burst's texting switched on. It is off as of 14 Dec 2026, so Burst does not show **Text an invite**.
+
+## Leave or remove
+
+- To leave, open the crew's **Members** screen and select **Leave crew**, then confirm. You can rejoin later with a new invite. If the creator leaves, the longest-standing member becomes the owner. If you are the last one, the crew is deleted.
+- The creator can remove a member (the member can rejoin with a new invite) and can select **Delete crew**. Deleting removes the crew, its board and its moments for everyone and cannot be undone.
+
+## If it does not work
+
+- **"This invite isn't available anymore".** Codes work once, for 7 days. Ask your crew for a new one.
+- **"You're already in this crew."** You joined earlier. Open the **Crew** tab.
+- **"Couldn't open that invite".** Check your connection and try again, or select **Try another code**.
+- **"Crews need an account so your crew-mates can see your PBs."** Select **Save to account to join** and sign in. Burst brings you back to the invite.
+
+## Related
+
+- [Get started with Burst](get-started-with-burst.md)
+- [Control who can see your data](../../privacy/control-who-can-see-your-data.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/apps/understand-your-steady-readout.md
+Audience: wear | Product: app:steady | Last verified: 2026-12-14 steady@a842487
+
+# Understand your Steady readout
+
+Steady compares you only with your own usual, never with other people. It needs about a week of wear to build that usual. Steady is not a medical device.
+
+## How it works
+
+**What Steady measures.** While you wear your insoles, Steady measures your walks, how steady you stand when you stand still, and each time you rise from a chair. From these it keeps a daily summary and compares it with your usual. Walking speed and stride length are estimates.
+
+**Your usual.** Your usual is built from your own recent days of wear. Steady never compares you with other people.
+
+**Building it.** Until Steady has enough days of wear, the readout says **Learning your usual** and tells you about how many more days it needs. The **Getting started** item **Wear them for a week** counts "Day 1 of 7" and up. When that count reaches 7, Steady starts comparing you with your usual.
+
+**What the words mean.**
+
+- **Steady**: nothing stands out from your usual.
+- **A little different**: a measure has moved away from your usual over several days.
+- **Worth a check-in**: the change is larger or has lasted longer, several measures have moved, or an alert is waiting for your answer. One odd day never raises anything.
+- **No recent data**: you have not worn the insoles lately.
+
+**The Steadiness number.** The **Steadiness** dial shows a number out of 100. 100 means right at your usual, or better. It is a summary of today compared with your own pattern, and Steady says it is not a fall-risk score. If there is too little data that day, the dial shows no number and says "Not enough data yet".
+
+## What it means for you
+
+- A word such as **A little different** or **Worth a check-in** says your recent days differ from your own usual. It does not say why.
+- The people in your circle see these same words for you, limited to what you share. See [Invite someone to your Steady circle](invite-someone-to-watch-your-steady-days.md).
+- Speeds and lengths are shown in metric (m/s, m, mm) or imperial (ft/s, ft, in). Set the choice in **Settings** under **Units**. Steady stores and sends metric values only.
+
+## Limits
+
+- Steady is not a medical device. Its own screens say: "Steady shows everyday measurements and changes from this person's own usual. It does not diagnose, treat or predict falls."
+- Walking speed and stride length are estimates. Steady labels them "(est.)".
+- Steady cannot compare you until it has enough days of wear. Very short wear may not count.
+- If something worries you, talk to a person you trust or a clinician. Steady's readout does not replace that.
+
+## Related
+
+- [Get started with Steady](get-started-with-steady.md)
+- [Invite someone to your Steady circle](invite-someone-to-watch-your-steady-days.md)
+- [What the devices measure](../../privacy/what-the-devices-measure.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/devices/choose-an-insole-size.md
+Audience: wear | Product: insoles | Last verified: 2026-12-03 support-kb@faq
+
+# Choose an insole size
+
+Pick the insole size that matches your US shoe size in the table below: S, M, L or XL. If you are between sizes or below a US men's 5, write to info@brilliantwear.com.
+
+## Before you start
+
+- Know your US shoe size, men's or women's.
+- Sizes are named after the US shoe sizes they cover. The insole length for each size is not published, so do not compare against a length.
+
+## Steps
+
+1. Find your US shoe size in the table.
+2. Choose the size on the same row.
+
+| Insole size | US men's shoe size | US women's shoe size |
+|---|---|---|
+| S | 5 to 6.5 | 6 to 7.5 |
+| M | 7 to 8.5 | 8 to 9.5 |
+| L | 9 to 10.5 | 10 to 11.5 |
+| XL | 11 to 12.5 | 12 to 13.5 |
+
+A pair has a left and a right insole of the same size.
+
+## Result
+
+You know which size to order. When the insoles arrive, [set up the device](../portal/set-up-a-device.md); the insole tells the portal which foot it is.
+
+## If it does not work
+
+- **Your size is not in the table.** Sizes below US men's 5 or above US men's 12.5 are not listed. Write to info@brilliantwear.com before you order.
+- **You are between sizes.** BrilliantWear has not published advice on sizing up or down, or on trimming. Write to info@brilliantwear.com with your shoe size and shoe model.
+- **You have an EU or UK size.** The table gives US sizes only. Shoe brands convert sizes differently, so BrilliantWear gives no EU or UK conversion.
+
+## Related
+
+- [Insoles and Sense at a glance](insole-and-sense-at-a-glance.md)
+- [Set up a device](../portal/set-up-a-device.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/devices/insole-and-sense-at-a-glance.md
+Audience: wear, ai | Product: insoles | Last verified: 2026-12-14 sdk@3e2b160d
+
+# Insoles and Sense at a glance
+
+BrilliantWear insoles measure pressure under each foot and foot motion, and can buzz you. Sense is a compact motion module with a haptic motor, and it can add a foot sensor with 16 pressure points per side. Both are for wellness and research use, not for medical assessment or diagnosis.
+
+## Insoles
+
+Each insole has:
+
+- 8 pressure sensors.
+- A 9-axis motion sensor (acceleration, rotation rate and magnetic field, each on three axes).
+- 2 haptic motors, one at the front and one at the rear. Each can be driven on its own.
+
+You get a left insole and a right insole. An insole tells the portal which foot it is, so you do not choose a side when you set one up. The insole charges inside the shoe, and it has no off switch: it stays on until the battery runs out.
+
+In the portal an insole is listed with the type **Smart Footwear**.
+
+## Sense
+
+Sense is a compact module with a motion sensor and one haptic motor. It works with or without a foot sensor.
+
+- **Foot sensor (optional).** With a foot sensor plugged in, Sense reads 16 pressure points per side.
+- **Without a foot sensor.** There is no pressure and no left or right foot. Sense still records motion.
+- **Registered as.** In the portal Sense is registered as **Brilliant Sense (Generic Sensor)**.
+
+## What the data looks like
+
+Pressure values are raw sensor values, not kPa or newtons. See [Read pressure values](read-pressure-values.md).
+
+The motion data comes as separate streams. The public SDK names these motion types: acceleration, gravity, linear acceleration, gyroscope, magnetometer, game rotation, rotation, orientation, activity, step counter, step detector, device orientation and tap detector. A device reports to the SDK which of them it offers.
+
+## Sample rate
+
+Both devices stream at up to 200 Hz. That is the highest rate you can ask for, and a device does not always deliver exactly that rate.
+
+## Battery
+
+One measured figure, with its conditions: one insole ran for about 14 hours of continuous streaming at the highest rate until it disconnected from a Mac over Bluetooth. Pressure, accelerometer and gyroscope were all set to the highest rate, and the insole delivered about 159 Hz per stream. Measured on 4 Dec 2026.
+
+Your battery life depends on the rates and sensors you turn on. The Devices page shows the battery percentage of a device while it is connected over Bluetooth, and shows a charging mark while it charges.
+
+## Haptics
+
+You can drive a haptic motor from the public SDK. It offers a library of named effects, for example click, double click, buzz and alert variants, and up to 8 effects can be played in sequence. It also accepts a custom waveform of up to 20 segments, each with an amplitude from 0 to 1. Vibration locations in the SDK are front, rear, left and right.
+
+## Limits
+
+- Physical size, weight, water resistance and operating temperature are not published, so this page gives none.
+- The insole length for each size is not published. See [Choose an insole size](choose-an-insole-size.md).
+- No accuracy figure for pressure or motion is published, and there is no validation study.
+- Charging hardware, light behaviour and care instructions are not covered here because BrilliantWear has not published them.
+
+## Errors
+
+If a device does not show up or will not add to your account, see [My device does not appear when I scan](../../troubleshooting/device-not-found.md) and [A device will not add to my account](../../troubleshooting/device-wont-register.md).
+
+## Related
+
+- [Choose an insole size](choose-an-insole-size.md)
+- [Read pressure values](read-pressure-values.md)
+- [Set up a device](../portal/set-up-a-device.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/devices/read-pressure-values.md
+Audience: wear, build, ai | Product: insoles | Last verified: 2026-12-14 sdk@3e2b160d
+
+# Read pressure values
+
+Pressure from BrilliantWear insoles and the Sense foot sensor is a raw sensor value, not kPa or newtons. Use it to compare how much one sensor is pressed against itself over time. Calibrate against a reference to turn it into force.
+
+## How it works
+
+Each pressure sensor reports a whole number that rises as you press harder. The public SDK exposes it as the raw value, a 16-bit whole number from 0 to 65535. It also offers values derived from the raw one: a scaled value, and a normalized value that is relative to the smallest and largest values the SDK has seen so far.
+
+A raw value has no unit. BrilliantWear publishes no calibration curve and no accuracy figure, so a value does not convert to kPa or newtons.
+
+An insole has 8 pressure sensors. The Sense foot sensor has 16 per side.
+
+## What it means for you
+
+- **One sensor over time.** A higher value means harder pressure on that sensor, so you can watch one sensor rise and fall within a session.
+- **One foot against the other.** BrilliantWear publishes no calibration between sensors or between the two feet, so equal left and right values do not prove equal force. Compare how the pattern changes in each foot.
+- **One sensor against another.** The same applies across sensors: a higher value on one sensor than on another does not prove more force there.
+- **One session against another.** Compare sessions only when the setup is the same, because nothing in the value corrects for a change in setup.
+- **Absolute force.** Calibrate against a reference, such as a force plate, then convert. The conversion is yours to build and check.
+- **Where the sensors are.** The device reports where its pressure sensors are, which is how the portal draws pads on a foot.
+
+## Limits
+
+- No validation study is published.
+- BrilliantWear is for wellness and research use. Pressure values are not a medical measurement.
+- Which axes and frames the motion data uses is described in the developer documentation, not here.
+
+## Related
+
+- [Insoles and Sense at a glance](insole-and-sense-at-a-glance.md)
+- [View a recording](../portal/view-a-recording.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/portal/accept-an-invitation.md
+Audience: wear, run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# Accept an invitation to an organization
+
+You accept an invitation by opening the link in the invitation email and selecting the **Join** button while signed in with the same email address the invitation was sent to. The link works for 14 days.
+
+## Before you start
+
+- Find the email with the subject **Join** the organization's name **on Brilliant Wear**. Check your spam folder if you do not see it.
+- You need a BrilliantWear account for the address the email was sent to. If you have none, you create it in step 3, and the invitation waits for you.
+
+## Steps
+
+1. In the email, select **Accept the invite**. The portal opens at an address starting `https://portal.brilliantwear.com/join/`. The page says **Invitation** and **Join** the organization's name. A line under it says which role you are invited as and which address the invitation was sent to.
+2. If you are already signed in with that address, go to step 5.
+3. If you are signed out, select **Sign in or create an account**. Use the address shown under the button. The invitation works only for that address. To create an account, follow [Create a BrilliantWear account](create-an-account.md), using that same address. After you verify your email and sign in, the portal brings you back to the invitation.
+4. If the page says **This invite was sent to** another address and shows who you are signed in as, select **Sign out**, then sign in with the invited address.
+5. Select **Join** the organization's name. The button shows **Joining**.
+
+## Result
+
+The portal opens the organization's page under **Organizations**, and you are a member with the role the invitation named. The invitation cannot be used again.
+
+The role line on the invitation page uses three words. An invitation to a **Member** reads **as a viewer**. An invitation to an **Admin** reads **as an admin**, and an owner's reads **as the owner**.
+
+## If it does not work
+
+- **This invite no longer works.** It was used, withdrawn or is older than 14 days. Ask whoever invited you to send a new one. See [Invitation problems](../../troubleshooting/invitation-problems.md).
+- **This invite was sent to** a different address. Sign in with the address in the message.
+- **Could not join** with a reason in red. Read the reason, and see [Invitation problems](../../troubleshooting/invitation-problems.md).
+
+## Related
+
+- [Invite people to your organization](invite-people.md)
+- [Create a BrilliantWear account](create-an-account.md)
+- [Invitation problems](../../troubleshooting/invitation-problems.md)
+- [What your organization can see](../../privacy/what-your-organization-can-see.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/portal/add-devices-to-the-fleet.md
+Audience: run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# Add devices to your organization's device fleet
+
+The device fleet is the organization's list of the devices its team uses. You add a device from the **Device fleet** tab, and only the account that registered the device can add it.
+
+## Before you start
+
+- You must be an owner, an admin or a fleet manager of the organization. See [Create an organization](create-an-organization.md).
+- The device must be registered to your own account, which is the account you are signed in to. Set it up first if it is not: [Set up your first device in the portal](set-up-a-device.md). A device a colleague registered stays on their account, so that colleague adds it.
+- The device must be active. A device with a transfer pending cannot be added.
+- A device can be in one fleet at a time.
+
+Adding a device lets the organization's owners and admins see it in the fleet list and assign it to a member. Read [What your organization can see](../../privacy/what-your-organization-can-see.md) before you add one.
+
+## Steps
+
+1. In the left menu, under **Account**, select **Organizations**, and choose the organization if you have more than one.
+2. Select the **Device fleet** tab. It says how many devices are in the fleet.
+3. Select **Add device**. The card **Add device to fleet** opens.
+4. Under **Select a device**, choose your device. The list shows each device's type, side and ID.
+5. Optional: type a note in **Notes**, such as a serial tag or storage location.
+6. Select **Add to fleet**. The button shows **Adding…**.
+
+If your device is not in the list, select **Don't see your device? Enter ID manually** and type the serial number or device ID in **Device ID**. **← Back to device picker** returns to the list.
+
+## Result
+
+The device appears in the fleet list with the badge **Available**. The tab counts it, for example **1 device in fleet**.
+
+## Hand a device to a member and take it back
+
+- Select **Assign** on a fleet device. Type the member's email or ID in **Assign to user (email or ID)** and select **Assign**. The person must be a member of the organization. The device then shows **Assigned**, with that person.
+- Select **Return** to make it **Available** again.
+- Select **Remove** to take it out of the fleet. Owners and admins can remove. A device that is assigned must be returned first.
+
+A device leaves the fleet by itself when its registration ends, for example when it is transferred to someone else, deregistered, or replaced when you register another insole of the same side.
+
+## If it does not work
+
+- **You can only add a device that is registered to your own account.** The device is registered to someone else, or not registered. Register it from your account, or ask its owner to add it.
+- **Device is already in this organization's fleet.** Nothing to do.
+- **Device is already in another organization's fleet.** Remove it from that fleet first.
+- **This device is not active (a transfer may be pending), so it cannot be added to a fleet.** Finish or cancel the transfer on the **Devices** page.
+- **No registered devices available.** Your account has no active device outside a fleet. Set one up, or enter an ID.
+- **This action requires role: OWNER or ADMIN or FLEET_MANAGER.** Your role in this organization is member. Ask the organization's owner about your role.
+
+## Related
+
+- [Set up your first device in the portal](set-up-a-device.md)
+- [Invite people to your organization](invite-people.md)
+- [What your organization can see](../../privacy/what-your-organization-can-see.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/portal/create-an-account.md
+Audience: wear, run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# Create a BrilliantWear account
+
+You create an account in the portal with an email address and a password of at least 10 characters, then open the verification link we email you before you can sign in. The portal is at https://portal.brilliantwear.com/.
+
+## Before you start
+
+- You need an email address you can open now. The verification link arrives there.
+- Pick a password of 10 characters or more. The portal does not accept a shorter one.
+- Use a computer or phone browser. Creating the account needs no Bluetooth. Connecting a device later does, and that step has its own page: [Set up your first device in the portal](set-up-a-device.md).
+
+## Steps
+
+1. Open https://portal.brilliantwear.com/ . You land on the sign-in page.
+2. Under the form, next to **No account?**, select **Create one**. The heading changes to **Create account**.
+3. Enter your address in **Email address**.
+4. Enter a password in **Password**. The hint under the field reads **Minimum 10 characters**.
+5. Enter the same password in **Confirm password**.
+6. Select **Create account**. By selecting it you agree to the Terms of Service and Privacy Policy that the line under the button links to. The portal has no separate checkbox.
+7. Read the message: **Account created. We emailed a verification link to** your address. The page returns to **Sign in**.
+8. Open your email. Find the message with the subject **Verify your Brilliant Wear account** and select **Verify my email**. The email says the link is valid for 24 hours.
+9. The portal opens on the sign-in page with the message **Email verified — sign in below.** Enter your email and password and select **Sign in**.
+
+## Result
+
+You are signed in and see **Today**, the first page of the portal. Until you make a first recording, **Today** shows a **Getting started** card. The × on the card closes it for good in that browser, and there is no way to bring it back.
+
+## If it does not work
+
+- **An account with this email already exists.** Sign in instead. If you do not know the password, see [Reset your password](reset-your-password.md).
+- **Passwords do not match.** Type the password again in **Confirm password**.
+- **No email after a few minutes.** Look in your spam folder. Then go to **Sign in**, enter your email and password, and select **Send the verification link again**. It appears after a sign-in attempt on an unverified address.
+- **The link says it is invalid or expired.** Enter your email on the sign-in page and select **Send the verification link again**.
+
+More causes are on [I cannot sign in](../../troubleshooting/cannot-sign-in.md).
+
+## Related
+
+- [Turn on two-step sign-in](turn-on-two-step-sign-in.md)
+- [Set up your first device in the portal](set-up-a-device.md)
+- [I cannot sign in](../../troubleshooting/cannot-sign-in.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/portal/create-an-organization.md
+Audience: run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# Create an organization
+
+Any signed-in user can create an organization from **Organizations** in the left menu with a name and a short address-style name called a slug, and becomes its owner at once. An organization holds your team, a device fleet, and app keys.
+
+## Before you start
+
+- Be signed in. See [Create a BrilliantWear account](create-an-account.md).
+- Decide the organization's name. It can be up to 200 characters.
+- Decide the slug. It must be 2 to 50 characters, lowercase letters, digits and hyphens only, and not used by another organization.
+- Every account already has a **Personal** workspace. It is only you and cannot take invitations, so you create a separate organization for a team.
+
+## Steps
+
+1. In the left menu, under **Account**, select **Organizations**.
+2. Select **New organization**. If you have no organization at all, the page offers **Create your first organization** instead.
+3. In the **Create organization** card, type the organization's name in **Name**.
+4. Type the slug in **Slug**. The field turns capitals into lowercase and spaces into hyphens as you type, for example `north-clinic`.
+5. Select **Create**. The button shows **Creating…**.
+
+## Result
+
+The page opens your new organization. Its name shows at the top with its slug under it, and you are its owner. The tabs **Members** and **Device fleet** are ready to use. The next steps are [Invite people to your organization](invite-people.md) and [Add devices to your organization's device fleet](add-devices-to-the-fleet.md).
+
+If you now have more than one organization, the page shows a row of buttons named after each. Select one to switch to it.
+
+## If it does not work
+
+- **Organization slug is already taken.** Another organization uses that slug. Choose a different one.
+- **Slug must be lowercase alphanumeric with hyphens.** Remove other characters from the slug. It also needs at least 2 characters.
+- **The form will not send.** **Name** and **Slug** are both required.
+
+## Related
+
+- [Invite people to your organization](invite-people.md)
+- [Add devices to your organization's device fleet](add-devices-to-the-fleet.md)
+- [What your organization can see](../../privacy/what-your-organization-can-see.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/portal/export-recordings.md
+Audience: wear, run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# Download your recordings
+
+The portal downloads a recording as a CSV file or a JSON file, as a single self-contained HTML viewer, or, for up to 20 recordings at once, as a zip of CSV or JSON files. Every download keeps the stored metric units, whatever your units setting says.
+
+## Before you start
+
+- Be signed in and have at least one recording. See [Make a recording](make-a-recording.md).
+- Downloads are the full sensor data. Treat the files as your own data: anyone you send one to can read it.
+
+## Steps: one recording
+
+1. In the left menu, under **Data**, select **Recordings**, then select the recording.
+2. Scroll to the **Export** card at the bottom of the page.
+3. Choose one of three buttons:
+   - **Download CSV** gives one row per sample. It opens in Excel, Pandas and R.
+   - **Download JSON** keeps the nested pressure-sensor arrays and the event payloads.
+   - **Share viewer (HTML)** builds one HTML file with the video and the synced sensor charts. It works offline, and you can send it to anyone. If the session's video is large, the page first asks whether to build it anyway, because the file then becomes large and slow to open or email.
+4. Wait while the button shows **Preparing…** or **Building…**. The file saves through your browser. A CSV or JSON file is named `recording-<recording-id>.csv` or `.json`.
+
+## Steps: part of one recording
+
+1. Open the recording and mark a time window as an annotation. See [View and annotate a recording](view-a-recording.md).
+2. In the **Annotations** list, select **Export CSV** or **Export JSON** on that annotation.
+3. The file holds only that time range and is named `recording-<recording-id>-range.csv` or `.json`.
+
+## Steps: several recordings
+
+1. Open **Recordings** in the left menu.
+2. Tick the box at the left of each recording you want. The line **selected** shows the count. The boxes are on your own recordings. Choose **Mine** under **Whose recordings** if you see a team's list.
+3. Select **Download zip (CSV)** or **Download zip (JSON)**.
+4. Your browser saves `recordings-bulk-csv.zip` or `recordings-bulk-json.zip`. Inside, each recording is its own file named `recording-<recording-id>.csv` or `.json`.
+5. Select **Clear** to remove the ticks.
+
+A single download covers at most 20 recordings. With more ticked, the download is refused with the message "Bulk export limited to 20 recordings per request". Download in batches of 20 or fewer.
+
+## Download your account data
+
+**Settings** has a **Download** button in **Privacy & data**, next to **Download my data**. It saves a JSON file named `brilliantwear-export-<date>.json` with your profile, devices, recording metadata and consents. It does not hold the sensor data of your recordings, so download those with the steps above. See [Export or delete your data](../../privacy/export-or-delete-your-data.md).
+
+## Result
+
+The file is in your browser's downloads folder. All values are metric, as stored. APIs return the same stored units.
+
+## If it does not work
+
+- **Download failed.** A red message names the reason, such as **Export failed: 404**. Try again. If it keeps failing, email info@brilliantwear.com with the recording's ID.
+- **A long recording is thinner on screen than in the file.** The charts and the share viewer show a thinned-out copy of a long recording. The CSV and JSON downloads include every sample.
+- **No checkbox on a recording.** Recordings a teammate filed to your team have no box. You can open each one and use its **Export** card.
+
+## Related
+
+- [View and annotate a recording](view-a-recording.md)
+- [Switch between metric and imperial units](switch-units-and-theme.md)
+- [Export or delete your data](../../privacy/export-or-delete-your-data.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/portal/install-an-app-from-the-app-store.md
+Audience: wear, run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# Install an app from the App store
+
+Open **App store** in the portal, find the app, and select **Launch** to open it on its own website, or **Install** to add it to your account. The portal has no button to remove an installed app. You take back an app's access on the **Access** page.
+
+## Before you start
+
+- Sign in to the portal at https://portal.brilliantwear.com/. See [Create a BrilliantWear account](create-an-account.md) if you have no account.
+- You need no organization and no device to look at the store.
+
+## Steps
+
+1. In the left menu, under **Apps**, select **App store**.
+2. Look at the cards. Each shows the app's name, one line about it, and a chip for each kind of device it works with.
+3. To narrow the list, type in **Search apps**, or choose a chip. Under **Category**, **All apps** shows everything. Under **Works with**, **All devices** shows everything.
+4. Select an app's name, or **Details**, to open its details. They show a longer description.
+5. Select the button on the card, or the one in the details:
+   - **Launch** opens the app in a new browser tab, on the app's own website. This is the button for **Steady**, **Burst** and **Data Lab**.
+   - **Install** adds the app to your account. The portal shows no message when you select it, and the button does not change.
+6. If the app asks to read your data, it sends you to a BrilliantWear page headed **Authorize app**. Read the permissions, then select **Approve** or **Deny**. What you see there is described in [What apps can see](../../privacy/what-apps-can-see.md).
+
+## Result
+
+An app you installed appears in **Your apps** on the **Today** page, with **Not opened yet** or the time you last opened it. **Today** shows the four most recent. Selecting a row opens the app in a new tab. Each app gets only the permissions you approve.
+
+## Take an app away
+
+- **To stop an app reading your data,** open **Access** in the left menu, find the app under **Apps**, and select **Revoke**. The steps are on [Control who can see your data](../../privacy/control-who-can-see-your-data.md).
+- **To remove the app from your list,** the portal has no button for it.
+
+## If it does not work
+
+- **No apps found.** The search or a filter matches nothing. The page says **Try a different search or clear a filter.** Clear the search box and choose **All apps** and **All devices**.
+- **You select Install and nothing seems to happen.** The portal shows no confirmation. Open **Today** and look in **Your apps**. If the app is not there, write to info@brilliantwear.com.
+- **The list does not load.** Reload the page.
+
+## Related
+
+- [What apps can see](../../privacy/what-apps-can-see.md)
+- [Control who can see your data](../../privacy/control-who-can-see-your-data.md)
+- [Create a BrilliantWear account](create-an-account.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/portal/invite-people.md
+Audience: run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# Invite people to your organization
+
+An organization owner or admin invites someone by email from the **Members** tab, and the person becomes a member only when they accept the invitation with that same email address within 14 days. They do not need an account yet.
+
+## Before you start
+
+- You must be an owner or an admin of the organization. Create one first if you have none: [Create an organization](create-an-organization.md).
+- Work in an organization you created for a team. Your **Personal** workspace is only you and cannot take invitations.
+- Know the exact email address the person will use to sign in. The invitation works only for that address.
+
+## Steps
+
+1. In the left menu, under **Account**, select **Organizations**.
+2. If you belong to more than one organization, select the one you want from the row of buttons at the top.
+3. Stay on the **Members** tab.
+4. Type the person's address in **Invite by email**.
+5. In **Role**, choose **Member** or **Admin**.
+6. Select **Invite**. The button shows **Inviting…**.
+
+## Result
+
+The page shows **Invitation sent to** the address. The person receives an email with the subject **Join** the organization's name **on Brilliant Wear**. It says who invited them and as what, and has an **Accept the invite** link that "works for 14 days". The person finishes in [Accept an invitation to an organization](accept-an-invitation.md).
+
+The **Members** table lists people who have accepted. A pending invitation does not appear in it until the person accepts, and then their row shows **Joined** with the date.
+
+## Send it again or change your mind
+
+- **To send a new link,** invite the same address again with the same role. The new link replaces the earlier one, and the earlier link stops working. This fixes a lost or expired email.
+- **To withdraw an invitation,** the portal has no button for it today. A link nobody uses stops working after 14 days. Once the person has joined, use **Remove**. Do not invite the address again to cancel: that sends a fresh working link.
+- **To remove a person who has joined,** select **Remove** at the end of their row in the **Members** table. The owner has no **Remove** button.
+
+## If it does not work
+
+- **User is already a member of this organization.** The address already accepted an invitation. Nothing to do.
+- **Make a team to invite people. A personal workspace is just you.** You are in your **Personal** workspace. Select a team organization at the top of the page, or create one. <!-- check:skip -->
+- **We couldn't send the invite email. Try again.** The email did not go out, and the invitation was withdrawn. Select **Invite** again.
+- **Invitations are refused after 30 in an hour.** Wait until the hour has passed and try again.
+- **This action requires role: OWNER or ADMIN.** Your role in this organization is not owner or admin. Ask an owner or an admin to invite the person.
+- **The person says the invitation does not work.** See [Invitation problems](../../troubleshooting/invitation-problems.md).
+
+## Related
+
+- [Accept an invitation to an organization](accept-an-invitation.md)
+- [Invitation problems](../../troubleshooting/invitation-problems.md)
+- [What your organization can see](../../privacy/what-your-organization-can-see.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/portal/join-or-leave-a-study.md
+Audience: wear, run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# Join or leave a study
+
+You join a study on the **Studies** page: open **Browse**, pick the organization that runs it, select **Enroll**, then **Confirm**. You leave it with **Withdraw** on **My enrollments**.
+
+## Before you start
+
+- You must belong to a team organization that runs a study. Studies belong to organizations, and your **Personal** workspace has none. If you have not joined one, see [Accept an invitation to an organization](accept-an-invitation.md).
+- A study appears for you only when it is public and its status is **RECRUITING** or **ACTIVE**. Only a study marked **RECRUITING** takes new people.
+- To contribute, you also need a recording. See [Make a recording](make-a-recording.md).
+
+## Steps
+
+1. In the left menu, under **Data**, select **Studies**.
+2. Select the **Browse** tab.
+3. In **Filter by organization**, choose the organization from **Select an organization…**.
+4. Read the study's card. It shows the title, its status, a description, and any rules: the sensors it needs, **Min.** seconds per session, **Max** participants, and **Closes** date.
+5. Select **Enroll** on the card.
+6. Read the line that appears: "By enrolling you consent to share recording data with" the study's title.
+7. Select **Confirm**. The button shows **Enrolling…**. Select **Cancel** to stop.
+
+To add a recording after you join:
+
+1. Select the **My enrollments** tab.
+2. On the study, select **Contribute Recording**. The button shows only while the study is **RECRUITING** or **ACTIVE**.
+3. In **Contribute a recording**, select **Contribute** next to a recording. Recordings that do not meet the study's rules are dimmed. A contributed recording shows **Contributed**.
+
+## Result
+
+The card on **Browse** shows **Enrolled**. The study is listed on **My enrollments** with **Enrolled** and the date.
+
+If you have no general access consent yet, **Confirm** also records one in your account for you. It covers reading and adding recordings. The screen does not show it.
+
+## Leave a study
+
+1. Open **Studies**, then **My enrollments**.
+2. Select **Withdraw** on the study.
+3. Your browser asks **Withdraw from this study?** Confirm.
+
+The study leaves the list. The portal has no pause: you are either enrolled or withdrawn. Nothing new goes to the study after you withdraw. After you withdraw, the study no longer sees your recordings. You can also use **Withdraw** under **Studies** on the **Access** page; the steps are in [Control who can see your data](../../privacy/control-who-can-see-your-data.md). You can enroll again later if the study is still **RECRUITING**.
+
+## If it does not work
+
+- **Join an organization to browse its studies.** You belong to no team organization. Ask an owner or admin to invite you.
+- **No open studies.** The chosen organization has no study that is recruiting and public.
+- **Study is not accepting enrollments.** The study is not **RECRUITING**. A study marked **ACTIVE** shows **Enroll**, but the server refuses it. You cannot join it.
+- **Study has reached its maximum number of participants.** The study is full.
+- **Study enrollment period has closed.** The end date has passed.
+- **Already enrolled in this study.** Nothing to do. Check **My enrollments**.
+- **No recordings yet.** In **Contribute a recording**, record a session first from the **Devices** page.
+
+## Related
+
+- [Control who can see your data](../../privacy/control-who-can-see-your-data.md)
+- [Accept an invitation to an organization](accept-an-invitation.md)
+- [Make a recording](make-a-recording.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/portal/make-a-recording.md
+Audience: wear, run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# Make a recording
+
+You record from the **Session Recording** card on the **Devices** page: connect each device over Bluetooth, select **Start Recording**, then **Stop Recording**. Keep the Chrome tab open until the recording says it is saved.
+
+## Before you start
+
+- Use Chrome or Edge on a computer, with Bluetooth switched on. The **Devices** page shows **Recording needs Chrome (Web Bluetooth)** if your browser cannot use Bluetooth.
+- Have at least one device registered. If you have none, follow [Set up your first device in the portal](set-up-a-device.md), which also makes a first recording.
+- Charge the devices and keep them close to the computer.
+
+## Steps
+
+1. In the left menu, under **Data**, select **Devices**.
+2. Connect each device you want to record. Select a device card under **Your devices** to open it, then select **Connect via Bluetooth** and choose the device in Chrome's list. The open card shows **Bluetooth** as **Connected** when it is done. Devices you paired before can come back all at once with **⟳ Reconnect all** on the **Session Recording** card.
+3. Check the **Session Recording** card. It says how many devices are connected, for example **2 devices connected**, and lists each one.
+4. If a device chip shows a **placement…** menu, choose where the device is worn, for example **left foot** or **right foot**. When the chosen preset uses per-placement rates, the card says to assign a placement to every device, and **Start Recording** stays off until every device has one.
+5. Optional: type a name in **Title (optional)**. You can rename the recording later.
+6. Optional: if you belong to a team organization, a **File to** menu appears. With **Only me**, the recording is not filed to a team. Apps and studies you have approved still get what you allowed. With a team chosen, that team's owners and admins can open it too. The card says which of the two applies under the menu.
+7. Select **Start Recording**, the button with a triangle before its label. The button shows **Starting…**, then the card shows the elapsed time and a frame count for each device.
+8. Do the activity.
+9. Select **Stop Recording**, the button with a square before its label. The button shows **Saving…**.
+
+## Result
+
+The button returns to **Start Recording** and **View Recording →** appears next to it. Select it to open the recording. The recording is also listed under **Recordings** in the left menu. After a stop, the card may show a capture-quality report for the devices. Read [View and annotate a recording](view-a-recording.md) for what to do next.
+
+## If it does not work
+
+- **You cannot select Start.** No device is connected, or a device still needs its placement. Connect a device, or choose a placement for each chip.
+- **No data from a device.** The card says **No data from** the device and that it is sending its sensor settings again. If it stays at 0 Hz, disconnect that device and connect it again. The recording keeps running.
+- **A recording is already running on the Devices page.** If the setup guide says so, stop it on the **Devices** page first.
+- **You closed the tab during a recording.** Data goes up every few seconds, so what had gone up is saved. Check **Recordings**.
+- **The recording does not appear.** See [Recording will not save](../../troubleshooting/recording-wont-save.md).
+- **The device is not in Chrome's list.** See [Device not found](../../troubleshooting/device-not-found.md).
+
+## Related
+
+- [Set up your first device in the portal](set-up-a-device.md)
+- [View and annotate a recording](view-a-recording.md)
+- [Download your recordings](export-recordings.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/portal/reset-your-password.md
+Audience: wear, run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# Reset your password
+
+If you can sign in, you change your password in **Settings** and the portal signs your other devices out. The portal sign-in page has no forgotten-password link today, so if you cannot sign in and do not know your password, email info@brilliantwear.com.
+
+## Before you start
+
+- To change your password yourself you must be signed in and know your current password.
+- Your new password must have at least 10 characters and must differ from the current one.
+
+## Steps
+
+1. In the left menu, under **Account**, select **Settings**.
+2. Find the card titled **Password**.
+3. Enter your current password in **Current**.
+4. Enter the new password in **New (min 10 chars)**.
+5. Enter it again in **Confirm new**.
+6. Select **Update password**. The button stays off until the new password has 10 characters or more and both new entries match.
+
+## Result
+
+The card shows **Password updated.** Every other browser or device signed in to your account is signed out, and you stay signed in on the one you used.
+
+## If you cannot sign in and do not know your password
+
+The sign-in page asks for a password only. It has no **Forgot password** link. Email info@brilliantwear.com from the address you registered with, and say that you need your password reset.
+
+## If it does not work
+
+- **Current password is incorrect.** Check the password you typed in **Current**.
+- **Too many password attempts; try again later.** You may try the current password 5 times in 15 minutes. Wait for the 15 minutes to pass.
+- **New password must differ from current password.** Pick a different new password.
+- **Passwords don't match.** Type the same new password in **New (min 10 chars)** and **Confirm new**.
+- **The account is locked after failed sign-ins.** The lock ends by itself. See [I cannot sign in](../../troubleshooting/cannot-sign-in.md#it-says-my-account-is-locked).
+
+## Related
+
+- [Turn on two-step sign-in](turn-on-two-step-sign-in.md)
+- [I cannot sign in](../../troubleshooting/cannot-sign-in.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/portal/set-up-a-device.md
+Audience: wear, run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# Set up your first device in the portal
+
+The **Set up a device** guide on the **Devices** page finds your insole or Brilliant Sense over Bluetooth, adds it to your account and saves a first recording, in a few short screens. You need Chrome or Edge, and you close the guide at any step without changing anything.
+
+## Before you start
+
+- Use Chrome or Edge on a computer. The portal's browser check also accepts Chrome and Edge on Android. It refuses Safari, Firefox and every browser on an iPhone or iPad, because they cannot use Web Bluetooth. Brave ships with Web Bluetooth switched off, so the check refuses it too. The page must be the https address https://portal.brilliantwear.com/.
+- Be signed in. If you have no account, see [Create a BrilliantWear account](create-an-account.md).
+- Switch Bluetooth on for your computer.
+- Charge the device. Insoles have no off switch and stay on until the battery runs out. If you are not sure an insole has charge, charge it first. For a Brilliant Sense that uses a foot sensor, plug the foot sensor in all the way, left or right. A loose plug is the usual reason a pad stays dark. For the devices themselves, see [Insole and Sense at a glance](../devices/insole-and-sense-at-a-glance.md).
+
+## Steps
+
+1. In the left menu, under **Data**, select **Devices**.
+2. Select **Set up a device**. A window titled **Set up a device** opens with a row of progress marks. The same window opens if you go to https://portal.brilliantwear.com/devices?setup=1 . **Skip for now** at the top right closes it at any step and leaves the page as it was.
+3. **Check your browser.** The window lists **Browser**, **Web Bluetooth** and **Bluetooth adapter**. When it says **This browser can connect your device.**, select **Continue**. If **Bluetooth adapter** says **Not available**, see [Bluetooth is not available](../../troubleshooting/bluetooth-unavailable.md). If it says **Can't tell**, carry on and make sure Bluetooth is switched on.
+4. **Get the device ready.** Under **What are you setting up?** choose **Sense with a foot sensor**, **Sense on its own** or **Insole**. Choosing **Sense on its own** leaves out the pad check and the left or right step. Select **My device is ready**.
+5. **Find your device.** Select **Scan via Bluetooth**. Chrome opens its own list of nearby devices. Choose yours and keep it close to the computer. The window shows three rows: **Pick your device in Chrome's list**, **Connect and read its details** and **Add it to your account**.
+6. **Check the details, then add it.** The window shows **Name it registers under**, **Type** and **Side**. Change the type or side only if one is wrong. Select **Add to my account**.
+7. If the window says **Registering this device would replace another.**, your account already holds a device of that kind. Choose **Keep the one I have**, **Replace it with this device** or **Change the details**. Registering an insole replaces any other insole of the same side on your account, and the old one leaves your account and any fleet it is in.
+8. When the window says **Registered to your account.**, select **Continue**.
+9. **Press the pads.** This step appears for an insole and for a Sense with a foot sensor. Press the pads with your thumb. A pad lights while you press it and keeps a ring once it has answered. When the window says **Enough pads answered.**, select **Continue**. To go on without the check, select **Skip this check**.
+10. **Left or right.** This step appears for a device with pads. If the window asks **Which foot is it?**, choose **Left foot** or **Right foot**, then select **Continue**. An insole reports its own side: the window says, for example, **This is the left insole.** and you only select **Continue**.
+11. **First recording.** Select **Start recording**. Move or press the device for about ten seconds. Select **Stop recording**. Keep the Chrome tab open and the computer awake until you press **Stop recording**, because data goes up every few seconds and a tab closed early loses what had not gone up.
+12. **All set.** The window lists what it checked. Select **View recording →** to open the recording, **Set up another device** to set up the other foot, or **Back to Devices** to close the window.
+
+## Result
+
+The window says **Your device is set up.** and shows ticks for **Connected**, **Pads answering** (or **Pad check skipped**), **Set as the left foot** or right foot, and **First recording saved**. Your device now appears under **Your devices** on the **Devices** page, and the recording appears under **Recordings**.
+
+## If it does not work
+
+- **This browser can't connect devices.** Open the portal in Chrome or Edge on a computer. The window offers **Open in Chrome** or **Copy link**. On an iPhone or iPad this is not possible, because no browser there can use Web Bluetooth. You can still sign in, open your recordings and download them.
+- **No device in Chrome's list.** See [Device not found](../../troubleshooting/device-not-found.md).
+- **The device connects but is not added to your account.** See [Device will not register](../../troubleshooting/device-wont-register.md). The guide may show a link to message someone about this. Write to info@brilliantwear.com instead and give the device's name.
+- **The pad check shows no pad answering.** Press harder with your thumb. If nothing lights, check that the insole has charge, or unplug a foot sensor and plug it back in, then select **Check again**.
+- **The recording did not save.** See [Recording will not save](../../troubleshooting/recording-wont-save.md).
+
+## Related
+
+- [Make a recording](make-a-recording.md)
+- [View and annotate a recording](view-a-recording.md)
+- [Add devices to your organization's device fleet](add-devices-to-the-fleet.md)
+- [Insole and Sense at a glance](../devices/insole-and-sense-at-a-glance.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/portal/switch-units-and-theme.md
+Audience: wear, run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# Switch between metric and imperial units
+
+You choose metric or imperial in **Settings**, on the **Display** card. The choice changes how the portal shows measurements to you, not what it stores: stored data, downloads and the API stay metric.
+
+## Before you start
+
+- Be signed in to the portal.
+- The choice is saved in the browser you are using, not on your account. On a new browser or a new computer you set it again. If you have never chosen, the portal picks imperial when the browser language is English with no country, or a US, Liberia or Myanmar setting, and metric otherwise.
+
+## Steps
+
+1. In the left menu, under **Account**, select **Settings**.
+2. On the **Display** card, find the row **Units**.
+3. Select **cm · m · kg** for metric, or **in · ft · lb** for imperial.
+
+## Result
+
+The portal changes at once, with no reload. Jump heights on **Today**, and on any other page that shows them, follow the setting: a jump of 25.4 cm (10.0 in) shows as 25.4 cm in metric mode and as 10.0 in in imperial mode, to one decimal place.
+
+## What the setting does not change
+
+- **Stored data.** Recordings and everything else the portal keeps are stored in metric units.
+- **Downloads.** CSV and JSON files from [Download your recordings](export-recordings.md) keep the stored units.
+- **The API.** It accepts and returns metric values only.
+- **Pressure values.** They are raw sensor values, not a unit of force or pressure, so neither setting converts them.
+
+## Switch the theme
+
+The same **Display** card has a **Theme** row with three choices:
+
+- **Device** follows your computer or phone and changes live when it changes between light and dark. The card shows which one applies right now.
+- **Light** always uses the light theme.
+- **Dark** always uses the dark theme.
+
+The theme is also saved per browser. The **Language** row on the same card sets the language of the portal on this device. Text that is not translated yet appears in English.
+
+## If it does not work
+
+- **The setting goes back to the old value on another computer.** It is saved per browser. Choose it again there.
+- **A number you expected to change did not.** Not every number in the portal is a length. Sensor values on a recording page and pressure values do not convert.
+- **The setting is lost after you clear browser data.** Choose it again.
+
+## Related
+
+- [Download your recordings](export-recordings.md)
+- [Create a BrilliantWear account](create-an-account.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/portal/turn-on-two-step-sign-in.md
+Audience: wear, run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# Turn on two-step sign-in
+
+Two-step sign-in adds a 6-digit code from an authenticator app to your password. You turn it on in **Settings**, and you must save the eight backup codes shown during setup, because they are your way in if you lose the app. It is off until you turn it on.
+
+## Before you start
+
+- Install an authenticator app on your phone that reads QR codes and makes 6-digit time-based codes (TOTP). Any such app works.
+- Be signed in to the portal.
+- Have somewhere safe ready for eight backup codes, such as a password manager.
+
+## Steps
+
+1. In the left menu, under **Account**, select **Settings**.
+2. Find the card titled **Two-factor authentication**. Its badge reads **Off**. Select **Enable 2FA**.
+3. Under **1. Scan with your authenticator app**, scan the QR code with your app. If you cannot scan, the line starting **Manual entry:** gives the setup address to type into the app.
+4. Under **2. Save your backup codes**, copy all eight codes and store them. Each code is 10 characters made of the digits 0 to 9 and the letters A to F. Each works once.
+5. Under **3. Enter the 6-digit code**, type the code your app now shows.
+6. Select **Verify & enable**.
+
+## Result
+
+The badge on the card changes to **Enabled**. From now on, signing in asks for a code after your password. To test it, sign out and sign in again:
+
+1. Enter your email and password and select **Sign in**.
+2. The page says **This account uses two-step sign-in.** A field named **Authentication code** appears.
+3. Type the 6-digit code from your app, or one backup code, and select **Sign in** again. Spaces and dashes in a code are ignored.
+
+## Change or turn off two-step sign-in
+
+The card shows a **TOTP code** field once two-step sign-in is on. Type the current 6-digit code from your authenticator app there, then choose:
+
+- **Regenerate backup codes** to get eight new codes. The page shows them under **New backup codes (old ones are void):**. Save them before you leave.
+- **Disable 2FA** to turn it off.
+
+Both buttons take a code from the app. The field accepts 6 digits only, so a backup code does not work here.
+
+## If it does not work
+
+- **Invalid TOTP code** during setup. Check your phone's clock is set automatically. Codes change every 30 seconds, and the portal accepts the code from one step before or after. Try the next code.
+- **This code was just used. Wait for the next one and try again.** A code works once. Wait for the app to show a new one. <!-- check:skip -->
+- **Too many wrong codes. Please try again in a few minutes.** After 5 wrong codes in 15 minutes the portal stops accepting codes until the 15 minutes are over.
+- **You closed the page before step 6.** Two-step sign-in is not on until you select **Verify & enable**. Select **Enable 2FA** again to start over. Starting over replaces the earlier QR code and backup codes.
+- **You lost your authenticator app.** See [I cannot sign in](../../troubleshooting/cannot-sign-in.md#i-lost-my-authenticator-app).
+
+## Related
+
+- [Create a BrilliantWear account](create-an-account.md)
+- [Reset your password](reset-your-password.md)
+- [I cannot sign in](../../troubleshooting/cannot-sign-in.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/portal/view-a-recording.md
+Audience: wear, run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# View and annotate a recording
+
+You open a recording from **Recordings** in the left menu. Its page shows when it was made, charts of the sensor values, and a **Pressure map**, and you can mark time windows with labels called annotations.
+
+## Before you start
+
+- Make a recording first: [Make a recording](make-a-recording.md).
+- Be signed in. A recording shows to you if you made it. It also shows to the owners and admins of a team it was filed to.
+
+## Steps
+
+1. In the left menu, under **Data**, select **Recordings**. The list shows each recording's name, date, length and devices. A recording that is still going says **in progress**.
+2. Select a recording. The page opens with its name at the top and a row showing **Started**, **Ended**, **Duration** and **Devices**.
+3. To rename it, select the pencil button next to the name, type a new name and press Enter. The field is called **Recording name**.
+4. Read **Sensor samples**. It counts the samples of three kinds: **Scalar (acc / gyro / mag / …)**, **Pressure (CoP)** and **Events**. CoP means center of pressure. Pressure values are raw sensor values, not kPa or newtons.
+5. Look at the charts. The line under them reads "samples · drag to zoom · click to seek video · shift+drag to annotate · double-click to reset". Drag across a chart to zoom in. Double-click to reset the zoom.
+6. Look at **Pressure map**. Click or drag on a chart to move the playhead, and the pads on the map change with it. The dot marks the center of pressure.
+7. To annotate, hold Shift and drag across the time window on a chart. A **New annotation** box appears with the start and end of your window.
+8. Type a name in **Label (e.g. stance phase, gait initiation)** and select **Save**. Select **Cancel** to drop it.
+
+## Result
+
+The window you marked is listed under **Annotations** with its label and time range. For each annotation you can select **Export CSV** or **Export JSON** to download only that time range, or **Remove** to delete the annotation.
+
+## Walking annotations from steps
+
+When you have no annotations, the page offers **Auto-annotate walking from steps**. Later the button reads **Auto from steps**. It builds walking windows from the step events in the recording. If it finds none, the page reports how many step events and skipped clusters it saw, for example "No usable walking windows found (3 step events, 1 skipped cluster)."
+
+## Who can open it
+
+Under the name, **Filed to** shows who can open the recording. **Only me** keeps the recording off your teams. Apps and studies you have approved still get what you allowed. If you belong to a team organization, you can choose that team there, and its owners and admins can then open the recording. You can choose **Only me** again to take it off the team. When you open a recording that a teammate filed to your team, the page shows **Recorded by** the person and the team, and you cannot rename it, annotate it or change who can open it. See [Control who can see your data](../../privacy/control-who-can-see-your-data.md) and [What your organization can see](../../privacy/what-your-organization-can-see.md).
+
+## If it does not work
+
+- **This recording could not load.** Reload the page. If it keeps failing, email info@brilliantwear.com with the recording's ID, which is the small code under its name.
+- **The charts look thinner than the recording.** For a long recording, the charts show a thinned-out copy so the page stays quick. The CSV and JSON downloads keep every sample. See [Download your recordings](export-recordings.md).
+- **You cannot annotate.** Recordings opened from a team you do not own are read only.
+- **A recording is missing.** See [Recording will not save](../../troubleshooting/recording-wont-save.md).
+
+## Related
+
+- [Make a recording](make-a-recording.md)
+- [Download your recordings](export-recordings.md)
+- [Control who can see your data](../../privacy/control-who-can-see-your-data.md)
+- [What your organization can see](../../privacy/what-your-organization-can-see.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/privacy/control-who-can-see-your-data.md
+Audience: wear | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# Control who can see your data
+
+Open **Access** in the portal to see the apps, people and studies it lists, and to take any of them away with one button. Removing access takes effect immediately. **Access** is not the only privacy control. The **Privacy & data** card in **Settings** has its own switches, and each one has a note that says what it does.
+
+## Before you start
+
+- Sign in to the portal at portal.brilliantwear.com. The Access page is for signed-in people only; an app cannot read it.
+- You need no special role. The page shows your own data and nothing else.
+
+## Steps
+
+1. In the left menu, under **Data**, select **Access**. The page is headed **Who sees your data**.
+2. Read the sentence under the heading. It counts who can see your data, for example "1 app and 1 study can see your data," or says "Only you can see your data." The same line says whether anyone else looked in the last 30 days.
+3. Under **Who can see your data**, find the group you want. A group appears only if it has something in it:
+   - **People**: people in your Steady care circle, with their role and what they can see. A person you invited who has not accepted yet shows as "Invite not accepted yet".
+   - **Apps**: apps that hold an access consent from you, with the date you allowed them and the permissions they hold. The badge says **BrilliantWear** for BrilliantWear's own apps and **Third party** for the rest.
+   - **Studies**: studies you are enrolled in, with the organization that runs them.
+4. Select the button on the row:
+   - For a person: **Remove**. For an invite nobody has accepted: **Cancel invite**.
+   - For an app: **Revoke**.
+   - For a study: **Withdraw**.
+5. Read the box that opens. Select **Keep access** to stop, or confirm with the same word as the button (**Remove**, **Cancel invite**, **Revoke** or **Withdraw**).
+
+To check who has looked, scroll to **Who looked**. Choose **7d**, **30d** or **90d**. Each day lists who viewed or changed your data and how many times, for example "viewed recordings twice". When your own BrilliantWear apps have read or saved data for you, a switch named **Include your own BrilliantWear apps** appears. It is off by default, so the list shows only people, BrilliantWear staff and outside apps until you turn it on. The list does not include your own sign-ins or the times you looked at your data yourself.
+
+## Result
+
+What each button does, in the words the box shows:
+
+| Button | What happens |
+|---|---|
+| **Remove** | The person stops seeing your Steady data right away. You can invite them again later. |
+| **Cancel invite** | The invite code stops working, so nobody can join your circle with it. |
+| **Revoke** | The app stops reading your data right away. What it already received stays with it. For a BrilliantWear app, it asks again the next time you open it. |
+| **Withdraw** | Nothing new goes to the study. Recordings you already contributed to it stay with it. |
+
+The row disappears from the list. If nothing is left, the page says **Only you** and "Nobody else can see your data."
+
+## If it does not work
+
+- **The list or the history does not load.** The page shows an error with a retry button. Select it. If it keeps failing, write to info@brilliantwear.com.
+- **A box shows "That did not work. Try again."** The change was not made. Try the same button again.
+- **An app you used is not in the list.** The list shows apps that hold an active consent from you that has not expired. An app that does not appear holds no such consent. The consent screen is where you first see what an app asks for; see [What apps can see](what-apps-can-see.md).
+- **Someone you do not recognize in Who looked.** A person who is in no circle of yours shows with a partly hidden email address. A person who opens a recording you filed to a team shows here. See [What your organization can see](what-your-organization-can-see.md).
+
+## Related
+
+- [What apps can see](what-apps-can-see.md)
+- [What your organization can see](what-your-organization-can-see.md)
+- [Export or delete your data](export-or-delete-your-data.md)
+- [Accept an invitation](../guides/portal/accept-an-invitation.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/privacy/export-or-delete-your-data.md
+Audience: wear | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# Export or delete your data
+
+In the portal, open **Settings** and find the card **Privacy & data**. **Download** saves a JSON file of your account data to your computer at once. **Request deletion** starts an account deletion that only goes ahead after you confirm by email, and it runs 24 hours after you confirm. You can cancel until then.
+
+## Before you start
+
+- Sign in to the portal at portal.brilliantwear.com. In the left menu, under **Account**, select **Settings**, then scroll to **Privacy & data**.
+- For deletion, you need access to the email inbox of the account. The confirmation link goes there.
+- A download holds your account data and recording details, not the sensor values. For those, see [Export recordings](../guides/portal/export-recordings.md).
+
+## Steps
+
+### Download your data
+
+1. In **Privacy & data**, find **Download my data**. Its note reads "JSON export: profile, devices, recording metadata, consents."
+2. Select **Download**. The button shows **Preparing…**, then your browser saves a file named `brilliantwear-export-` followed by today's date, for example `brilliantwear-export-2026-12-14.json`. Nothing is emailed.
+
+The file contains your profile (email address, whether it is verified, plan, whether two-step sign-in is on, your CCPA setting, language, storage used, the date you joined), the organizations you belong to and your role, your devices, one entry for each recording with its title, start, end and length, your consents, your study enrolments, your sign-in identities, and a section for each BrilliantWear app you use. Sensor values are not in the file, because they can be very large.
+
+### Ask for your account to be deleted
+
+1. In **Privacy & data**, find **Delete my account** and select **Request deletion**.
+2. Your browser asks: "Request account deletion? We will email you a link to confirm. Nothing is deleted until you confirm, and after you confirm your account is deleted 24 hours later. You can cancel until then." Select OK.
+3. Open the email "Confirm your Brilliant Wear account deletion", sent to the address on your account. Open its link within 24 hours.
+4. On the page "Confirm that you want your account deleted", select **Confirm deletion**. The page changes to **Deletion confirmed**.
+5. Open the second email, "Your Brilliant Wear account will be deleted". It gives the exact time of deletion in UTC and a link to cancel.
+6. Wait. The deletion starts 24 hours after step 4. The system checks for due deletions every 10 minutes. When it finishes, you get a third email, "Your Brilliant Wear account has been deleted".
+
+### Cancel a deletion request
+
+- In **Privacy & data**, select **Cancel deletion**. It shows while a request is open. Cancelling works until 24 hours after you confirmed.
+- Or open the cancel link in either of the first two emails, and select **Cancel deletion** on the page.
+
+The page then says **Deletion cancelled**: "Your account stays as it is."
+
+## Result
+
+**After a download:** you hold a file with your account data. Your account and recordings are unchanged.
+
+**After a confirmed deletion runs:**
+
+- Your recordings are deleted, with their sensor data, videos and files.
+- Your devices are released, so another person can register them.
+- Every sign-in of yours on a session or an app stops working as the deletion starts.
+- You leave the organizations you belong to. If you were the only owner of a team, ownership passes to another member of it.
+
+Once the deletion has run, it cannot be undone.
+
+While you wait, **Delete my account** shows one of two notes: "Check your email for a link to confirm the deletion. Nothing is deleted until you do. The link works until" a date and time, or "Your account and its data will be deleted on" a date and time, "You can cancel until then."
+
+## If it does not work
+
+- **No confirmation email.** Check your spam folder. Select **Request deletion** again: a second request before you confirm replaces the first link. The portal accepts up to 5 requests per hour. If it says "We couldn't send the confirmation email", try again in a few minutes.
+- **"This link has expired."** The confirm link works for 24 hours. Sign in and request again from **Settings**.
+- **"The deletion is already starting and can no longer be cancelled."** The 24 hours have passed. The deletion cannot be stopped.
+- **"This link isn't valid. It may have been used already."** Each link works once. Start again from **Settings** if you still want it.
+- **"This account has no email address to confirm a deletion by."** An account made with a phone number and no email address cannot confirm by email. The portal asks you to contact privacy@brilliantwear.com.
+- **The download does nothing.** Check that your browser allows downloads from the portal, then select **Download** again.
+
+## Related
+
+- [Export recordings](../guides/portal/export-recordings.md)
+- [Control who can see your data](control-who-can-see-your-data.md)
+- [What the devices measure](what-the-devices-measure.md)
+- [Create an account](../guides/portal/create-an-account.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/privacy/what-apps-can-see.md
+Audience: wear, ai | Product: platform | Last verified: 2026-12-14 portal@4161fd39
+
+# What apps can see
+
+An app built by another developer that asks to sign you in with BrilliantWear gets only the permissions listed on its consent screen, and nothing before you select **Approve**. You can take that access back at any time on the Access page.
+
+## How it works
+
+When an app asks to sign you in, it sends you to a BrilliantWear page, not a page of its own. You see:
+
+- The heading **Authorize app**, then the app's name and "by" the organization that registered it.
+- The sentence "wants to access your BrilliantWear account", with your email address.
+- One line for each permission the app asked for, each with a check mark.
+- A note that says where you will be returned, and "You can revoke access at any time."
+- Two buttons, **Deny** and **Approve**.
+
+**Deny** sends you back to the app with an "access denied" answer, and nothing is shared. **Approve** gives the app a sign-in limited to the permissions on the screen.
+
+The page refuses to continue, and shares nothing, if the app is not registered or has been switched off, or if the return address in the link is not one the app registered.
+
+BrilliantWear's own apps use a shorter screen. It shows the app's name, **Continue as** and your email address, and a **Cancel** button, with no permission list. What those apps hold still shows on the Access page, marked **BrilliantWear**.
+
+### The permission lines
+
+These are the lines the consent screen can show for the apps that are open to everyone. The first column is the exact sentence on the screen. The second is the permission name the app's developer asks for.
+
+| Sentence on the screen | Permission name | What the app can do |
+|---|---|---|
+| Read your recordings and sensor data | `RECORDINGS_READ` | Open your recordings and their sensor values. |
+| Create recordings and upload sensor data as you | `RECORDINGS_WRITE` | Add recordings to your account. |
+| Stream live sensor data | `RECORDINGS_STREAM` | Receive sensor values as they arrive. |
+| Read your studies | `STUDIES_READ` | See the studies you are in. |
+| Create and change studies | `STUDIES_WRITE` | Make and edit studies. |
+| See your registered devices | `DEVICES_READ` | See the devices on your account. |
+| Read your basic profile | `PROFILE_READ` | See your email address, whether it is verified, and your plan. |
+| Manage webhooks | `WEBHOOKS_WRITE` | Set up webhooks (messages the platform sends to the app's server). |
+| Read your Steady data and care circle | `CARE_READ` | Read your Steady data and the people in your Steady circle. |
+| Save Steady measurements and manage your care circle | `CARE_WRITE` | Save Steady measurements and change your Steady circle. |
+| Read your Burst results, rankings and crews | `PERFORMANCE_READ` | Read your Burst results, rankings and crews. |
+| Save Burst results and manage your crews and challenges | `PERFORMANCE_WRITE` | Save Burst results and change your crews and challenges. |
+| Run Data Lab sessions as a study operator (participants, protocols, datasets) | `DATALAB` | Run Data Lab sessions for the participants and protocols you operate. |
+| Raise alerts that can send you a notification | `EVENTS_WRITE` | Create alerts for you. |
+
+An app can ask for a subset of these lines. The consent screen shows only what that app asked for. The platform also has permission lines for apps that are not open to everyone. They are not listed here.
+
+## What it means for you
+
+- **An app gets only what you approve.** A request that needs a permission the app does not hold is refused.
+- **Your profile stays small unless you allow more.** Any app you sign in to learns your account ID. Without **Read your basic profile**, that is all it learns about you. With it, the app also learns your email address, whether it is verified, and your plan.
+- **Reading your recordings needs your consent.** The platform refuses a request to read one of your recordings unless you hold a live access consent for that app.
+- **You take access back with one action.** On the Access page, select **Revoke** next to the app. The app stops reading your data right away, and its sign-ins end. See [Control who can see your data](control-who-can-see-your-data.md).
+- **Your data stays yours.** You can download it or ask for your account to be deleted at any time. See [Export or delete your data](export-or-delete-your-data.md).
+- For how BrilliantWear itself handles personal information, read the privacy policy at https://brilliantwear.com/pages/privacy-policy.
+
+## Limits
+
+- **What an app already received stays with it.** Revoking stops new reads. It cannot take back data the app has already copied. The Access page says this when you confirm a revoke.
+- **Only a signed-in person can approve.** An app cannot approve a request for itself or on your behalf.
+- **First-party apps do not show the list.** For BrilliantWear's own apps, check what they hold on the Access page.
+
+## Related
+
+- [Control who can see your data](control-who-can-see-your-data.md)
+- [Export or delete your data](export-or-delete-your-data.md)
+- [What your organization can see](what-your-organization-can-see.md)
+- [What the devices measure](what-the-devices-measure.md)
+- [Create an account](../guides/portal/create-an-account.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/privacy/what-the-devices-measure.md
+Audience: wear, ai | Product: platform | Last verified: 2026-12-14 portal@4161fd39
+
+# What the devices measure
+
+The insoles measure how hard you press on the ground and how your foot moves. They have no camera and no microphone. A recording keeps those pressure and motion values with the time, and the BrilliantWear cloud holds a recording only if an app you use sends it there.
+
+## How it works
+
+### What the insoles sense
+
+Each Brilliant Sole insole has three kinds of parts, as the product page lists them:
+
+- **Pressure points** under the sole. Each point reports how hard it is pressed. The values are raw sensor values, not kilopascals or newtons.
+- **A motion sensor** with an accelerometer, a gyroscope and a magnetometer. It gives acceleration, rotation, orientation, gravity and step detection.
+- **Haptic motors** that buzz. These are output: your app can make them vibrate. They do not record anything.
+
+The product page lists no camera and no microphone for the insoles. The insole streams over Bluetooth at up to 200 Hz. A device does not always deliver exactly the rate you ask for.
+
+### What Brilliant Sense senses
+
+Brilliant Sense is a small module you wear on a wrist, ankle, leg or shoe. It measures motion in 9 axes, with orientation, gravity and step detection. An optional foot sensor adds pressure points under the foot. It has one haptic motor. It streams over Bluetooth at up to 200 Hz. For both kinds of device, see [Insoles and Sense at a glance](../guides/devices/insole-and-sense-at-a-glance.md).
+
+### What reaches BrilliantWear
+
+With the BrilliantWear SDK, a device connects straight to your app. In a browser, that is over Web Bluetooth. Nothing goes to the BrilliantWear cloud unless you record or share through it.
+
+### What a recording stores
+
+When an app records for you in the portal, BrilliantWear stores:
+
+- **Details.** A title, start time, end time and length. The sensors used and the rate for each. For each device: its ID, its type, its side, and where it sits on the body, such as "left foot". The name of the recording app, and the platform, app version and device model it ran on.
+- **Samples.** Each sample is a time, the device, the sensor and its values: pressure points, and motion values such as acceleration, rotation rate, orientation and steps.
+- **What you add.** Notes you attach to a recording, and video if you record the webcam (see below).
+
+Account details such as your email address belong to your account, not to each recording.
+
+### The webcam in the portal
+
+The portal's recorder can also record your webcam next to the sensors. The camera stays off until you turn it on:
+
+1. On the **Devices** page, the recorder shows a box named **Record webcam**. It is unticked, and it shows **Off**.
+2. When you tick it, your browser asks you for camera permission. If you refuse, the box unticks and nothing is recorded.
+3. After you allow it, the recorder shows the live picture: "Live preview · frame the shot, then Start Recording". Nothing is saved until you start the recording.
+4. Unticking the box turns the camera off.
+
+The camera and the microphone stay off unless you turn them on. The browser asks your permission before the camera opens. If your plan does not include the webcam, the box is greyed out and the camera never opens.
+
+A saved video appears on the recording's page under **Video tracks**, with **Download** and **Delete**. If you filed the recording to a team, the team's owners and admins can see the video too. See [What your organization can see](what-your-organization-can-see.md).
+
+## What it means for you
+
+- Wearing the insoles gives an app pressure and movement values. It gets no pictures and no sound from them.
+- Your app reads only what you allow. See [What apps can see](what-apps-can-see.md).
+- You can download your recording details, or delete your recordings, at any time. See [Export or delete your data](export-or-delete-your-data.md).
+
+## Limits
+
+- This page is about the insoles and Sense as listed on the product pages and in the SDK. It does not describe any other device.
+- Pressure values need a reference, such as a force plate, before you can read them as force.
+- A recording keeps what the app sent. If your app records a long session, it keeps all of it until you delete it.
+- BrilliantWear devices are for wellness and research use. They are not medical devices.
+
+## Related
+
+- [Insoles and Sense at a glance](../guides/devices/insole-and-sense-at-a-glance.md)
+- [What apps can see](what-apps-can-see.md)
+- [Export or delete your data](export-or-delete-your-data.md)
+- [What your organization can see](what-your-organization-can-see.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/privacy/what-your-organization-can-see.md
+Audience: wear, run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# What your organization can see
+
+Joining a clinic, team or workplace organization does not open your recordings to it. A recording is yours until you file it to a team. Only that team's owners and admins can then open it, and each time one does, it shows on your Access page.
+
+## How it works
+
+An organization is a group of accounts. You join one when you accept its invitation. The invite is a link sent to your email address, and it works for 14 days. See [Accept an invitation](../guides/portal/accept-an-invitation.md). Your own personal workspace is separate and is only you.
+
+Each person in an organization has a role. The ones that decide what someone can see of your data are:
+
+| Role | What it can see |
+|---|---|
+| **Owner**, **Admin** | The member list with email addresses, roles and join dates. The device fleet. Recordings you file to the team. Studies the organization runs. |
+| **Member** | The member list with email addresses. Only their own recordings. |
+| **Fleet manager** | The device fleet, and can assign devices to members. |
+| **Clinician** | The studies the organization runs, and the recordings people contribute to them. |
+
+The organization's **Enterprise admin** role also reads studies. Other roles hold no extra view of your recordings that this page can state.
+
+### Your recordings
+
+- **Default: only you.** When you record in the portal, the selector **File to** shows **Only me**. Choose a team name to file the recording to that team. The portal remembers the team you chose last time on that browser, so check the selector before you record.
+- **After you file it.** The owners and admins of that team can open the recording, its sensor values, the preview, the CSV and JSON export, the notes, and any video. They see it under **Recordings**, in a view named after the team ("<name> team"), marked as recorded by you. They cannot rename, annotate, delete, upload, or bulk export it. Members of the team who are not owners or admins cannot open it.
+- **You can take it back.** On the recording's page, set **Filed to** back to **Only me**. The team loses access at once.
+- **It ends when either of you leaves.** If you leave the team, or the person looking is removed, access ends. The recording stays in your account.
+- **It shows to you.** Each time a team owner or admin opens a recording you filed, the Access page records it under **Who looked**, with their email address partly hidden. See [Control who can see your data](control-who-can-see-your-data.md).
+- Recordings made in a Data Lab session are not team recordings. They follow the Data Lab operator's rules.
+
+### Devices
+
+Owners, admins and fleet managers can add devices to the organization's **Device fleet**, assign a device to a member, and take it back. They see the device record and who it is assigned to, by email address, while that person is a member. Only the person who owns a device can add it to a fleet; an owner, admin or fleet manager cannot add yours for you. The fleet list is a list of devices; it does not hold recordings. A device leaves the fleet when its owner releases or transfers it, or deletes their account.
+
+### Studies
+
+Enrolling in a study does not hand the study your recordings. You choose which recordings to contribute. The people who run the study (owners, admins, enterprise admins and clinicians of the organization that runs it) can read the recordings contributed to it. On the Access page, **Withdraw** ends your enrolment; the screen says "Nothing new goes to the study. Recordings you already contributed stay with it." The list a study team sees includes a contribution only while you are still enrolled and your consent is still active.
+
+## What it means for you
+
+- If you are a **wearer**, your organization sees a recording only if you file it to the team, and you can check this any time on **Access** and on each recording's page.
+- If you **run** an organization, you see the member list, the device fleet, studies, and the recordings members file to your team, if you are an owner or admin. You do not see recordings members keep as **Only me**.
+- If you are an **owner** and your account is deleted, ownership passes to another member of the team. A team nobody else joined is closed.
+- Removing a member (owners and admins can) ends their team access and unassigns devices assigned to them. Their recordings stay in their own account.
+
+## Limits
+
+- This page covers what the organization and recording code define. It does not state what a role other than the ones in the table can see.
+- A team's owners and admins read a filed recording as you recorded it. It is not anonymized.
+
+## Related
+
+- [Control who can see your data](control-who-can-see-your-data.md)
+- [What apps can see](what-apps-can-see.md)
+- [Export or delete your data](export-or-delete-your-data.md)
+- [Accept an invitation](../guides/portal/accept-an-invitation.md)
+
+---
+
 Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/developers/ai-agents.md
 Audience: ai, build | Product: platform | Last verified: 2026-12-14 brilliantwear-kb@kb-dev-1214 cloud_app@4161fd39
 
@@ -583,6 +2348,7 @@ The device SDK and the cloud ingest page state different units for acceleration.
 | `gyroscope` | Degrees per second | Degrees per second |
 | `magnetometer` | Device scale, not labelled by the SDK | µT |
 | Rotation quaternions | Unitless | Unitless |
+| `pressure` | Raw pad values and uncalibrated scaled values, 8 pads on an insole. No unit | The API checks no unit. The developer MCP server's sensor list labels pressure as newtons and an insole as 16 cells, which does not match the SDK. Treat pressure as uncalibrated |
 
 To upload SDK acceleration, multiply by 9.80665 first, after you check on your own device that the vector length at rest is about 1. Record what you send in `sensorConfig.units`. Which unit is the right one for each path has not been settled between the SDK and the cloud catalogue, so treat the table as what each side states today.
 
@@ -3161,6 +4927,837 @@ Core errors read `{ "error": "<CODE>", "message": "<text>" }`.
 - [Data grants](data-grants.md)
 - [Partner API quickstart](partner-api-quickstart.md)
 - [Authentication](../developers/authentication.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/reference/guides-index.md
+Audience: build, ai | Product: platform | Last verified: 2026-12-14 portal@4161fd39
+
+# Guide index for apps and AI agents
+
+`docs/reference/guides.json` is a machine-readable map from each BrilliantWear feature to the page that explains it, the place in the product where a person meets it, and the kind of reader who needs it. An app, an assistant or a script can read it to find the right page for a feature without searching.
+
+## File layout
+
+The file is JSON, version `brilliantwear-guides/1`. It has these top-level keys:
+
+| Key | Holds |
+|---|---|
+| `schema` | The format version, `brilliantwear-guides/1`. |
+| `generated` | The date the file was built, as `YYYY-MM-DD`. |
+| `about` | One sentence on what the file is for. |
+| `kb` | `repo`, `blob_base` and `raw_base`. Add an article path to `blob_base` to get the page on GitHub. Add it to `raw_base` to get the Markdown. |
+| `groups` | The three kinds of reader: `wear`, `run`, `build`, each with a short description. |
+| `features` | One entry per feature. |
+
+## A feature entry
+
+| Field | Meaning |
+|---|---|
+| `id` | A stable identifier, such as `portal.devices.setup`. The first part names the place: `portal`, `devices`, `privacy` or `app.<name>`. |
+| `name` | What the feature is called. |
+| `surface` | Where it lives: `portal`, `device`, or `app:<name>` for a BrilliantWear web app. |
+| `article` | The path of the main page, relative to the repository root. |
+| `also` | Other pages worth showing next to it, such as a troubleshooting page. Optional. |
+| `appears_in` | The places a person meets the feature. Each has `surface` (`portal`, `site`, `email` or `app:<name>`), `route`, `element` and `kind`. |
+| `keywords` | Words a person might use to ask about the feature. |
+| `groups` | Which kinds of reader need it: `wear`, `run`, `build`. |
+
+## Use it
+
+1. Find the feature by `id`, or search `name` and `keywords`.
+2. Read the page at `raw_base` plus `article`.
+3. Show or link the page where the person is. The `appears_in` list says which screen that is.
+
+An app can show a help link beside a control by looking up the feature for that control and linking its `article`.
+
+## Limits
+
+- It lists only features a customer can use today, and only features that have a page. A feature missing from the file has no page yet or is not available.
+- `route` values are portal paths as of the date in `last_verified`. A screen can move before this file is rebuilt.
+- The file maps features to pages. It does not hold the page text or the person's progress.
+
+## Errors
+
+- **A page path in `article` does not exist.** The file is out of date. Report it in Discussions, in Q&A, with the feature `id`.
+
+## Related
+
+- [Start if you wear BrilliantWear](../start/start-as-a-wearer.md)
+- [Start if you run BrilliantWear for other people](../start/start-as-an-operator.md)
+- [Start if you build on BrilliantWear](../start/start-as-a-builder.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/troubleshooting/app-wont-connect-to-my-insoles.md
+Audience: wear | Product: apps | Last verified: 2026-12-14 steady@a842487 burst@c7a1819 datalab@3c31b80
+
+# My app does not connect to my insoles
+
+Steady, Burst and Data Lab connect to insoles through Web Bluetooth in your browser. Use Chrome (or Edge) on a computer, put both insoles in your shoes, and select **Find insoles**. Pick one insole per press, so press it twice.
+
+## There is no Find insoles button
+
+**Cause** The app shows its button only when the browser offers Web Bluetooth, and not while both insoles are already connected. Safari and Firefox do not offer it. Burst's own text says: "This browser can't connect to insoles. Use Chrome on a computer, or try the demo." Data Lab says: "No Web Bluetooth in this browser. Use desktop Chrome or Edge on macOS / Windows / ChromeOS (not Safari or Firefox)."
+
+**Fix** Open the app in Chrome or Edge on a computer. For why a browser cannot use Bluetooth and what to check, see [The browser cannot use Bluetooth](bluetooth-unavailable.md). To look around without insoles, use **Explore with sample data** in Steady or **Try the demo (no insoles)** in Burst.
+
+## Burst stays on "Waiting for both insoles…"
+
+**Cause** Burst needs both insoles before it goes on. It brings back insoles that this browser has used before. Otherwise you add them yourself, and the browser's list adds one device per pick.
+
+**Fix** Select **Find insoles**, choose one insole and confirm, then select **Find insoles** again and choose the other. Burst's own line says to tap **Find insoles** if they do not show up by themselves. Insoles have no power switch, so there is nothing to turn on: a charged insole is already on. When both are in, the screen reads **Insoles live**.
+
+## Steady says "One insole connected"
+
+**Cause** Steady connects the insoles one at a time. The card says "The other one is not connected yet."
+
+**Fix** Select **Find insoles** again and pick the second insole. The card then shows each insole's side (**L** or **R**) and battery.
+
+## Steady says "Insoles not connected" or "Connected, waiting for data"
+
+**Cause** **Insoles not connected** means no insole is connected. **Connected, waiting for data** means the insoles are connected but Steady has not received readings yet. Its card reads "Waiting for them to be worn".
+
+**Fix** Put the insoles in your shoes and wear them. Select the dot at the top right of **Today** to open **Your insoles** and see the state. It reads **Streaming** when readings arrive.
+
+## The browser's list shows no insoles
+
+**Cause** The insoles are out of range, the battery is empty, or another app or page already holds the connection. Data Lab says a device talks to one host at a time.
+
+**Fix** Charge the insoles, move close, and close any other page or app that connects to them. Then select **Find insoles** again. See [My device does not appear when I scan](device-not-found.md).
+
+## Data Lab says "below rate" or "No data from" a device
+
+**Cause** A device delivers readings below the rate the protocol needs. Data Lab says to keep the laptop within about 3 m (10 ft) with a clear line to the participant, close other Bluetooth devices and keep the tab in front. Its runner holds a session until each required device streams at 90% or more of its rate, unless the protocol sets another figure.
+
+**Fix** Do those things, then select **Apply sensor settings & check** again. If a device stays silent during a trial, check its battery and distance and redo the trial.
+
+## Related
+
+- [The browser cannot use Bluetooth](bluetooth-unavailable.md)
+- [My device does not appear when I scan](device-not-found.md)
+- [Get started with Steady](../guides/apps/get-started-with-steady.md)
+- [Get started with Burst](../guides/apps/get-started-with-burst.md)
+- [Get started with Data Lab](../guides/apps/get-started-with-data-lab.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/troubleshooting/bluetooth-unavailable.md
+Audience: wear | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# The browser cannot use Bluetooth
+
+To connect an insole or Sense from the portal you need Chrome on a Windows or Mac laptop or desktop. iPhone and iPad browsers cannot connect devices, and neither can Safari or Firefox. You can still sign in, open your recordings and download them from those browsers.
+
+The portal connects to a device with Web Bluetooth, a browser feature that lets a web page talk to a Bluetooth device. Not every browser has it.
+
+## The Devices page says "Recording needs Chrome (Web Bluetooth)"
+
+**Cause** The browser you are using does not offer Web Bluetooth. The portal's own text reads: "This browser can't use Web Bluetooth, so devices can't be connected or recorded here. Use Google Chrome, Microsoft Edge or another Chromium desktop browser. Firefox and Safari are not supported."
+
+**Fix** Open the portal in Chrome on a computer and go to **Devices** again. Edge and other Chromium desktop browsers are named on this banner. The setup guide itself names Chrome on a Windows or Mac laptop or desktop, so use that if you can.
+
+## The setup guide says "This browser can't connect devices."
+
+**Cause** The first step of **Set up a device** checks your browser and shows the reason underneath. The reasons are:
+
+- "iPhones and iPads can't connect devices from a browser."
+- "Safari can't connect devices."
+- "Firefox can't connect devices."
+- "Brave turns Web Bluetooth off by default."
+- "Web Bluetooth only works on a secure (https) page."
+- "This browser doesn't offer Web Bluetooth."
+
+**Fix** Use Chrome on a Windows or Mac laptop or desktop. On the screen, press **Open in Chrome**. If your browser cannot launch Chrome, the button is **Copy link**: press it, then paste the link into a Chrome window. **Get Chrome** opens the Chrome download page. On an iPhone or iPad there is no way to connect a device from a browser, so move to a computer.
+
+## The setup guide says "Chrome can't use Bluetooth on this computer."
+
+**Cause** Your browser can use Web Bluetooth, but Chrome says it has no Bluetooth adapter it can use. The portal's text gives three possible reasons: the computer has no Bluetooth adapter, Bluetooth is switched off, or Bluetooth is blocked for this site. The **Bluetooth adapter** row on the screen reads **Not available**. It reads **Can't tell** when Chrome cannot answer.
+
+**Fix** Check that Bluetooth is switched on in your computer's settings, then press **Check again**. If it still says so, allow Bluetooth for this site in Chrome's settings. If the computer has no Bluetooth adapter, you need a computer that has one.
+
+## Chrome isn't allowed to use Bluetooth here
+
+**Cause** You scanned and Chrome refused, because Bluetooth is blocked for this site.
+
+**Fix** Click the icon at the left of the address bar, allow Bluetooth for this site, then scan again. On a Mac, also check System Settings, Privacy & Security, Bluetooth.
+
+## Related
+
+- [Set up a device](../guides/portal/set-up-a-device.md)
+- [My device does not appear when I scan](device-not-found.md)
+- [Insoles and Sense at a glance](../guides/devices/insole-and-sense-at-a-glance.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/troubleshooting/cannot-sign-in.md
+Audience: wear, run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# I cannot sign in
+
+Most sign-in failures at https://portal.brilliantwear.com/ come from an unverified email address, a wrong password, a short lock after repeated failures, or a wrong two-step code. Find the message you see below.
+
+## It says "Please verify your email before logging in"
+
+**Cause:** You created the account but did not open the verification link we emailed, or the link is invalid or expired. The portal checks this only after your password is correct.
+
+**Fix:**
+
+1. Enter your email address in **Email address**.
+2. Select **Send the verification link again**. This link appears under the red message. A new message then says a new link is on its way if that address has an account waiting for verification.
+3. Open the email with the subject **Verify your Brilliant Wear account** and select **Verify my email**. Look in your spam folder if it is not in your inbox.
+4. Sign in again.
+
+A new link is sent at most 3 times an hour for one address, and at least 60 seconds apart. If you opened an old link, the sign-in page says **That verification link is invalid or expired. Enter your email below and ask for a new one.** Do the same steps.
+
+## It says "Invalid email or password"
+
+**Cause:** The email or the password does not match an account. The email is not case sensitive. The same message appears when no account exists for the address.
+
+**Fix:** Check both fields for typing errors. If you never created an account with that address, [create one](../guides/portal/create-an-account.md). If you do not know the password, see [Reset your password](../guides/portal/reset-your-password.md). Keep count: ten failed attempts lock the account.
+
+## It says my account is locked
+
+**Cause:** The sign-in failed 10 times within 15 minutes for that email address, which includes wrong two-step codes. The portal then refuses sign-in with the message **Account is locked due to too many failed login attempts**, and emails you a notice that the account is locked.
+
+**Fix:** Wait 15 minutes and try again. The lock email says you can reset your password to end the lock early, but the portal has no reset page today, so wait or write to info@brilliantwear.com. The lock ends by itself, and attempts you make while it is on do not lengthen it. If you are sure you know your password, type it carefully on the next try.
+
+## It asks for a code and mine is refused
+
+**Cause:** Your account has two-step sign-in on. After your password, the page says **This account uses two-step sign-in.** and shows **Authentication code**. The code you typed is wrong, is from a step already used, or came from a phone with the wrong time.
+
+**Fix:**
+
+1. Type the current 6-digit code from your authenticator app. Spaces and dashes are ignored.
+2. If the message says **This code was just used. Wait for the next one and try again.**, wait for the app to show a new code. <!-- check:skip -->
+3. If your phone's clock is wrong, set it to update automatically. A code is accepted from the step before or after the current one.
+4. If the message says **Too many wrong codes. Please try again in a few minutes.**, wait. After 5 wrong codes in 15 minutes, no code is accepted until the 15 minutes pass. Wrong codes also count toward the lock above.
+
+## I lost my authenticator app
+
+**Cause:** Your phone is lost, broken or reset, so you have no codes.
+
+**Fix:** Use a backup code. In **Authentication code**, type one of the eight backup codes you saved when you turned on two-step sign-in. A backup code is 10 characters, uses the digits 0 to 9 and the letters A to F, and works once.
+
+Once you are in, you can make a new set from **Settings**, but the **Regenerate backup codes** and **Disable 2FA** buttons ask for a 6-digit code from the authenticator app. The portal does not accept a backup code there. If you have no backup codes left and no app, you cannot sign in by yourself. Email info@brilliantwear.com from the address on the account.
+
+## It says my session expired
+
+**Cause:** You were signed in, and the portal could no longer renew your session. This happens after a long time away, after you used **Sign out of all devices**, or after a password change signed your other browsers out.
+
+**Fix:** Sign in again. The page says **Your session expired. Please sign in again to continue.** above the form.
+
+## I forgot my password
+
+**Cause:** The sign-in page has no forgotten-password link.
+
+**Fix:** See [Reset your password](../guides/portal/reset-your-password.md), which says what you can do when you cannot sign in.
+
+## Related
+
+- [Create a BrilliantWear account](../guides/portal/create-an-account.md)
+- [Reset your password](../guides/portal/reset-your-password.md)
+- [Turn on two-step sign-in](../guides/portal/turn-on-two-step-sign-in.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/troubleshooting/device-not-found.md
+Audience: wear | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# My device does not appear when I scan
+
+If Chrome's list is empty or closes before you pick a device, check that the device is charged, any foot sensor is plugged in all the way, Bluetooth is on, and no other tab or app is connected to the device. Then press **Scan again**.
+
+Chrome shows its own list of nearby devices when you press **Scan via Bluetooth**. The portal does not see inside that list. It reports only what Chrome says, so a closed list and an empty list can end with the same message.
+
+## The setup guide says "No device was picked."
+
+**Cause** Chrome's list closed before you chose a device. The portal gives three things to look at:
+
+- Bluetooth is off. Chrome's list says so in its own words and fills in by itself once you turn Bluetooth on, so you can leave the list open.
+- Chrome is not allowed to use Bluetooth in your computer's privacy settings. On a Mac, that is System Settings, Privacy & Security, Bluetooth.
+- The list was empty.
+
+**Fix** Fix what the list said, then press **Scan again**. If the list was empty, check that the device is charged, that a foot sensor is plugged in all the way, and that no other tab or app is connected to the device. Keep the device close to the computer. Insoles have no off switch and stay on until the battery runs out. If you are not sure an insole has charge, put it on its charger for a few minutes.
+
+## The setup guide says "Couldn't connect to the device."
+
+**Cause** You picked a device, but the connection did not come up.
+
+**Fix** Move the device closer to the computer and scan again. If it keeps failing, close other apps that use the device.
+
+## The setup guide keeps saying "Still working"
+
+**Cause** The portal waits a long time on a device that is out of range. After about 20 seconds with no result it shows: "Still working. If Chrome's list has closed, press Scan again."
+
+**Fix** Press **Scan again**.
+
+## The setup guide says "Chrome didn't open its list."
+
+**Cause** Chrome opens its list only when you press the button yourself.
+
+**Fix** Press **Scan via Bluetooth** again.
+
+## "Chrome can't find a Bluetooth adapter" or "Chrome isn't allowed to use Bluetooth here"
+
+See [The browser cannot use Bluetooth](bluetooth-unavailable.md).
+
+## A device I connected earlier is shown as already connected
+
+**Cause** A device that is already connected to this computer is not in Chrome's list a second time. The setup guide lists it under **Already connected to this computer:**.
+
+**Fix** Press **Use this one** next to it, or scan for another device.
+
+## After pressing pads, nothing lights
+
+This is the pad test later in the guide, not the scan.
+
+**Cause** The device is connected but no readings arrive, or readings arrive and no pad answers. For an insole the portal says to check that it has charge. For Sense with a foot sensor it says to check that the foot sensor is plugged all the way into the device.
+
+**Fix** Press harder with your thumb. If nothing lights, put an insole on its charger, or unplug and replug the foot sensor, then press **Check again**. If you do not use a foot sensor, press **Continue without one**. You can also press **Skip this check**.
+
+If none of this helps, write to info@brilliantwear.com with the name of your device.
+
+## Related
+
+- [Set up a device](../guides/portal/set-up-a-device.md)
+- [The browser cannot use Bluetooth](bluetooth-unavailable.md)
+- [A device will not add to my account](device-wont-register.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/troubleshooting/device-wont-register.md
+Audience: wear | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# A device will not add to my account
+
+A connected device can still record when it is not on your account. If the setup guide says a device is registered to another account, already on your account, or would replace another, the sections below say what each message means and what to do.
+
+When you press **Add to my account**, the portal registers the device under the name it shows over Bluetooth, with the type and side you confirmed. Two things follow from that: a name belongs to one account at a time, and registering a device replaces any other device of the same type and side that your account holds (Sense, registered as a generic sensor, replaces nothing).
+
+## Registering this device would replace another
+
+**Cause** Your account already has another device of the same type and side, for example a second left insole. The portal says: "Your account already has a [kind]: [name]. Registering this one as a [kind] replaces it: the old one leaves your account, and any fleet it is in." The replacement does not happen until you choose it.
+
+**Fix** Choose one:
+
+- **Keep the one I have.** Nothing on your account changes. The new device stays connected and can still record.
+- **Replace it with this device.** The old device leaves your account and any fleet it was in. The new device is not added to that fleet for you.
+- **Change the details.** Go back and change the type or the side, if you set the wrong one.
+
+If you kept the old device, you can later press **Register it after all, replacing** the old device's name.
+
+## This device is registered to another account
+
+**Cause** Someone else registered this device first. The server answers "Device is already registered to another user". The setup guide says: "Connected, and you can record with it. This device is registered to another account, so it is not on yours and cannot be added to your organization's fleet."
+
+**Fix** If a colleague registered it, nothing is wrong and you can record with it. If nobody you know did, write to info@brilliantwear.com with the device name. The portal cannot move a device out of another account for you.
+
+## "[name] is already on your account"
+
+**Cause** The server answers "You already own this device" when you register a name your account already holds. This is fine if you are setting up the same device again. The portal also warns that two devices that share a name cannot both be registered, so if this is a second device with the same name, only one of them is on your account.
+
+**Fix** If it is the same device, you are all set. If it is a second device with a duplicate name, the portal says the second device was not registered but can still record. Write to info@brilliantwear.com with the name before you set up more devices.
+
+## "Connected, but we couldn't add it to your account"
+
+**Cause** The registration request failed. The portal shows the error text under the message. The device is connected and will still record.
+
+**Fix** Press **Try registering again**. If the same text appears, press **Change the details** to check the type and side, or carry on and record. If it keeps failing, write to info@brilliantwear.com with the error text.
+
+## The type or the side is wrong
+
+**Cause** The portal reads the type and side from the device. An insole's foot is read from the insole and cannot be changed. For Sense the portal suggests a side from the device name, and you can change it. A Sense unit is registered as **Brilliant Sense (Generic Sensor)**, and a generic sensor is saved with no side.
+
+**Fix** On the review screen, change **Type** or **Side**, then press **Add to my account**.
+
+## Related
+
+- [Set up a device](../guides/portal/set-up-a-device.md)
+- [My device does not appear when I scan](device-not-found.md)
+- [Insoles and Sense at a glance](../guides/devices/insole-and-sense-at-a-glance.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/troubleshooting/invitation-problems.md
+Audience: wear, run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# Invitation problems
+
+An invitation to an organization works once, for 14 days, and only for the email address it was sent to. Most problems are an old link, a different address, or a newer invitation that replaced the one you opened.
+
+## It says "This invite no longer works"
+
+**Cause:** The invitation was already used, was replaced by a newer invitation to the same address and role, is older than 14 days, or its organization has been deleted. The page says **It was used, withdrawn or is older than 14 days.**
+
+**Fix:** Ask whoever invited you to send a new invitation. They do this from the **Members** tab, as in [Invite people to your organization](../guides/portal/invite-people.md). If you got more than one invitation email, open the newest one, because inviting again replaces the earlier link.
+
+## It says "This invite was sent to" another address
+
+**Cause:** You are signed in with a different email address from the one the invitation names. The page shows both addresses. The invitation cannot be moved to another address.
+
+**Fix:**
+
+1. Select **Sign out**.
+2. Open the invitation link again and select **Sign in or create an account**.
+3. Sign in, or create an account, with the address shown on the page.
+
+If you want to join with a different address, ask the person who invited you to invite that address instead.
+
+## I cannot find the invitation email
+
+**Cause:** The email is in your spam folder, the address was mistyped when the invitation was sent, or the email could not be sent.
+
+**Fix:** Check spam and any other mailbox you use. Then ask the person who invited you to check the address and invite again. The email has the subject **Join** the organization's name **on Brilliant Wear**.
+
+## I invited someone and they are not in the Members list
+
+**Cause:** A person appears in the **Members** table only after they accept. A pending invitation is not listed.
+
+**Fix:** Ask the person to open the email and accept it. To send a fresh link, invite the same address again with the same role.
+
+## It says "User is already a member of this organization"
+
+**Cause:** The address you invited has already accepted an invitation to this organization.
+
+**Fix:** Nothing to do. Look for the person in the **Members** table. If they cannot see the organization, ask them to open **Organizations** while signed in with that address.
+
+## It says "Make a team to invite people"
+
+**Cause:** You are in your **Personal** workspace. It holds only you and cannot take invitations. The full message is **Make a team to invite people. A personal workspace is just you.** <!-- check:skip -->
+
+**Fix:** On **Organizations**, choose a team organization from the row of buttons at the top, or create one: [Create an organization](../guides/portal/create-an-organization.md).
+
+## It says "We couldn't send the invite email"
+
+**Cause:** The email did not go out, so the portal withdrew the invitation.
+
+**Fix:** Select **Invite** again. If it keeps failing, email info@brilliantwear.com with the address and the organization's name.
+
+## The link opens a sign-in page
+
+**Cause:** You are signed out. The invitation page asks you to sign in first, and brings you back to it afterward.
+
+**Fix:** Select **Sign in or create an account**, and use the address the invitation names. If you create a new account, open the verification email, then sign in. See [Create a BrilliantWear account](../guides/portal/create-an-account.md).
+
+## Related
+
+- [Invite people to your organization](../guides/portal/invite-people.md)
+- [Accept an invitation to an organization](../guides/portal/accept-an-invitation.md)
+- [I cannot sign in](cannot-sign-in.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/troubleshooting/recording-wont-save.md
+Audience: wear | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# A recording stopped or did not upload
+
+Keep the Chrome tab open and the computer awake until you press **Stop recording**. A recording goes up to your account every few seconds, so if a tab closes early you lose only what had not gone up yet. Look for the recording on the **Recordings** page.
+
+## I closed the tab or the computer went to sleep during a recording
+
+**Cause** Data goes up every few seconds from the open tab. A tab closed early, or a computer put to sleep, loses what had not gone up yet. What had gone up is saved.
+
+**Fix** Open **Recordings** and look for the recording. The setup guide shows this reminder on its recording step when you open it again within a day of an unfinished recording: "Your last recording from this browser may have stopped early because the tab closed. Data goes up every few seconds, so what had gone up is saved." A recording stopped this way may be shorter than you expected. Start a new recording to capture the rest.
+
+## A red message says "Ingest failing"
+
+**Cause** The upload failed three times in a row. The message reads: "Ingest failing (3× in a row). Sensors still buffering locally — we'll catch up when the API recovers." The number counts the failures so far, and the message ends with the last error. It means the page could not reach BrilliantWear. The last error text is shown to help support.
+
+**Fix** Keep the tab open. The portal keeps the readings in the page and retries every five seconds, and the message clears after a successful upload. Check your internet connection. If the message does not clear, write to info@brilliantwear.com with the last error text. If you think you were signed out, see [I cannot sign in](cannot-sign-in.md). The page holds at most 50,000 readings, and when that limit is passed the oldest are dropped, so do not leave a recording running while uploads fail.
+
+## The recording did not start
+
+**Cause** The setup guide says: "The recording didn't start. Check you are still signed in and the device is connected, then try again." Other messages you may see on the way: "No device is connected. Go back and scan again." and "A recording is already running on the Devices page. Stop it there first, then start again here."
+
+**Fix** Do what the message says, then press **Start recording** again.
+
+## Readings stop arriving while I record
+
+**Cause** The screen shows "No readings are arriving from the device. The recording keeps running while we try again." On the Devices page the message names the device and says it is re-sending its sensor settings.
+
+**Fix** Keep recording. If the device stays at 0 Hz, switch that device's Bluetooth connection off and on from its card on the Devices page. Without this, that device's data is missing from the recording.
+
+## I pressed Stop and I am not sure it saved
+
+**Cause** After you press **Stop recording** the button shows **Saving…** while the last readings go up and the recording is closed.
+
+**Fix** Wait for **Saved. Your recording is ready to open.** in the setup guide, or **View Recording →** on the Devices page, then open it. See [View a recording](../guides/portal/view-a-recording.md).
+
+## While recording, what the Devices page shows
+
+The **Session Recording** panel shows how many devices are connected, the elapsed time and the number of frames so far. The setup guide shows **Uploaded so far** as a count of readings that rises while you record.
+
+## Related
+
+- [Make a recording](../guides/portal/make-a-recording.md)
+- [View a recording](../guides/portal/view-a-recording.md)
+- [I cannot sign in](cannot-sign-in.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/start/es/start-as-a-builder.md
+Audience: build, ai | Product: platform | Last verified: 2026-12-14 portal@4161fd39
+
+# Empieza si desarrollas sobre BrilliantWear
+
+Los pasos detallados de las guías están en inglés.
+
+Crea una cuenta, activa el **Modo desarrollador** (Developer mode) en **Configuración** (Settings), registra una app para obtener una clave de API y lee las páginas para desarrolladores para lo demás.
+
+## Antes de empezar
+
+- Lee [Lo que necesitas para usar BrilliantWear](what-you-need.md). Para conectar un dispositivo necesitas Chrome en una laptop o computadora de escritorio con Windows o Mac.
+- Un dispositivo es opcional para leer los documentos de la API. Se necesita para leer datos reales.
+
+## Pasos
+
+1. [Create a BrilliantWear account](../../guides/portal/create-an-account.md).
+2. En el portal, abre **Configuración** y activa el **Modo desarrollador**. Su nota dice: "Muestra la pestaña Desarrollador: registros de apps, claves de API, webhooks."
+3. [Set up your first device](../../guides/portal/set-up-a-device.md) y [make a recording](../../guides/portal/make-a-recording.md) para tener datos reales que leer de vuelta con la API.
+4. Lee [Get first data over Web Bluetooth](../../developers/quickstart-web-bluetooth.md) para ver datos de un dispositivo en tu propia página.
+5. [Register an app](../../developers/register-an-app.md) para obtener tus claves.
+6. Lee qué puede recibir una app y qué ve una persona cuando se lo pide: [What apps can see](../../privacy/what-apps-can-see.md).
+
+## Resultado
+
+Tienes una cuenta con la pestaña **Desarrollador**, una app registrada, una grabación para leer de vuelta y la lista de permisos que tu app pedirá aprobar a una persona.
+
+## Si no funciona
+
+- **No ves la pestaña Desarrollador:** comprueba que el **Modo desarrollador** esté activado en **Configuración** y vuelve a cargar el portal.
+- **Bluetooth no está disponible:** [The browser cannot use Bluetooth](../../troubleshooting/bluetooth-unavailable.md).
+- **Una pregunta que las páginas no responden:** pregunta en las Discussions de este repositorio, en Q&A. Di qué ejecutaste y qué viste.
+
+## Relacionado
+
+- [Insoles and Sense at a glance](../../guides/devices/insole-and-sense-at-a-glance.md)
+- [Read pressure values](../../guides/devices/read-pressure-values.md)
+- [Empieza si usas BrilliantWear](start-as-a-wearer.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/start/es/start-as-a-wearer.md
+Audience: wear | Product: platform | Last verified: 2026-12-14 portal@4161fd39
+
+# Empieza si usas BrilliantWear
+
+Los pasos detallados de las guías están en inglés.
+
+Crea una cuenta, conecta tus plantillas o tu Sense desde Chrome en una computadora, haz una grabación corta y mírala. Luego prueba una app y revisa quién puede ver tus datos.
+
+## Antes de empezar
+
+- Lee [Lo que necesitas para usar BrilliantWear](what-you-need.md). Necesitas Chrome en una laptop o computadora de escritorio con Windows o Mac, con Bluetooth encendido.
+- Ten tus plantillas o tu Sense cargados y a la mano. Si aún no has elegido la talla de las plantillas, consulta [Choose an insole size](../../guides/devices/choose-an-insole-size.md).
+
+## Pasos
+
+1. [Create a BrilliantWear account](../../guides/portal/create-an-account.md) y verifica tu correo.
+2. En Chrome, abre **Dispositivos** (Devices) y sigue [Set up your first device in the portal](../../guides/portal/set-up-a-device.md). La guía busca el dispositivo y lo añade a tu cuenta.
+3. [Make a recording](../../guides/portal/make-a-recording.md). Un minuto caminando es suficiente.
+4. [View and annotate a recording](../../guides/portal/view-a-recording.md) para ver lo que midió el dispositivo.
+5. Prueba una app. [Get started with Steady](../../guides/apps/get-started-with-steady.md) muestra tu forma de caminar comparada con lo que es habitual para ti. [Get started with Burst](../../guides/apps/get-started-with-burst.md) hace una primera prueba de salto.
+6. Revisa quién puede ver tus datos. [Control who can see your data](../../privacy/control-who-can-see-your-data.md) muestra cada estudio y cada app que tiene acceso, y cada uno tiene un botón para retirarte o revocar el acceso.
+
+## Resultado
+
+Tienes una grabación en tu cuenta, una app que leyó datos de tu dispositivo y una lista de lo que tiene acceso a tus datos.
+
+## Si no funciona
+
+- **El portal dice que Bluetooth no está disponible:** [The browser cannot use Bluetooth](../../troubleshooting/bluetooth-unavailable.md).
+- **Tu dispositivo no aparece al buscar:** [My device does not appear when I scan](../../troubleshooting/device-not-found.md).
+- **Una grabación se detuvo antes de tiempo:** [A recording stopped or did not upload](../../troubleshooting/recording-wont-save.md).
+- **No puedes iniciar sesión:** [I cannot sign in](../../troubleshooting/cannot-sign-in.md).
+- **Cualquier otra cosa:** escribe a info@brilliantwear.com con el mensaje exacto que ves en la pantalla.
+
+## Relacionado
+
+- [Insoles and Sense at a glance](../../guides/devices/insole-and-sense-at-a-glance.md)
+- [Export or delete your data](../../privacy/export-or-delete-your-data.md)
+- [What the devices measure](../../privacy/what-the-devices-measure.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/start/es/start-as-an-operator.md
+Audience: run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# Empieza si administras BrilliantWear para otras personas
+
+Los pasos detallados de las guías están en inglés.
+
+Crea una cuenta, crea una organización, conecta un dispositivo para revisar tu equipo, añade tus dispositivos a la flota de la organización e invita a tu equipo. Luego revisa lo que tu organización puede ver y lo que no.
+
+## Antes de empezar
+
+- Lee [Lo que necesitas para usar BrilliantWear](what-you-need.md). Para conectar dispositivos necesitas Chrome en una laptop o computadora de escritorio con Windows o Mac, con Bluetooth encendido.
+- Decide quién será el propietario de la organización. La persona que la crea se convierte en su propietaria. Los propietarios y los administradores invitan a las personas y administran la flota.
+
+## Pasos
+
+1. [Create a BrilliantWear account](../../guides/portal/create-an-account.md). Luego [turn on two-step sign-in](../../guides/portal/turn-on-two-step-sign-in.md), algo que conviene hacer en una cuenta que guarda el acceso de otras personas.
+2. [Create an organization](../../guides/portal/create-an-organization.md) desde **Organizaciones** (Organizations). Tu espacio **Personal** no puede recibir invitaciones, así que un equipo necesita su propia organización.
+3. Conecta un dispositivo para revisar tu equipo. Sigue [Set up your first device in the portal](../../guides/portal/set-up-a-device.md), luego [make a recording](../../guides/portal/make-a-recording.md) y [look at it](../../guides/portal/view-a-recording.md).
+4. [Add your devices to the organization's device fleet](../../guides/portal/add-devices-to-the-fleet.md). Un dispositivo solo se une a una flota desde la cuenta que lo registró.
+5. [Invite people to your organization](../../guides/portal/invite-people.md). Cada invitación funciona una sola vez, durante 14 días, para la dirección a la que se envió. Las personas la aceptan como se explica en [Accept an invitation](../../guides/portal/accept-an-invitation.md).
+6. Lee [What your organization can see](../../privacy/what-your-organization-can-see.md) para poder decir a tus miembros, antes de que graben, qué ves y qué no ves. Los miembros eligen qué grabaciones archivan en tu equipo.
+7. Si haces sesiones de investigación con plantillas, lee [Get started with Data Lab](../../guides/apps/get-started-with-data-lab.md).
+
+## Resultado
+
+Tienes una organización con una cuenta de propietario verificada, una flota con al menos un dispositivo y un equipo que ha sido invitado. Sabes qué puede ver cada rol.
+
+## Si no funciona
+
+- **Una persona invitada no puede unirse:** [Invitation problems](../../troubleshooting/invitation-problems.md).
+- **Un dispositivo no se añade a tu cuenta o a la flota:** [A device will not add to my account](../../troubleshooting/device-wont-register.md).
+- **Bluetooth no está disponible:** [The browser cannot use Bluetooth](../../troubleshooting/bluetooth-unavailable.md).
+- **Cualquier otra cosa:** escribe a info@brilliantwear.com con el mensaje exacto que ves en la pantalla.
+
+## Relacionado
+
+- [Control who can see your data](../../privacy/control-who-can-see-your-data.md)
+- [Insoles and Sense at a glance](../../guides/devices/insole-and-sense-at-a-glance.md)
+- [Empieza si usas BrilliantWear](start-as-a-wearer.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/start/es/what-you-need.md
+Audience: wear, run, build, ai | Product: platform | Last verified: 2026-12-14 portal@4161fd39
+
+# Lo que necesitas para usar BrilliantWear
+
+Los pasos detallados de las guías están en inglés.
+
+Para conectar una plantilla o un Sense necesitas una cuenta de BrilliantWear y Google Chrome en una laptop o computadora de escritorio con Windows o Mac que tenga Bluetooth. Puedes iniciar sesión y ver tus grabaciones desde cualquier navegador, incluso en un teléfono.
+
+## Cuenta
+
+- Una dirección de correo que puedas abrir y una contraseña de 10 caracteres o más. El portal está en https://portal.brilliantwear.com/.
+- Antes de iniciar sesión, abres un enlace de verificación que te enviamos por correo. Consulta [Create a BrilliantWear account](../../guides/portal/create-an-account.md).
+- Puedes añadir un inicio de sesión en dos pasos con una app de autenticación. Consulta [Turn on two-step sign-in](../../guides/portal/turn-on-two-step-sign-in.md).
+
+## Computadora y navegador
+
+- **Para conectar un dispositivo:** Chrome en una laptop o computadora de escritorio con Windows o Mac. La guía de configuración del portal lo pide. La página **Dispositivos** (Devices) también menciona Microsoft Edge y otros navegadores de escritorio basados en Chromium, y la verificación del navegador de la guía también acepta Chrome y Edge en Android. La computadora necesita un adaptador Bluetooth encendido.
+- **Para ver grabaciones, cambiar la configuración y administrar una organización:** cualquier navegador actual.
+- **No pueden conectar un dispositivo:** los navegadores de iPhone y iPad, Safari y Firefox. Si lo intentas, el portal te lo dice y te indica qué hacer. Consulta [The browser cannot use Bluetooth](../../troubleshooting/bluetooth-unavailable.md).
+
+## Dispositivos
+
+- **Plantillas:** una plantilla izquierda y una derecha en una sola talla: S, M, L o XL. Consulta [Choose an insole size](../../guides/devices/choose-an-insole-size.md).
+- **Sense:** un módulo de movimiento compacto, con un sensor de pie opcional.
+- Qué mide cada uno: [Insoles and Sense at a glance](../../guides/devices/insole-and-sense-at-a-glance.md).
+
+## Apps
+
+Estas apps están abiertas para todos hoy. Cada una tiene su propia dirección y te inicia sesión con **Continue with BrilliantWear**.
+
+| App | Para qué sirve | Dirección |
+|---|---|---|
+| Steady | Caminar y equilibrio en el día a día, comparados con lo que es habitual para ti | https://steady.brilliantwear.com/ |
+| Burst | Pruebas y competencias de salto y de carrera corta | https://burst.brilliantwear.com/ |
+| Data Lab | Sesiones de investigación con plantillas | https://datalab.brilliantwear.com/ |
+
+## Idioma y unidades
+
+El portal está en inglés, español y chino tradicional. Elige el idioma en la página de inicio de sesión o en **Configuración** (Settings). **Configuración** también cambia entre métrico e imperial. Consulta [Switch between metric and imperial units](../../guides/portal/switch-units-and-theme.md).
+
+## Límites
+
+- BrilliantWear es para bienestar e investigación. Nada de lo que muestra es una evaluación médica, un diagnóstico ni una puntuación de riesgo.
+- Los valores de presión son valores brutos del sensor, no kPa ni newtons. Consulta [Read pressure values](../../guides/devices/read-pressure-values.md).
+- Para hacer una pregunta o informar de un problema, escribe a info@brilliantwear.com o publica en las Discussions de este repositorio.
+
+## Relacionado
+
+- [Empieza si usas BrilliantWear](start-as-a-wearer.md)
+- [Empieza si administras BrilliantWear para otras personas](start-as-an-operator.md)
+- [Empieza si desarrollas sobre BrilliantWear](start-as-a-builder.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/start/zh-hant/start-as-a-builder.md
+Audience: build, ai | Product: platform | Last verified: 2026-12-14 portal@4161fd39
+
+# 如果你要在 BrilliantWear 上開發，從這裡開始
+
+各步驟的詳細指南目前只有英文版。
+
+建立帳號，在**設定**（Settings）中開啟**開發者模式**（Developer mode），註冊一個 App 以取得 API 金鑰，其餘內容請閱讀開發者頁面。
+
+## 開始之前
+
+- 請先閱讀[使用 BrilliantWear 需要準備什麼](what-you-need.md)。連接裝置需要 Windows 或 Mac 筆電或桌機上的 Chrome。
+- 閱讀 API 文件不一定需要裝置。若要讀取真實資料，就需要裝置。
+
+## 步驟
+
+1. [Create a BrilliantWear account](../../guides/portal/create-an-account.md)。
+2. 在入口網站中開啟**設定**，並開啟**開發者模式**。它的說明是：「顯示「開發者」分頁：應用程式註冊、API 金鑰、Webhook。」
+3. [Set up your first device](../../guides/portal/set-up-a-device.md) 並 [make a recording](../../guides/portal/make-a-recording.md)，這樣你就有真實資料可以透過 API 讀回來。
+4. 閱讀 [Get first data over Web Bluetooth](../../developers/quickstart-web-bluetooth.md)，在你自己的頁面看到裝置的資料。
+5. [Register an app](../../developers/register-an-app.md) 以取得你的金鑰。
+6. 閱讀 App 可以收到什麼，以及 App 提出要求時使用者會看到什麼：[What apps can see](../../privacy/what-apps-can-see.md)。
+
+## 結果
+
+你的帳號有**開發者**分頁、一個已註冊的 App、一筆可讀回的錄製，以及你的 App 會請使用者核准的權限清單。
+
+## 如果無法運作
+
+- **看不到「開發者」分頁：** 請確認**設定**中的**開發者模式**已開啟，然後重新載入入口網站。
+- **藍牙無法使用：** [The browser cannot use Bluetooth](../../troubleshooting/bluetooth-unavailable.md)。
+- **頁面沒有回答的問題：** 請到本儲存庫的 Discussions 的 Q&A 提問。請說明你執行了什麼，以及你看到什麼。
+
+## 相關頁面
+
+- [Insoles and Sense at a glance](../../guides/devices/insole-and-sense-at-a-glance.md)
+- [Read pressure values](../../guides/devices/read-pressure-values.md)
+- [如果你要穿戴 BrilliantWear，從這裡開始](start-as-a-wearer.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/start/zh-hant/start-as-a-wearer.md
+Audience: wear | Product: platform | Last verified: 2026-12-14 portal@4161fd39
+
+# 如果你要穿戴 BrilliantWear，從這裡開始
+
+各步驟的詳細指南目前只有英文版。
+
+建立帳號，在電腦上用 Chrome 連接你的鞋墊或 Sense，做一段簡短的錄製並查看結果。接著試用一個 App，並檢查誰可以看到你的資料。
+
+## 開始之前
+
+- 請先閱讀[使用 BrilliantWear 需要準備什麼](what-you-need.md)。你需要 Windows 或 Mac 筆電或桌機上的 Chrome，並開啟藍牙。
+- 請準備好已充電的鞋墊或 Sense。如果還沒選好鞋墊尺寸，請見 [Choose an insole size](../../guides/devices/choose-an-insole-size.md)。
+
+## 步驟
+
+1. [Create a BrilliantWear account](../../guides/portal/create-an-account.md)，並驗證你的電子郵件。
+2. 在 Chrome 中開啟**裝置**（Devices），依照 [Set up your first device in the portal](../../guides/portal/set-up-a-device.md) 操作。指南會掃描裝置並加入你的帳號。
+3. [Make a recording](../../guides/portal/make-a-recording.md)。走一分鐘就夠了。
+4. [View and annotate a recording](../../guides/portal/view-a-recording.md)，查看裝置量測到的內容。
+5. 試用一個 App。[Get started with Steady](../../guides/apps/get-started-with-steady.md) 會顯示你的走路狀況，並與你自己的日常狀態比較。[Get started with Burst](../../guides/apps/get-started-with-burst.md) 會進行第一次跳躍測試。
+6. 檢查誰可以看到你的資料。[Control who can see your data](../../privacy/control-who-can-see-your-data.md) 會列出每個有權限的研究和 App，每一項都有退出或撤銷的按鈕。
+
+## 結果
+
+你的帳號中有一筆錄製、一個讀取過你裝置資料的 App，以及一份可存取你資料的清單。
+
+## 如果無法運作
+
+- **入口網站顯示藍牙無法使用：** [The browser cannot use Bluetooth](../../troubleshooting/bluetooth-unavailable.md)。
+- **掃描時沒有出現你的裝置：** [My device does not appear when I scan](../../troubleshooting/device-not-found.md)。
+- **錄製提早停止：** [A recording stopped or did not upload](../../troubleshooting/recording-wont-save.md)。
+- **無法登入：** [I cannot sign in](../../troubleshooting/cannot-sign-in.md)。
+- **其他問題：** 請寫信到 info@brilliantwear.com，並附上畫面上顯示的完整訊息。
+
+## 相關頁面
+
+- [Insoles and Sense at a glance](../../guides/devices/insole-and-sense-at-a-glance.md)
+- [Export or delete your data](../../privacy/export-or-delete-your-data.md)
+- [What the devices measure](../../privacy/what-the-devices-measure.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/start/zh-hant/start-as-an-operator.md
+Audience: run | Product: portal | Last verified: 2026-12-14 portal@4161fd39
+
+# 如果你要為他人管理 BrilliantWear，從這裡開始
+
+各步驟的詳細指南目前只有英文版。
+
+建立帳號，建立組織，連接一個裝置來檢查你的設備，把你的裝置加入組織的裝置群，再邀請你的團隊。最後檢查你的組織可以看到什麼、看不到什麼。
+
+## 開始之前
+
+- 請先閱讀[使用 BrilliantWear 需要準備什麼](what-you-need.md)。連接裝置需要 Windows 或 Mac 筆電或桌機上的 Chrome，並開啟藍牙。
+- 決定誰擔任組織的擁有者。建立組織的人會成為擁有者。擁有者和管理員負責邀請成員及管理裝置群。
+
+## 步驟
+
+1. [Create a BrilliantWear account](../../guides/portal/create-an-account.md)。接著[turn on two-step sign-in](../../guides/portal/turn-on-two-step-sign-in.md)，帳號掌管他人的存取權限時，值得這麼做。
+2. 從**組織**（Organizations）[create an organization](../../guides/portal/create-an-organization.md)。你的**個人**（Personal）工作區無法接受邀請，所以團隊需要自己的組織。
+3. 連接一個裝置來檢查你的設備。依照 [Set up your first device in the portal](../../guides/portal/set-up-a-device.md) 操作，然後 [make a recording](../../guides/portal/make-a-recording.md) 並 [look at it](../../guides/portal/view-a-recording.md)。
+4. [Add your devices to the organization's device fleet](../../guides/portal/add-devices-to-the-fleet.md)。裝置只能從註冊它的帳號加入裝置群。
+5. [Invite people to your organization](../../guides/portal/invite-people.md)。每個邀請只能使用一次，有效期限為 14 天，且只適用於收到邀請的地址。對方接受邀請的方式見 [Accept an invitation](../../guides/portal/accept-an-invitation.md)。
+6. 閱讀 [What your organization can see](../../privacy/what-your-organization-can-see.md)，讓你能在成員錄製之前，告訴他們你看得到什麼、看不到什麼。成員自行選擇要把哪些錄製歸檔給你的團隊。
+7. 如果你要用鞋墊進行研究時段，請閱讀 [Get started with Data Lab](../../guides/apps/get-started-with-data-lab.md)。
+
+## 結果
+
+你有一個組織，擁有者帳號已驗證，裝置群中至少有一個裝置，團隊也已受邀。你知道每個角色可以看到什麼。
+
+## 如果無法運作
+
+- **受邀的人無法加入：** [Invitation problems](../../troubleshooting/invitation-problems.md)。
+- **裝置無法加入你的帳號或裝置群：** [A device will not add to my account](../../troubleshooting/device-wont-register.md)。
+- **藍牙無法使用：** [The browser cannot use Bluetooth](../../troubleshooting/bluetooth-unavailable.md)。
+- **其他問題：** 請寫信到 info@brilliantwear.com，並附上畫面上顯示的完整訊息。
+
+## 相關頁面
+
+- [Control who can see your data](../../privacy/control-who-can-see-your-data.md)
+- [Insoles and Sense at a glance](../../guides/devices/insole-and-sense-at-a-glance.md)
+- [如果你要穿戴 BrilliantWear，從這裡開始](start-as-a-wearer.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/start/zh-hant/what-you-need.md
+Audience: wear, run, build, ai | Product: platform | Last verified: 2026-12-14 portal@4161fd39
+
+# 使用 BrilliantWear 需要準備什麼
+
+各步驟的詳細指南目前只有英文版。
+
+要連接鞋墊或 Sense，你需要一個 BrilliantWear 帳號，以及一台有藍牙的 Windows 或 Mac 筆電或桌機，並安裝 Google Chrome。你可以用任何瀏覽器登入並查看錄製內容，手機也可以。
+
+## 帳號
+
+- 一個你可以收信的電子郵件地址，以及 10 個字元以上的密碼。入口網站網址：https://portal.brilliantwear.com/
+- 登入前，你要先開啟我們寄給你的驗證連結。請見 [Create a BrilliantWear account](../../guides/portal/create-an-account.md)。
+- 你可以用驗證器 App 加上兩步驟登入。請見 [Turn on two-step sign-in](../../guides/portal/turn-on-two-step-sign-in.md)。
+
+## 電腦與瀏覽器
+
+- **連接裝置：** Windows 或 Mac 筆電或桌機上的 Chrome。入口網站的設定指南有這項要求。**裝置**（Devices）頁面也提到 Microsoft Edge 和其他 Chromium 桌面瀏覽器，指南中的瀏覽器檢查也接受 Android 上的 Chrome 和 Edge。電腦需要有藍牙介面卡，並且已開啟。
+- **查看錄製內容、變更設定和管理組織：** 任何最新的瀏覽器。
+- **無法連接裝置：** iPhone 和 iPad 的瀏覽器、Safari 和 Firefox。如果你嘗試連接，入口網站會告訴你，並說明該怎麼做。請見 [The browser cannot use Bluetooth](../../troubleshooting/bluetooth-unavailable.md)。
+
+## 裝置
+
+- **鞋墊：** 左右各一隻，尺寸相同，可選 S、M、L 或 XL。請見 [Choose an insole size](../../guides/devices/choose-an-insole-size.md)。
+- **Sense：** 小型動作模組，可另外搭配足部感測器。
+- 各裝置量測什麼：[Insoles and Sense at a glance](../../guides/devices/insole-and-sense-at-a-glance.md)。
+
+## App
+
+目前這些 App 開放給所有人使用。每個 App 都有自己的網址，並用 **Continue with BrilliantWear** 登入。
+
+| App | 用途 | 網址 |
+|---|---|---|
+| Steady | 日常走路與平衡，與你自己的日常狀態比較 | https://steady.brilliantwear.com/ |
+| Burst | 跳躍與衝刺測試及競賽 | https://burst.brilliantwear.com/ |
+| Data Lab | 使用鞋墊的研究時段 | https://datalab.brilliantwear.com/ |
+
+## 語言與單位
+
+入口網站提供英文、西班牙文和繁體中文。你可以在登入頁面或 **設定**（Settings）中選擇語言。**設定** 也可以切換公制與英制。請見 [Switch between metric and imperial units](../../guides/portal/switch-units-and-theme.md)。
+
+## 限制
+
+- BrilliantWear 用於健康管理與研究。它顯示的任何內容都不是醫療評估、診斷或風險分數。
+- 壓力數值是感測器的原始數值，不是 kPa 或牛頓。請見 [Read pressure values](../../guides/devices/read-pressure-values.md)。
+- 如有問題或要回報狀況，請寫信到 info@brilliantwear.com，或在本儲存庫的 Discussions 發文。
+
+## 相關頁面
+
+- [如果你要穿戴 BrilliantWear，從這裡開始](start-as-a-wearer.md)
+- [如果你要為他人管理 BrilliantWear，從這裡開始](start-as-an-operator.md)
+- [如果你要在 BrilliantWear 上開發，從這裡開始](start-as-a-builder.md)
 
 ---
 
