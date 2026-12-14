@@ -1,7 +1,7 @@
 {
   "schema": "brilliantwear-guides/1",
   "generated": "2026-12-14",
-  "about": "Feature id -> knowledge-base article -> where it appears in the product -> who needs it. One source for in-product help, the Assistant, emails and AI agents.",
+  "about": "Feature id -> knowledge-base article -> where it appears in the product -> who needs it. One source for in-product help, assistants, emails and AI agents.",
   "kb": {
     "repo": "brilliantsole/BrilliantWear-Developer-Forum",
     "blob_base": "https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/",
@@ -862,7 +862,7 @@
     },
     {
       "id": "portal.partner",
-      "name": "Partner portal (brand, app, plan)",
+      "name": "Partner portal (brand and apps)",
       "surface": "portal",
       "article": "docs/partners/partner-portal.md",
       "appears_in": [
