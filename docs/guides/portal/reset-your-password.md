@@ -30,6 +30,7 @@ If you can sign in, you change your password in **Settings** and the portal sign
 ## Result
 
 The card shows **Password updated.** Every other browser or device signed in to your account is signed out, and you stay signed in on the one you used.
+
 ## If you cannot sign in and do not know your password
 
 The sign-in page asks for a password only. It has no **Forgot password** link. Email info@brilliantwear.com from the address you registered with, and say that you need your password reset.

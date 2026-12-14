@@ -9,7 +9,7 @@ This is the place to learn BrilliantWear, ask about it and fix the pages that te
 ## Start here
 
 - **You wear BrilliantWear insoles or Sense:** [Start if you wear BrilliantWear](https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/start/start-as-a-wearer.md)
-- **You run devices for other people** (a clinic, a team, a coach, a site): [Start if you run BrilliantWear for others](https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/start/start-as-an-operator.md)
+- **You run devices for other people** (a clinic, a team, a coach, a site): [Start if you run BrilliantWear for other people](https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/start/start-as-an-operator.md)
 - **You build with BrilliantWear:** [Start if you build on BrilliantWear](https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/start/start-as-a-builder.md)
 
 Not sure which one is you? Read [What you need to use BrilliantWear](https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/start/what-you-need.md) first.
