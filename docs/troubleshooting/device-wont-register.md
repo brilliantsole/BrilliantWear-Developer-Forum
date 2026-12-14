@@ -13,7 +13,7 @@ related:
 
 A connected device can still record when it is not on your account. If the setup guide says a device is registered to another account, already on your account, or would replace another, the sections below say what each message means and what to do.
 
-When you press **Add to my account**, the portal registers the device under its Bluetooth name, which is also its serial number, with the type and side you confirmed. Two things follow from that: a name belongs to one account at a time, and registering a device replaces any other device of the same type and side that your account holds (Sense, registered as a generic sensor, replaces nothing).
+When you press **Add to my account**, the portal registers the device under the name it shows over Bluetooth, with the type and side you confirmed. Two things follow from that: a name belongs to one account at a time, and registering a device replaces any other device of the same type and side that your account holds (Sense, registered as a generic sensor, replaces nothing).
 
 ## Registering this device would replace another
 
