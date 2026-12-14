@@ -25,6 +25,7 @@ The file is JSON, version `brilliantwear-guides/1`. It has these top-level keys:
 | `kb` | `repo`, `blob_base` and `raw_base`. Add an article path to `blob_base` to get the page on GitHub. Add it to `raw_base` to get the Markdown. |
 | `groups` | The three kinds of reader: `wear`, `run`, `build`, each with a short description. |
 | `checklists` | One short set-up list for each kind of reader. See below. |
+| `page_help` | A map from a portal route to the `id` of the feature whose page a "Help" link on that route opens. |
 | `features` | One entry per feature. |
 
 ## A feature entry

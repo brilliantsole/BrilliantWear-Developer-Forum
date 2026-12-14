@@ -137,6 +137,20 @@
       ]
     }
   },
+  "page_help": {
+    "/devices": "portal.devices.setup",
+    "/recordings": "portal.recordings.view",
+    "/recordings/:id": "portal.recordings.view",
+    "/organizations": "portal.org.create",
+    "/organizations/:id": "portal.org.invite",
+    "/access": "privacy.access",
+    "/develop": "portal.developer.mode",
+    "/app-store": "portal.app-store",
+    "/settings": "portal.account.two-step",
+    "/studies": "portal.studies",
+    "/fleet": "portal.fleet-console",
+    "/partner": "portal.partner"
+  },
   "features": [
     {
       "id": "portal.account.create",

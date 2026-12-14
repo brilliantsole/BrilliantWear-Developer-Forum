@@ -105,6 +105,13 @@ for (const [g, c] of Object.entries(data.checklists ?? {})) {
   }
 }
 
+// ---- page_help (optional in the file, checked when present): the article a page's Help link opens ----
+for (const [route, fid] of Object.entries(data.page_help ?? {})) {
+  if (!route.startsWith('/')) err(`page_help "${route}": a portal route starts with "/"`);
+  else portalRoutes.push({ where: `page_help ${route}`, route });
+  if (!ids.has(fid)) err(`page_help "${route}": feature "${fid}" is not in features`);
+}
+
 // ---- routes (only with --routes) ----
 function loadRoutes(file) {
   const text = readFileSync(file, 'utf8').trim();
