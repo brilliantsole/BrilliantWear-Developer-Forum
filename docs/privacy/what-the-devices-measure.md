@@ -18,7 +18,7 @@ The insoles measure how hard you press on the ground and how your foot moves. Th
 
 ### What the insoles sense
 
-Each Brilliant Sole insole has three kinds of parts, as the product page lists them:
+Each insole has three kinds of parts, as the product page lists them:
 
 - **Pressure points** under the sole. Each point reports how hard it is pressed. The values are raw sensor values, not kilopascals or newtons.
 - **A motion sensor** with an accelerometer, a gyroscope and a magnetometer. It gives acceleration, rotation, orientation, gravity and step detection.
@@ -32,7 +32,7 @@ Brilliant Sense is a small module you wear on a wrist, ankle, leg or shoe. It me
 
 ### What reaches BrilliantWear
 
-With the BrilliantWear SDK, a device connects straight to your app. In a browser, that is over Web Bluetooth. Nothing goes to the BrilliantWear cloud unless you record or share through it.
+With the BrilliantWear SDK, a device connects straight to your app. In a browser, that is over Web Bluetooth. A recording reaches the BrilliantWear cloud only if an app you use sends it there. The BrilliantWear phone app (the hub) also reports to the cloud while it is connected, without any recording: device health (battery, charging state, signal, link quality, firmware version and last seen) and details of the phone (platform, model, language, system and app version). This page covers the SDK path. It does not list everything the phone app sends.
 
 ### What a recording stores
 
@@ -53,7 +53,7 @@ The portal's recorder can also record your webcam next to the sensors. The camer
 3. After you allow it, the recorder shows the live picture: "Live preview · frame the shot, then Start Recording". Nothing is saved until you start the recording.
 4. Unticking the box turns the camera off.
 
-The camera and the microphone stay off unless you turn them on. The browser asks your permission before the camera opens. If your plan does not include the webcam, the box is greyed out and the camera never opens.
+The camera and the microphone stay off unless you turn them on. The browser asks your permission before the camera opens. If your plan does not include the webcam, the box is grayed out and the camera never opens.
 
 A saved video appears on the recording's page under **Video tracks**, with **Download** and **Delete**. If you filed the recording to a team, the team's owners and admins can see the video too. See [What your organization can see](what-your-organization-can-see.md).
 
