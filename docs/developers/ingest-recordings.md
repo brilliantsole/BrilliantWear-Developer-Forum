@@ -170,6 +170,7 @@ The API sets `durationSeconds` from `startedAt` to `endedAt`. The same call can 
 GET /v1/recordings/<recording-id>/sensor-data?type=acceleration&limit=10
 ```
 
+<!-- doctest: check hook=sensor-data-params target=stack -->
 | Parameter | Rule |
 |---|---|
 | `type` | A sensor type from this page. Leave out for all types. An unknown type returns `[]` |
@@ -215,6 +216,7 @@ The second call returned `200` and no `counts`, which is the idempotency answer.
 
 ## Limits
 
+<!-- doctest: check hook=ingest-limits target=stack -->
 | Limit | Value |
 |---|---|
 | Frames per request | 1 to 50,000 |

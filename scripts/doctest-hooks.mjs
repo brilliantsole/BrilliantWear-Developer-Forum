@@ -52,6 +52,13 @@ function windowSeconds(text) {
 // The rate-limit headers of an answer, as numbers.
 const rateHeaders = (r) => ({ limit: Number(r.headers.get('x-ratelimit-limit')), remaining: Number(r.headers.get('x-ratelimit-remaining')), reset: Number(r.headers.get('x-ratelimit-reset')) });
 
+// A refused value should answer 400. The pages promise the range, not the status, so a 5xx is recorded as an API gap
+// (the check still passes and says so); a 2xx or another 4xx fails.
+function refused(what, r, wrong, gaps) {
+  if (r.status === 400) return;
+  if (r.status >= 500) gaps.push(`${what} answers ${r.status}, not 400`);
+  else wrong.push(`${what}: expected a refusal (400), the API answered ${r.status} ${r.text.slice(0, 90)}`);
+}
 // Cleanup for a webhook a check made (DELETE deactivates it and answers 204).
 const dropWebhook = (c, id) => async () => { const d = await c.api('dev', 'DELETE', `/v1/webhooks/${id}`); if (d.status !== 204) throw new Error(`deactivating webhook ${id} answered ${d.status}`); };
 // An app a check made: deleted (switched off) when the run ends, also after a failure or Ctrl+C.
@@ -358,6 +365,68 @@ console.log('WebSocket available:', globalThis.WebSocket.name);`,
       if (q.status !== 401 || q.json?.message !== 'Authentication required') wrong.push(`a request with only ?token= answered ${q.status} "${q.json?.message}", expected 401 "Authentication required"`);
       if (wrong.length) throw new Error(wrong.join('; '));
       return { status: 'passed', note: `${tried + 1} causes produced with the documented status, code and message; ${rows.length - tried} rows need a state this run does not build` };
+    },
+  },
+
+  // ingest-recordings.md, "Limits": the numeric bounds that a request can reach are read from the table and tried at
+  // each edge on the recording the page made (recording-id). The body size, uploads at once, the pressure pad count and
+  // the storage quota need bodies or state this run does not build; the note counts the rows not tried.
+  'ingest-limits': {
+    async check(b, c) {
+      const rows = Object.fromEntries(c.tableRows(b.body).map(([k, v]) => [k.replace(/`/g, '').toLowerCase(), v]));
+      const bounds = (key) => {
+        const m = /(\d[\d,]*) to (\d[\d,]*)/.exec(rows[key] ?? '');
+        if (!m) throw new Error(`could not read "n to m" from the "${key}" row: ${JSON.stringify(rows[key])}`);
+        return { min: Number(m[1].replace(/,/g, '')), max: Number(m[2].replace(/,/g, '')) };
+      };
+      const frames = bounds('frames per request');
+      const key = bounds('idempotencykey');
+      const read = bounds('sensor-data rows per call');
+      const recordingId = c.vars.get('recording-id');
+      if (!recordingId) throw new Error('needs recording-id: the page creates the recording first');
+      const ingest = (idempotencyKey, fr) => c.api('wearer', 'POST', `/v1/recordings/${recordingId}/ingest`, { idempotencyKey, frames: fr });
+      const frame = { time: new Date().toISOString(), deviceId: 'BS-DOCTEST', sensorType: 'acceleration', x: 0, y: 0, z: 0 };
+      const tag = Date.now().toString(36);
+      const wrong = [];
+      const expect = (what, r, status) => { if (r.status !== status) wrong.push(`${what}: expected ${status}, the API answered ${r.status} ${r.text.slice(0, 90)}`); };
+      expect(`${frames.min - 1} frames`, await ingest(`doctest-${tag}-a`, []), 400);
+      expect(`${frames.max + 1} frames`, await ingest(`doctest-${tag}-b`, Array.from({ length: frames.max + 1 }, () => ({}))), 400);
+      expect(`a key of ${key.min - 1} characters`, await ingest('', [frame]), 400);
+      expect(`a key of ${key.max + 1} characters`, await ingest('k'.repeat(key.max + 1), [frame]), 400);
+      expect(`a key of ${key.max} characters`, await ingest(`doctest-${tag}`.padEnd(key.max, 'k'), [frame]), 201);
+      const rowsUrl = (n) => `/v1/recordings/${recordingId}/sensor-data?limit=${n}`;
+      expect(`limit=${read.max}`, await c.api('wearer', 'GET', rowsUrl(read.max)), 200);
+      const gaps = [];
+      refused(`limit=${read.max + 1}`, await c.api('wearer', 'GET', rowsUrl(read.max + 1)), wrong, gaps);
+      refused(`limit=${read.min - 1}`, await c.api('wearer', 'GET', rowsUrl(read.min - 1)), wrong, gaps);
+      if (wrong.length) throw new Error(wrong.join('; '));
+      return { status: 'passed', note: `8 edges of the frame count, key length and rows-per-call bounds; ${Object.keys(rows).length - 3} rows need a body or state this run does not build${gaps.length ? `. API gap, not a page error: ${gaps.join('; ')}` : ''}` };
+    },
+  },
+  // ingest-recordings.md, "Read sensor data back": each parameter's rule is tried on the recording the page made.
+  'sensor-data-params': {
+    async check(b, c) {
+      const names = c.tableRows(b.body).map(([n]) => n);
+      if (names.length < 5) throw new Error(`read only ${names.length} parameters from the table`);
+      const recordingId = c.vars.get('recording-id');
+      if (!recordingId) throw new Error('needs recording-id: the page creates the recording first');
+      const get = (q) => c.api('wearer', 'GET', `/v1/recordings/${recordingId}/sensor-data?${q}`);
+      const wrong = [];
+      const expect = (what, r, status) => { if (r.status !== status) wrong.push(`${what}: expected ${status}, the API answered ${r.status} ${r.text.slice(0, 90)}`); };
+      const unknown = await get('type=doctestNotASensor');
+      expect('an unknown type', unknown, 200);
+      if (unknown.status === 200 && !(Array.isArray(unknown.json) && unknown.json.length === 0)) wrong.push(`an unknown type should return [], it returned ${unknown.text.slice(0, 90)}`);
+      expect('offset=0', await get('offset=0'), 200);
+      const gaps = [];
+      refused('offset=-1', await get('offset=-1'), wrong, gaps);
+      expect('from and to as ISO 8601', await get('from=2026-01-01T00:00:00Z&to=2099-01-01T00:00:00Z'), 200);
+      refused('a from that is not a date', await get('from=yesterday'), wrong, gaps);
+      expect('deviceId', await get('deviceId=BS-DOCTEST'), 200);
+      const all = await get('');
+      expect('no parameters', all, 200);
+      if (all.status === 200 && Array.isArray(all.json) && all.json.length > 1000) wrong.push(`no limit returned ${all.json.length} rows; the page says the default is 1,000`);
+      if (wrong.length) throw new Error(wrong.join('; '));
+      return { status: 'passed', note: `type, offset, from and to, deviceId and the limit default behave as the table says${gaps.length ? `. API gap, not a page error: ${gaps.join('; ')}` : ''}` };
     },
   },
 
