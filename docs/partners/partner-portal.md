@@ -47,7 +47,7 @@ Inviting the same address again replaces the pending invite for that role. You c
 ### Change a role or remove someone
 
 - `PATCH /v1/organizations/<org-id>/members/<user-id>` with `{ "role": "ADMIN" }` or `"MEMBER"`. Owners only through this route. An owner's role cannot change.
-- `PATCH /v1/workspaces/<org-id>/people/<user-id>` with `{ "role": "admin" }` or `"viewer"`. Admins can use this route. You cannot change your own role.
+- `PATCH /v1/workspaces/<org-id>/people/<user-id>` with `{ "role": "admin" }` or `"viewer"`. Admins can use this route, in enterprise organizations only: in a hardware-partner organization it answers `404` and only the owner changes roles. You cannot change your own role.
 - `DELETE /v1/organizations/<org-id>/members/<user-id>` removes a member. `OWNER` or `ADMIN`. The owner cannot be removed. Removing a person returns any device assigned to them to the pool, and cancels their unused join links.
 
 ## Devices in use
@@ -92,7 +92,7 @@ Nothing in the portal's device or phones views includes sensor samples or record
 
 ## Modules
 
-Areas of the platform can be switched off for an organization. A switched-off area answers its routes with `403` and code `MODULE_OFF`, and the portal hides its pages. Switches apply only where BrilliantWear has turned them on, so ask your BrilliantWear contact which areas are on for your organization. The modules a partner meets are "Partner platform" (`/v1/brands`, `/v1/partners`), "Fleet console" and "Developer MCP server". BrilliantWear switches modules; you cannot switch your own.
+Areas of the platform can be switched off for an organization. A switched-off area answers its routes with `403` and code `MODULE_OFF`, and the portal hides its pages. Switching is in effect only where BrilliantWear has enabled it; until then every area is on. Ask your BrilliantWear contact which areas are switched off for your organization. The modules a partner meets are "Partner platform" (`/v1/brands`, `/v1/partners`), "Fleet console" and "Developer MCP server". BrilliantWear switches modules; you cannot switch your own.
 
 ## Limits
 

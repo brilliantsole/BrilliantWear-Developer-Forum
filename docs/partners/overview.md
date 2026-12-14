@@ -49,7 +49,7 @@ An invite carries one of two roles. Pending invites hold no role until they are 
 | Role | What it can do |
 |---|---|
 | `OWNER` | Everything an admin can do, plus delete the organization (only after every other member is removed), accept the organization's terms, and accept a partner's device-fact offer. An owner cannot be invited, removed or have their role changed. |
-| `ADMIN` | Rename the organization, invite and remove members, change members' roles (not the owner's or their own), edit the brand and its app list, register and manage apps, offer device-fact grants (partners), end a grant. |
+| `ADMIN` | Rename the organization, invite and remove members, change members' roles in an enterprise organization (not the owner's or their own; in a hardware-partner organization only the owner changes roles), edit the brand and its app list, register and manage apps, offer device-fact grants (partners), end a grant. |
 | `MEMBER` | See the organization and its member list. The portal shows this as "viewer" in team pages. |
 
 A few more roles exist for narrower jobs. `FLEET_MANAGER` can view and assign devices in the organization's device list and see its phones view. `APP_OWNER` and `APP_COLLABORATOR` belong to a registered app. BrilliantWear sets these roles; the invite route accepts only `ADMIN` and `MEMBER`.
@@ -68,7 +68,7 @@ Every grant, offer and read is written to an audit log before an answer is retur
 
 ### What is on for your organization
 
-Areas of the platform are switched per organization. Without a switch an area is on. The partner area (`/v1/brands`, `/v1/partners`), the Fleet console and the developer MCP server can each be switched off for an organization by BrilliantWear. A signed-in request to a switched-off area answers `403` with code `MODULE_OFF`. Switches apply only where BrilliantWear has turned them on. Ask your BrilliantWear contact which areas are on for your organization.
+Areas of the platform are switched per organization. Without a switch an area is on. The partner area (`/v1/brands`, `/v1/partners`), the Fleet console and the developer MCP server can each be switched off for an organization by BrilliantWear. A signed-in request to a switched-off area answers `403` with code `MODULE_OFF`. Switching is in effect only where BrilliantWear has enabled it; until then every area is on. Ask your BrilliantWear contact which areas are switched off for your organization.
 
 A brand is public only after BrilliantWear sets it active, and a customer fleet exists only after it is created for the customer. Where a page says "available to organizations BrilliantWear has set up", ask your BrilliantWear contact whether yours is.
 
@@ -81,7 +81,7 @@ A brand is public only after BrilliantWear sets it active, and a customer fleet 
 
 ## Limits
 
-- Brand writes, the picker and `GET /v1/brands/managed` accept signed-in users only. App tokens and API keys are refused on every write. Reads of a live brand need no sign-in.
+- Brand writes, the app picker (`GET /v1/brands/<brand-id>/available-apps`, for managers) and `GET /v1/brands/managed` accept signed-in users only. App tokens and API keys are refused on every write. Reads of a live brand need no sign-in.
 - There is no platform-administrator pass on device-fact or developer-data reads. BrilliantWear staff are held to the same rules.
 - Money, plans and prices are not self-serve and are not covered here.
 - A partner organization and its brand are created by BrilliantWear. A brand goes live only when BrilliantWear sets it active.

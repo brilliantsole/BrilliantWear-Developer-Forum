@@ -20,7 +20,7 @@ A BrilliantWear sensor reading looks different in each of the three places you m
 |---|---|---|
 | `brilliantwear`, Bluetooth straight to a device | An event whose `message` holds the value, such as `message.pressure` | This page |
 | `@brilliantwear/sdk` | A frame `{ deviceId, sensorType, timestamp, x, y, z }`. It never carries `w` or per-pad `sensors` | This page |
-| The raw relay message | The same, plus `w` or `sensors` for some sensors | This page |
+| The raw relay message | A batch whose frames carry `timestamp`, `x`, `y`, `z`, plus `w` or `sensors` for some sensors. `deviceId` and `sensorType` sit on the message | This page |
 | The REST API, `POST /v1/recordings/<id>/ingest` | A frame with `time`, `deviceId`, `sensorType` and the values | [Ingest recordings](ingest-recordings.md) |
 
 The three shapes are not interchangeable. Convert at the edge of your app.

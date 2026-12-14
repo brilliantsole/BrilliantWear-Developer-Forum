@@ -85,7 +85,7 @@ A message is at most 4 KB. A viewer may send 50 messages a second, with bursts o
 |---|---|---|
 | `ping` | | Answered with `pong` |
 | `devices/list` | | Answered with `devices/list/response` |
-| `sensor/subscribe` | `deviceId`, `sensorType`, optional `intervalMs` | Start a stream. `intervalMs` is rounded to a multiple of 5 and held between 20 and 1000 |
+| `sensor/subscribe` | `deviceId`, `sensorType`, optional `intervalMs` | Start a stream. The BrilliantWear phone hub rounds `intervalMs` to a multiple of 5 and holds it between 20 and 1000 |
 | `sensor/unsubscribe` | `deviceId`, `sensorType` | Stop a stream |
 | `ble/scan/start`, `ble/scan/stop`, `ble/connect`, `ble/disconnect` | | Always answered with `error` `UNSUPPORTED`. Bluetooth is controlled on the phone |
 

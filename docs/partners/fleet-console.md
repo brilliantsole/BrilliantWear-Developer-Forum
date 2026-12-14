@@ -61,7 +61,7 @@ The customer stays in control:
 
 Needs an accepted `OWNER` or `ADMIN` of a hardware partner organization that owns a brand, with two-step sign-in.
 
-1. Call `POST /v1/fleet/partners/<partner-org-id>/customers` with `{ "name": "<customer name>", "ownerEmail": "<address>", "status": "TRIAL" }` and a step-up token. `status` is `TRIAL` or `ACTIVE`. The fleet gets the `STANDARD` compliance profile unless BrilliantWear has agreed another with you.
+1. Call `POST /v1/fleet/partners/<partner-org-id>/customers` with `{ "name": "<customer name>", "ownerEmail": "<address>", "status": "TRIAL" }` and a step-up token. `status` is `TRIAL` or `ACTIVE`. Leave `complianceProfile` out and the fleet gets `STANDARD`.
 2. The API creates an enterprise organization and a fleet linked to you, with no owner, and emails the first owner an invitation that lasts 7 days. You join nothing.
 3. The first owner accepts. They become the owner of the fleet and of the organization.
 

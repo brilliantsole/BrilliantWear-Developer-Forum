@@ -13,7 +13,7 @@ related:
 
 # Branded apps
 
-A hardware partner has a brand: a display name, a key color, an optional logo, and an ordered list of BrilliantWear apps its customers see. A brand can only narrow the public catalog: it lists apps the registry has released, plus any app BrilliantWear has offered to your brand. Anyone can read a live brand without signing in. Your owners and admins edit it. BrilliantWear creates the brand and sets it live.
+A hardware partner has a brand: a display name, a key color, an optional logo, and an ordered list of BrilliantWear apps its customers see. A brand can only narrow the public catalog: it lists released apps. Signed-in readers also see any app BrilliantWear has offered to your brand. Anyone can read a live brand without signing in. Your owners and admins edit it. BrilliantWear creates the brand and sets it live.
 
 The examples use an invented brand called "Acme Wearables" with the id `acme-wearables`. Request and response shapes come from the API source and were not run against the live API from this page. Base URL: `https://api.brilliantwear.com`.
 

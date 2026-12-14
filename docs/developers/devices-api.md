@@ -74,9 +74,9 @@ Content-Type: application/json
 | Field | Required | Rule |
 |---|---|---|
 | `serialNumber` or `id` | One of them | 1 to 100 characters. If you send both they must be equal |
-| `deviceType` | Yes | One of the types in the table above |
+| `deviceType` | Yes | `insole` for an insole, otherwise `generic`. Other values exist and are not documented here |
 | `deviceSide` | No | `left` or `right` |
-| `placement` | No | `foot-left`, `foot-right`, `hand-left`, `hand-right`, `wrist-left`, `wrist-right`, `ankle-left`, `ankle-right`, `head`, `ear-left` or `ear-right` |
+| `placement` | No | `foot-left`, `foot-right`, `wrist-left`, `wrist-right`, `ankle-left` or `ankle-right`. Other values exist and are not documented here |
 | `model`, `vendor` | No | Up to 100 characters |
 | `platform` | No | Up to 40 characters |
 | `hardwareRevision` | No | Up to 64 characters |

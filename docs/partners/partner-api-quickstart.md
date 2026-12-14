@@ -64,7 +64,7 @@ Every request below is shown with placeholders. The shapes come from the API sou
    GET /v1/registry/apps
    ```
 
-   Each app in `apps` has a `slug`. Only released apps appear here. Choose the slugs you want and their order.
+   Each app in `apps` has a `slug`. Only released apps appear here. Apps BrilliantWear has offered to your brand are listed for managers at `GET /v1/brands/<brand-id>/available-apps`. Choose the slugs you want and their order.
 
 7. **Set your brand's app list.**
 

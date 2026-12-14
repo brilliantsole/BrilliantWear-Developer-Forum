@@ -51,7 +51,7 @@ You are on **Home**. Five tabs run along the bottom or side: **Home**, **Progres
 | Readiness Check | Three easy-max jumps against your own baseline. | No |
 | Broad Jump | Horizontal distance. Burst marks it beta. | No |
 
-Your **Burst Score** is a 0 to 100 number that compares you with athletes your age. It appears once you have a Vertical plus one more test. Settings has a **Units** choice, **in · ft** or **cm · m**. Burst stores heights and distances in centimetres.
+Your **Burst Score** is a 0 to 100 number that compares you with athletes your age. It appears once you have a Vertical plus one more test. Settings has a **Units** choice, **in · ft** or **cm · m**. Burst stores heights and distances in centimeters.
 
 Only sensor-verified results count on public boards. Results from simulated insoles, and everything in the demo, stay off boards and leagues.
 

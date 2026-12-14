@@ -9,4 +9,6 @@ These are drafts for the first posts in this repository's Discussions. Nothing h
 | `qa-*.md` | Q&A | Starter questions with answers, each pointing to the page that holds the full answer |
 | `developers-*.md` | Developers | Starter questions from builders, each with the answer and the page that holds the detail |
 
+The Q&A and Developers posts use `mark_answered: true`, which works only if both categories are in Question and Answer format.
+
 Rules for every seed post: say only what is live today, link to the page that holds the detail, never name people or customers, and keep the first two sentences a complete answer.

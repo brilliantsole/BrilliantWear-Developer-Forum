@@ -58,7 +58,7 @@ You can drive a haptic motor from the public SDK. It offers a library of named e
 - Physical size, weight, water resistance and operating temperature are not published, so this page gives none.
 - The insole length for each size is not published. See [Choose an insole size](choose-an-insole-size.md).
 - No accuracy figure for pressure or motion is published, and there is no validation study.
-- Charging hardware, light behaviour and care instructions are not covered here because BrilliantWear has not published them.
+- Charging hardware, light behavior and care instructions are not covered here because BrilliantWear has not published them.
 
 ## Errors
 

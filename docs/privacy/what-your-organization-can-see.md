@@ -31,10 +31,9 @@ The organization's **Enterprise admin** role also reads studies. Other roles hol
 
 ### Your devices and phones
 
-Owners, admins and fleet managers can see the phones your organization's devices connect to: the platform, system and app version, and which devices are on each phone. They see your name only if they assigned you a device that is on that phone. They never see a phone name, an IP address or a location. Details: [Partner portal](../partners/partner-portal.md#the-phones-view).
+Owners, admins and fleet managers can see the phones your organization's devices connect to: the platform, model, system and app version, whether the phone is active and when it was last seen, which of the organization's devices are on it with their firmware and battery percentage, the organization's own apps you use, and app and system updates since its device arrived. They see your email address only if they assigned you a device that is on that phone. They never see a phone name, an IP address or a location. Details: [Partner portal](../partners/partner-portal.md#the-phones-view).
 
 An organization's owner can also accept an offer from the maker of its devices. The maker can then read a fixed set of facts about the devices it made: serial number, type, side, size, status, firmware versions, a battery band (never the percentage) and the day of the last check-in. It cannot read recordings, sensor data or people. Members are not asked one by one. Details: [Data grants](../partners/data-grants.md#device-info-grant-facts-about-devices-you-made). These reads appear under **Who looked** on the Access page, as a person with a partly hidden email address.
-
 
 ### Your recordings
 
@@ -51,7 +50,7 @@ Owners, admins and fleet managers can add devices to the organization's **Device
 
 ### Studies
 
-Enrolling in a study does not hand the study your recordings. You choose which recordings to contribute. The people who run the study (owners, admins, enterprise admins and clinicians of the organization that runs it) can read the recordings contributed to it. On the Access page, **Withdraw** ends your enrolment; the screen says "Nothing new goes to the study. Recordings you already contributed stay with it." The list a study team sees includes a contribution only while you are still enrolled and your consent is still active.
+Enrolling in a study does not hand the study your recordings. You choose which recordings to contribute. The people who run the study (owners, admins, enterprise admins and clinicians of the organization that runs it) can read the recordings contributed to it. On the Access page, **Withdraw** ends your enrollment; the screen says "Nothing new goes to the study. Recordings you already contributed stay with it." The list a study team sees includes a contribution only while you are still enrolled and your consent is still active.
 
 ## What it means for you
 
