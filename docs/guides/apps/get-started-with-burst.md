@@ -26,13 +26,13 @@ Burst measures athletic performance for training and fun. Its own note says: "It
 ## Steps
 
 1. Open `https://burst.brilliantwear.com/`. The first screen shows the BURST title and "HOW EXPLOSIVE ARE YOU?" with three buttons: **Let's go · about a minute**, **Try the demo (no insoles)** and **I already have an account**.
-2. Select **Let's go · about a minute**. The screen titled **When were you born?** has a month list and a year list. Burst says it compares you with athletes your age and keeps only the month and year. Select **Continue**.
+2. Select **Let's go · about a minute**. The screen titled **When were you born?** has a month list and a year list. Burst says it compares you with athletes your age Select **Continue**.
 3. On the screen titled **Step into your insoles.**, put both insoles in your shoes. Burst brings back insoles this browser used before. The screen reads **Waiting for both insoles…** until both are there. If they do not show up by themselves, select **Find insoles**. Your browser opens its own list of nearby devices. Choose one insole. Select **Find insoles** again for the other, because the browser adds one device per pick. When both are connected the screen reads **Insoles live** and asks you to stand still. Select **Continue**.
 4. Charge-Up calibration starts. It takes about 20 seconds. First it says **STAND TALL. BE STILL.** and may say **Shift a little** left or right to even out your weight. Then it says **3 SMALL HOPS**. Hop three times, only high enough to clear the floor. It ends on **DIALED IN.** If you hear no tones, Burst suggests you check your silent switch.
 5. Take your first jump. The test is **Vertical**: a jump straight up off both feet, arms free. The coach reads: "Arms free. Swing them. Quick dip, then explode straight up. Land where you took off, legs nearly straight." Stand still until the screen reads **LOCKED · jump when ready**, then jump.
-6. On **Where does that rank?**, choose **Men**, **Women** or **Open** under **Compete in**. Open means everyone together. Under **Where do you train?** you can enter a postal code for your area, or select **Skip · rank me nationally and globally**. Burst says it uses a postal code only, never GPS, and shows your area, never the code. Select **Rank me**.
+6. On **Where does that rank?**, choose **Men**, **Women** or **Open** under **Compete in**. Open means everyone together. Under **Where do you train?** you can enter a postal code for your area, or select **Skip · rank me nationally and globally**. Select **Rank me**.
 7. Burst shows your tier for that jump. The six tiers are Spark, Charge, Surge, Blaze, Nova and Supernova, and norms are marked "Early norms" until community data replaces them. You can take **2 more jumps · best of 3**.
-8. On **Save it. Get ranked.**, choose **Continue with BrilliantWear**, **Email me a code**, or **Later**. With an email code, type the 6-digit code on **Enter your 6-digit code**. Signed-out results stay on your device and move to your account when you sign in.
+8. On **Save it. Get ranked.**, choose **Continue with BrilliantWear**, **Email me a code**, or **Later**. With an email code, type the 6-digit code on **Enter your 6-digit code**. If you choose **Later**, Burst shows **Saved on this device only · Save to account** on your results. Select **Save to account** to keep them.
 9. After you sign in, Burst asks **What should we call you?** Type a name or select **Skip for now**.
 
 ## Result
@@ -62,7 +62,7 @@ Only sensor-verified results count on public boards. Results from simulated inso
 - **Burst says "NO STEP-IN · Hold still for a second before you jump."** Stand still a second before the dip.
 - **Burst says "COULDN'T READ THAT ONE · Check your insoles sit flat, then go again."** Reseat the insoles in your shoes and jump again.
 - **You want to try Burst without insoles.** Select **Try the demo (no insoles)**. The banner reads "DEMO · simulated insoles · results aren't ranked".
-- **Burst asks you to calibrate again.** Burst recalibrates when your stored calibration is older than 20 minutes or the insoles are new.
+- **Burst asks you to calibrate again.** Burst asks for the short Charge-Up again after some time, or when the insoles are new. Run it again.
 
 ## Related
 

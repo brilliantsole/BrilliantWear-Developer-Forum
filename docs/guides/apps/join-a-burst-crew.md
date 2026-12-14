@@ -48,7 +48,7 @@ Members of your crew see:
 - Your name and avatar. Adults type their own name. Burst generates names for ages 13 to 17.
 - Your personal bests, tiers and streaks, shown as moments the crew can react to with six preset reactions.
 - How many days you trained this week, and when you last trained ("Trained today", "Trained yesterday").
-- Your place on the crew board, which you can sort by **Gain**, **Streaks** or **Sessions**. Gain compares each member with their own earlier results, not with the others.
+- Your place on the crew board, which you can sort by **Gain**, **Streaks** or **Sessions**.
 
 Burst's own text says readiness and balance gaps are never posted to a crew.
 
@@ -61,7 +61,7 @@ Ghost mode hides you from public boards. Burst says: "Ghost mode is on. Your cre
 - Invite codes: 8 characters, one use, 7 days. A crew can have up to 30 open invites. One person can make up to 20 invites a day.
 - Emailed invites: up to 10 a day from one person, and one address can receive up to 3 crew invite emails a day. Past a limit, share the code yourself.
 - Ages 13 to 17 can be in crews but cannot email or text invites, and their crew names are generated. They share the code in person or let others scan it.
-- Text invites need Burst's texting switched on. It was off on 14 Dec 2026, so Burst did not show **Text an invite**.
+- Text invites need Burst's texting switched on. It is off as of 14 Dec 2026, so Burst does not show **Text an invite**.
 
 ## Leave or remove
 

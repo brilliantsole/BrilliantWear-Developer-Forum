@@ -12,7 +12,7 @@ related:
 
 # Control who can see your data
 
-Open **Access** in the portal to see every app, person and study that can see your data right now, and to take any of them away with one button. Removing access takes effect immediately.
+Open **Access** in the portal to see the apps, people and studies it lists, and to take any of them away with one button. Removing access takes effect immediately. **Access** is not the only privacy control. The **Privacy & data** card in **Settings** has its own switches, and each one has a note that says what it does.
 
 ## Before you start
 

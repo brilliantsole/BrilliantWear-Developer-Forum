@@ -47,7 +47,7 @@ If you have no general access consent yet, **Confirm** also records one in your 
 2. Select **Withdraw** on the study.
 3. Your browser asks **Withdraw from this study?** Confirm.
 
-The study leaves the list. The portal has no pause: you are either enrolled or withdrawn. Nothing new goes to the study after you withdraw. Recordings you already contributed stay with it. You can also use **Withdraw** under **Studies** on the **Access** page; the steps are in [Control who can see your data](../../privacy/control-who-can-see-your-data.md). You can enroll again later if the study is still **RECRUITING**.
+The study leaves the list. The portal has no pause: you are either enrolled or withdrawn. Nothing new goes to the study after you withdraw. After you withdraw, the study no longer sees your recordings. You can also use **Withdraw** under **Studies** on the **Access** page; the steps are in [Control who can see your data](../../privacy/control-who-can-see-your-data.md). You can enroll again later if the study is still **RECRUITING**.
 
 ## If it does not work
 

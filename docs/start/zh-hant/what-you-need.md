@@ -19,7 +19,7 @@ related:
 
 ## 帳號
 
-- 一個你可以收信的電子郵件地址，以及 10 個字元以上的密碼。入口網站網址是 https://portal.brilliantwear.com/。
+- 一個你可以收信的電子郵件地址，以及 10 個字元以上的密碼。入口網站網址：https://portal.brilliantwear.com/
 - 登入前，你要先開啟我們寄給你的驗證連結。請見 [Create a BrilliantWear account](../../guides/portal/create-an-account.md)。
 - 你可以用驗證器 App 加上兩步驟登入。請見 [Turn on two-step sign-in](../../guides/portal/turn-on-two-step-sign-in.md)。
 

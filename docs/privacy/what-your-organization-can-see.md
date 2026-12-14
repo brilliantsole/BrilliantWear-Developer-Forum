@@ -50,14 +50,13 @@ Enrolling in a study does not hand the study your recordings. You choose which r
 
 - If you are a **wearer**, your organization sees a recording only if you file it to the team, and you can check this any time on **Access** and on each recording's page.
 - If you **run** an organization, you see the member list, the device fleet, studies, and the recordings members file to your team, if you are an owner or admin. You do not see recordings members keep as **Only me**.
-- If you are an **owner** and your account is deleted, the longest-standing admin, or else the longest-standing member, becomes owner. A team nobody else joined is closed.
+- If you are an **owner** and your account is deleted, ownership passes to another member of the team. A team nobody else joined is closed.
 - Removing a member (owners and admins can) ends their team access and unassigns devices assigned to them. Their recordings stay in their own account.
 
 ## Limits
 
 - This page covers what the organization and recording code define. It does not state what a role other than the ones in the table can see.
 - A team's owners and admins read a filed recording as you recorded it. It is not anonymized.
-- Records an organization keeps about its own work stay with it after you delete your account. See [Export or delete your data](export-or-delete-your-data.md).
 
 ## Related
 

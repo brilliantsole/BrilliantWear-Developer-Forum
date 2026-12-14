@@ -23,8 +23,8 @@ Open **App store** in the portal, find the app, and select **Launch** to open it
 1. In the left menu, under **Apps**, select **App store**.
 2. Look at the cards. Each shows the app's name, one line about it, and a chip for each kind of device it works with.
 3. To narrow the list, type in **Search apps**, or choose a chip. Under **Category**, **All apps** shows everything. Under **Works with**, **All devices** shows everything.
-4. Select an app's name, or **Details**, to open its page. It shows a longer description.
-5. Select the button on the card, or the one at the bottom of the page:
+4. Select an app's name, or **Details**, to open its details. They show a longer description.
+5. Select the button on the card, or the one in the details:
    - **Launch** opens the app in a new browser tab, on the app's own website. This is the button for **Steady**, **Burst** and **Data Lab**.
    - **Install** adds the app to your account. The portal shows no message when you select it, and the button does not change.
 6. If the app asks to read your data, it sends you to a BrilliantWear page headed **Authorize app**. Read the permissions, then select **Approve** or **Deny**. What you see there is described in [What apps can see](../../privacy/what-apps-can-see.md).

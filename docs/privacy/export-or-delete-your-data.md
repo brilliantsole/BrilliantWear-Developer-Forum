@@ -45,13 +45,6 @@ The file contains your profile (email address, whether it is verified, plan, whe
 
 The page then says **Deletion cancelled**: "Your account stays as it is."
 
-### Turn on the California opt-out
-
-1. In **Privacy & data**, find **CCPA: do not sell or share** with the note "California privacy opt-out for personal information."
-2. Switch it on. Switch it off the same way. The choice is saved on your account.
-
-If your browser sends the Global Privacy Control signal and you are signed in to the portal, the note adds "Your browser sends the Global Privacy Control signal — this opt-out is applied automatically." The portal turns the switch on for you once per browser. If you switch it off afterwards, the portal does not turn it on again in that browser.
-
 ## Result
 
 **After a download:** you hold a file with your account data. Your account and recordings are unchanged.
@@ -60,11 +53,10 @@ If your browser sends the Global Privacy Control signal and you are signed in to
 
 - Your recordings are deleted, with their sensor data, videos and files.
 - Your devices are released, so another person can register them.
-- Your sign-in details, your two-step sign-in settings, and the data each BrilliantWear app kept for you are deleted or anonymized.
 - Every sign-in of yours on a session or an app stops working as the deletion starts.
-- You leave the organizations you belong to. A personal workspace is closed. If you were the only owner of a team, the longest-standing admin, or else the longest-standing member, becomes its owner.
+- You leave the organizations you belong to. If you were the only owner of a team, ownership passes to another member of it.
 
-**What is kept**, as the completion email says: a minimal record that the account existed and was deleted, and the security log of account activity. Records a team or organization you belonged to keeps about its own work stay with it. Anonymized data that was shared in datasets before your request cannot be recalled. Once the deletion has run, it cannot be undone.
+Once the deletion has run, it cannot be undone.
 
 While you wait, **Delete my account** shows one of two notes: "Check your email for a link to confirm the deletion. Nothing is deleted until you do. The link works until" a date and time, or "Your account and its data will be deleted on" a date and time, "You can cancel until then."
 

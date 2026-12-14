@@ -28,11 +28,11 @@ The product page lists no camera and no microphone for the insoles. The insole s
 
 ### What Brilliant Sense senses
 
-Brilliant Sense is a small module you wear on a wrist, ankle, leg or shoe. It measures motion in 9 axes, with orientation, gravity and step detection. An optional foot sensor adds pressure points under the foot. It has one haptic motor. It streams over Bluetooth or Wi-Fi at up to 200 Hz. For both kinds of device, see [Insoles and Sense at a glance](../guides/devices/insole-and-sense-at-a-glance.md).
+Brilliant Sense is a small module you wear on a wrist, ankle, leg or shoe. It measures motion in 9 axes, with orientation, gravity and step detection. An optional foot sensor adds pressure points under the foot. It has one haptic motor. It streams over Bluetooth at up to 200 Hz. For both kinds of device, see [Insoles and Sense at a glance](../guides/devices/insole-and-sense-at-a-glance.md).
 
 ### What reaches BrilliantWear
 
-With the BrilliantWear SDK, a device connects straight to your app. In a browser, that is over Web Bluetooth. The SDK's public source has no code that sends data to BrilliantWear's cloud. Nothing goes to the cloud unless your app records or shares through it.
+With the BrilliantWear SDK, a device connects straight to your app. In a browser, that is over Web Bluetooth. Nothing goes to the BrilliantWear cloud unless you record or share through it.
 
 ### What a recording stores
 
@@ -42,7 +42,7 @@ When an app records for you in the portal, BrilliantWear stores:
 - **Samples.** Each sample is a time, the device, the sensor and its values: pressure points, and motion values such as acceleration, rotation rate, orientation and steps.
 - **What you add.** Notes you attach to a recording, and video if you record the webcam (see below).
 
-The recording record has no location field. Account details such as your email address belong to your account, not to each recording.
+Account details such as your email address belong to your account, not to each recording.
 
 ### The webcam in the portal
 
@@ -53,7 +53,7 @@ The portal's recorder can also record your webcam next to the sensors. The camer
 3. After you allow it, the recorder shows the live picture: "Live preview · frame the shot, then Start Recording". Nothing is saved until you start the recording.
 4. Unticking the box turns the camera off.
 
-The recorder asks the browser for video only. It does not ask for the microphone. If your plan does not include the webcam, the box is greyed out and the camera never opens.
+The camera and the microphone stay off unless you turn them on. The browser asks your permission before the camera opens. If your plan does not include the webcam, the box is greyed out and the camera never opens.
 
 A saved video appears on the recording's page under **Video tracks**, with **Download** and **Delete**. If you filed the recording to a team, the team's owners and admins can see the video too. See [What your organization can see](what-your-organization-can-see.md).
 

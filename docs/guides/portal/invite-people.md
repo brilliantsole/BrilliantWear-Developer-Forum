@@ -37,7 +37,7 @@ The **Members** table lists people who have accepted. A pending invitation does 
 ## Send it again or change your mind
 
 - **To send a new link,** invite the same address again with the same role. The new link replaces the earlier one, and the earlier link stops working. This fixes a lost or expired email.
-- **To withdraw an invitation,** the **Members** tab has no button for it. Inviting the same address again replaces the pending link, so the earlier link stops working.
+- **To withdraw an invitation,** the portal has no button for it today. A link nobody uses stops working after 14 days. Once the person has joined, use **Remove**. Do not invite the address again to cancel: that sends a fresh working link.
 - **To remove a person who has joined,** select **Remove** at the end of their row in the **Members** table. The owner has no **Remove** button.
 
 ## If it does not work

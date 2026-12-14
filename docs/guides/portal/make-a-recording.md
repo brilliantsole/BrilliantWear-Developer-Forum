@@ -26,7 +26,7 @@ You record from the **Session Recording** card on the **Devices** page: connect 
 3. Check the **Session Recording** card. It says how many devices are connected, for example **2 devices connected**, and lists each one.
 4. If a device chip shows a **placement…** menu, choose where the device is worn, for example **left foot** or **right foot**. When the chosen preset uses per-placement rates, the card says to assign a placement to every device, and **Start Recording** stays off until every device has one.
 5. Optional: type a name in **Title (optional)**. You can rename the recording later.
-6. Optional: if you belong to a team organization, a **File to** menu appears. With **Only me**, only you can open the recording. With a team chosen, that team's owners and admins can open it too. The card says which of the two applies under the menu.
+6. Optional: if you belong to a team organization, a **File to** menu appears. With **Only me**, the recording is not filed to a team. Apps and studies you have approved still get what you allowed. With a team chosen, that team's owners and admins can open it too. The card says which of the two applies under the menu.
 7. Select **Start Recording**, the button with a triangle before its label. The button shows **Starting…**, then the card shows the elapsed time and a frame count for each device.
 8. Do the activity.
 9. Select **Stop Recording**, the button with a square before its label. The button shows **Saving…**.

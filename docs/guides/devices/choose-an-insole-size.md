@@ -2,7 +2,7 @@
 title: Choose an insole size
 audience: wear
 product: insoles
-last_verified: "2026-12-14 site@2026-12-14"
+last_verified: "2026-12-03 support-kb@faq"
 related:
   - docs/guides/devices/insole-and-sense-at-a-glance.md
   - docs/guides/portal/set-up-a-device.md

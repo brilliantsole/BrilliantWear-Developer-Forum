@@ -41,7 +41,7 @@ If the invite has expired or was used, the page says "This invite has expired or
 
 ## What they can and cannot see
 
-By default a family member sees four things: how you are doing overall and what changed, your walking time and steps, alerts such as a possible fall, and your Steady Check results. A clinician sees more by default: every line below, including detailed walking measures, balance, sway and standing up, the dizziness log, medicine changes and notes, and **Set check-ins, exercises and alert sensitivity**.
+By default a family member sees four things: how you are doing overall and what changed, your walking time and steps, alerts, and your Steady Check results. A clinician sees more by default: every line below, including detailed walking measures, balance, sway and standing up, notes, and **Set check-ins, exercises and alert sensitivity**.
 
 Each line on **What they see** is one thing you can share:
 
@@ -49,20 +49,20 @@ Each line on **What they see** is one thing you can share:
 |---|---|
 | How they're doing overall, and what changed | The status. This line is always on and cannot be switched off. |
 | Walking time and steps | Daily walking minutes and step counts. |
-| Alerts, like a possible fall | Alerts, and the alert emails below. |
+| Alerts | Alerts, and the alert emails below. |
 | Steady Check results | Results of your 6-minute Steady Check. |
 | Detailed walking measures | Gait measures. |
 | Balance, sway and standing up | Balance measures. |
-| Dizziness log, medicine changes and notes | Events you or your circle log. |
+| Notes and logged events | Notes and events you or your circle add. |
 | Set check-ins, exercises and alert sensitivity | Offered for clinicians only. |
 
-Circle members see only what you share. They cannot create alerts. They can mark an alert as seen, add a note, log a medicine change, send you a cheer, and leave your circle.
+Circle members see only what you share. They cannot create alerts. They can mark an alert as seen, add a note, send you a cheer, and leave your circle.
 
 Steady's Settings screen says the same in one line: you choose who sees what on the **Circle** screen, and you can remove anyone at any time.
 
 ## How alerts reach them
 
-Steady sends an alert email to each active circle member whose line **Alerts, like a possible fall** is on, when one of two things happens: a possible fall that you did not answer "I'm OK" to, or a request for help. The email names you and links to Steady. It does not carry health details. Its subject is "Steady: {your name} may need you".
+Steady sends an alert email to each active circle member whose **Alerts** line is on, when you ask for help or when an alert is waiting for your answer. The email names you and links to Steady. It does not carry health details. Its subject is "Steady: {your name} may need you".
 
 Limits the server enforces on these emails:
 
@@ -72,14 +72,14 @@ Limits the server enforces on these emails:
 
 Past a limit the alert is still saved and shows in the person's **Alerts** list in Steady. Only the email is skipped. The last email of a day says more alerts will show in Steady, not by email.
 
-A change from your usual, such as "A few changes from usual", appears as an alert in Steady at most once per level per 7 days. It is not emailed.
+A change from your usual, such as "A few changes from usual", appears as an alert in Steady. It is not emailed.
 
 ## Limits on invites
 
 - An invite code works once and expires after 7 days.
 - You can have up to 20 open invites. Cancel one to make room.
 - Steady emails up to 10 invites a day for you, and one email address can receive up to 3 Steady invite emails a day from all senders. Past a limit, share the code yourself.
-- Text delivery of invites was switched off on 14 Dec 2026, so a mobile number in the box does not send anything. Share the code or link yourself.
+- Text delivery of invites is off as of 14 Dec 2026, so a mobile number in the box does not send anything. Share the code or link yourself.
 
 ## Result
 

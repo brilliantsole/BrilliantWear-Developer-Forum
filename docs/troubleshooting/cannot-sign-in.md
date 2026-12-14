@@ -36,7 +36,7 @@ A new link is sent at most 3 times an hour for one address, and at least 60 seco
 
 **Cause:** The sign-in failed 10 times within 15 minutes for that email address, which includes wrong two-step codes. The portal then refuses sign-in with the message **Account is locked due to too many failed login attempts**, and emails you a notice that the account is locked.
 
-**Fix:** Wait 15 minutes and try again. The lock ends by itself, and attempts you make while it is on do not lengthen it. If you are sure you know your password, type it carefully on the next try.
+**Fix:** Wait 15 minutes and try again. The lock email says you can reset your password to end the lock early, but the portal has no reset page today, so wait or write to info@brilliantwear.com. The lock ends by itself, and attempts you make while it is on do not lengthen it. If you are sure you know your password, type it carefully on the next try.
 
 ## It asks for a code and mine is refused
 

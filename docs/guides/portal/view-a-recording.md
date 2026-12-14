@@ -39,7 +39,7 @@ When you have no annotations, the page offers **Auto-annotate walking from steps
 
 ## Who can open it
 
-Under the name, **Filed to** shows who can open the recording. **Only me** means only you. If you belong to a team organization, you can choose that team there, and its owners and admins can then open the recording. You can choose **Only me** again to take it off the team. When you open a recording that a teammate filed to your team, the page shows **Recorded by** the person and the team, and you cannot rename it, annotate it or change who can open it. See [Control who can see your data](../../privacy/control-who-can-see-your-data.md) and [What your organization can see](../../privacy/what-your-organization-can-see.md).
+Under the name, **Filed to** shows who can open the recording. **Only me** keeps the recording off your teams. Apps and studies you have approved still get what you allowed. If you belong to a team organization, you can choose that team there, and its owners and admins can then open the recording. You can choose **Only me** again to take it off the team. When you open a recording that a teammate filed to your team, the page shows **Recorded by** the person and the team, and you cannot rename it, annotate it or change who can open it. See [Control who can see your data](../../privacy/control-who-can-see-your-data.md) and [What your organization can see](../../privacy/what-your-organization-can-see.md).
 
 ## If it does not work
 

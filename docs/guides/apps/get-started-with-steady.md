@@ -45,8 +45,7 @@ You are on **Today**, signed in or using **Start now**. **Your insoles** says **
 What the first days look like:
 
 - **Day 1.** **Today** shows your Steadiness, Walking and Balance dials as empty outlines until there is data. Two actions sit under **Next**: **Steady Check**, which says "Your first check takes about 6 minutes", and **Balance practice**.
-- **The first week.** The **Getting started** item **Wear them for a week** first suggests you go about your day while Steady learns how you usually move. Once days have been counted it changes to "Day 1 of 7" and counts up. A day counts when you wear the insoles for at least 60 minutes.
-- **Always on screen.** Two buttons, **I feel dizzy** and **I need help**, sit on **Today**.
+- **The first week.** The **Getting started** item **Wear them for a week** first suggests you go about your day while Steady learns how you usually move. Once days have been counted it changes to "Day 1 of 7" and counts up.
 - **Settings.** The **Units** choice switches walking speed, stride length and sway between metric (m, mm) and imperial (ft, in). Steady stores and sends metric only.
 
 Steady's screens carry the line: "Steady shows everyday measurements and changes from this person's own usual. It does not diagnose, treat or predict falls."

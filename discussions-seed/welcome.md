@@ -23,7 +23,7 @@ Post it in **Q&A**. Say:
 3. What you did, step by step.
 4. What you expected, and what happened. Copy the exact message from the screen.
 
-A question with those four parts usually gets an answer the same day. A question without them gets a request for them.
+A question with those four parts is much easier to answer. A question without them gets a request for them.
 
 ## What to leave out of a post
 

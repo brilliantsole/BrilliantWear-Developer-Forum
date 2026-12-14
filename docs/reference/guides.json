@@ -789,34 +789,6 @@
       ]
     },
     {
-      "id": "portal.health-performance",
-      "name": "Health and Performance readouts",
-      "surface": "portal",
-      "article": "docs/guides/portal/read-the-health-and-performance-pages.md",
-      "appears_in": [
-        {
-          "surface": "portal",
-          "route": "/health",
-          "element": "Health nav item",
-          "kind": "nav"
-        },
-        {
-          "surface": "portal",
-          "route": "/performance",
-          "element": "Performance nav item",
-          "kind": "nav"
-        }
-      ],
-      "keywords": [
-        "health",
-        "performance",
-        "readout"
-      ],
-      "groups": [
-        "wear"
-      ]
-    },
-    {
       "id": "app.steady.start",
       "name": "Steady: first run",
       "surface": "app:steady",

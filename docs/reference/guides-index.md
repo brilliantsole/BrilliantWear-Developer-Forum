@@ -35,7 +35,7 @@ The file is JSON, version `brilliantwear-guides/1`. It has these top-level keys:
 | `surface` | Where it lives: `portal`, `device`, or `app:<name>` for a BrilliantWear web app. |
 | `article` | The path of the main page, relative to the repository root. |
 | `also` | Other pages worth showing next to it, such as a troubleshooting page. Optional. |
-| `appears_in` | The places a person meets the feature. Each has `surface`, `route`, `element` and `kind`. |
+| `appears_in` | The places a person meets the feature. Each has `surface` (`portal`, `site`, `email` or `app:<name>`), `route`, `element` and `kind`. |
 | `keywords` | Words a person might use to ask about the feature. |
 | `groups` | Which kinds of reader need it: `wear`, `run`, `build`. |
 

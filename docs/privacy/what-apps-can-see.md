@@ -44,7 +44,6 @@ These are the lines the consent screen can show for the apps that are open to ev
 | See your registered devices | `DEVICES_READ` | See the devices on your account. |
 | Read your basic profile | `PROFILE_READ` | See your email address, whether it is verified, and your plan. |
 | Manage webhooks | `WEBHOOKS_WRITE` | Set up webhooks (messages the platform sends to the app's server). |
-| Read marketplace datasets | `MARKETPLACE_READ` | Read datasets in the data marketplace. |
 | Read your Steady data and care circle | `CARE_READ` | Read your Steady data and the people in your Steady circle. |
 | Save Steady measurements and manage your care circle | `CARE_WRITE` | Save Steady measurements and change your Steady circle. |
 | Read your Burst results, rankings and crews | `PERFORMANCE_READ` | Read your Burst results, rankings and crews. |

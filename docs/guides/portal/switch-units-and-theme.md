@@ -15,7 +15,7 @@ You choose metric or imperial in **Settings**, on the **Display** card. The choi
 ## Before you start
 
 - Be signed in to the portal.
-- The choice is saved in the browser you are using, not on your account. On a new browser or a new computer you set it again. If you have never chosen, the portal picks imperial for a browser set to US English and metric otherwise.
+- The choice is saved in the browser you are using, not on your account. On a new browser or a new computer you set it again. If you have never chosen, the portal picks imperial when the browser language is English with no country, or a US, Liberia or Myanmar setting, and metric otherwise.
 
 ## Steps
 
