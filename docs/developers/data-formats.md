@@ -55,6 +55,13 @@ The rotation quaternions use a three.js-style frame:
 - On real walking recordings of a pair of insoles (7 Nov 2026), y was vertical. With the SDK's frame, push-off read as heel-up positive pitch of about +65 degrees and landing as toes-up negative pitch. Both insoles of a pair use the same convention.
 - If your app uses z-up axes, convert once at the edge: for a vector, `x_app = −z_sdk`, `y_app = −x_sdk`, `z_app = y_sdk`, with `w` unchanged for a quaternion.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/insole-axes-dark.svg">
+  <img alt="A right insole lying flat with the SDK axes drawn from its middle: +x to the right, +y up out of the top, +z toward the heel" src="../assets/illustrations/insole-axes.svg" width="720">
+</picture>
+
+*The SDK frame on a right insole lying flat: +x to the right, +y up out of the top, +z toward the heel.*
+
 ## Pressure sensors
 
 A `pressure` event holds one object, `message.pressure`:
