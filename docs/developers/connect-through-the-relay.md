@@ -25,6 +25,7 @@ The cloud relay carries live sensor frames from a person's hub to a viewer, such
 
 1. Get the examples and install them.
 
+   <!-- doctest: run cwd=@tmp slow timeout=600 -->
    ```bash
    git clone https://github.com/brilliantsole/BrilliantWear-Developer-Forum.git
    cd BrilliantWear-Developer-Forum/examples
@@ -33,12 +34,14 @@ The cloud relay carries live sensor frames from a person's hub to a viewer, such
 
 2. Start the mock relay. It follows the documented behavior of `wss://api.brilliantwear.com/v1/relay` but accepts any token.
 
+   <!-- doctest: run bg cwd=examples frees=relay ready="mock relay on" id=relay -->
    ```bash
    node relay/mock-relay.mjs
    ```
 
 3. In a second terminal, ask for a session and start the hub simulator. The simulator plays a phone hub with a left and a right insole.
 
+   <!-- doctest: run bg cwd=examples ready="hub: connected" export=SID id=hub -->
    ```bash
    SID=$(curl -s -X POST -H 'Authorization: Bearer <access-token>' http://127.0.0.1:8788/v1/relay/session | python3 -c 'import sys,json;print(json.load(sys.stdin)["sessionId"])')
    node relay/hub-simulator.mjs $SID
@@ -46,12 +49,14 @@ The cloud relay carries live sensor frames from a person's hub to a viewer, such
 
 4. In a third terminal, run the viewer with the same `SID`.
 
+   <!-- doctest: run cwd=examples id=viewer timeout=60 -->
    ```bash
    node relay/viewer-sdk.mjs $SID
    ```
 
-The viewer does five things, all visible in [`examples/relay/viewer-sdk.mjs`](../../examples/relay/viewer-sdk.mjs):
+The viewer does four things, all visible in [`examples/relay/viewer-sdk.mjs`](../../examples/relay/viewer-sdk.mjs):
 
+<!-- doctest: js mode=module prelude=relay-viewer append=relay-viewer timeout=30 -->
 ```js
 import { WebSocket } from "ws";
 import { BrilliantWear } from "@brilliantwear/sdk";
@@ -70,8 +75,9 @@ await bw.connect({
   reconnect: false,
 });
 
-// 3. Ask the hub which devices it has. It answers into bw.devices; no event fires.
+// 3. Ask the hub which devices it has. The answer fills bw.devices but fires no event, so wait for it.
 bw.listDevices();
+for (let i = 0; i < 20 && bw.devices.length === 0; i++) await new Promise((r) => setTimeout(r, 100));
 
 // 4. Subscribe to a sensor on each device.
 for (const device of bw.devices) {
@@ -91,6 +97,7 @@ for (const device of bw.devices) {
 
 The three terminals of the local run print this. The viewer prints a sample of the frames, so your timestamps and numbers differ and a run shows a few more lines:
 
+<!-- doctest: output of=viewer target=mock order=any -->
 ```text
 viewer: connected
 device: sim-left (insole, left, battery 85%)
@@ -103,6 +110,7 @@ received 200 frames: done
 
 The hub simulator:
 
+<!-- doctest: output of=hub target=mock -->
 ```text
 hub: connected
 hub: sim-left acceleration every 20 ms

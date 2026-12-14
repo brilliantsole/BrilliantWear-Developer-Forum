@@ -1,0 +1,154 @@
+// Test code that scripts/doctest.mjs adds to a snippet, named by an annotation (append=, prelude=, hook=).
+// Keep each one small: the snippet is what is under test, a hook only drives it and checks what it did.
+import { execFileSync } from 'node:child_process';
+import { createHash, randomBytes } from 'node:crypto';
+import { existsSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT } from './lib.mjs';
+
+const CACHE = join(ROOT, '.doctest-cache');
+const TS = 'typescript@5.6.3';
+
+/** Unpacks a published package's tarball (no install, no dependencies) and returns its folder. */
+function unpack(spec) {
+  const dir = join(CACHE, spec.replace(/[^\w.-]/g, '_'));
+  if (existsSync(join(dir, 'package'))) return join(dir, 'package');
+  mkdirSync(dir, { recursive: true });
+  const tgz = execFileSync('npm', ['pack', spec, '--silent', '--pack-destination', dir], { cwd: dir, encoding: 'utf8' }).trim().split('\n').pop();
+  execFileSync('tar', ['-xzf', join(dir, tgz), '-C', dir]);
+  return join(dir, 'package');
+}
+
+/** TypeScript check of a snippet against the published device SDK's own type definitions. */
+function typecheckDeviceSdk(body) {
+  const pkg = unpack('brilliantwear@0.0.10');
+  const dts = readdirSync(join(pkg, 'build')).includes('brilliantwear.module.d.ts') ? join(pkg, 'build', 'brilliantwear.module.d.ts') : null;
+  if (!dts) throw new Error('brilliantwear@0.0.10 ships no build/brilliantwear.module.d.ts');
+  const dir = join(CACHE, 'tc');
+  mkdirSync(dir, { recursive: true });
+  // The page imports the module from a CDN URL; the check imports the same build by name. `device` is a connected device.
+  const code = body.replace(/^import \* as BW from "https:\/\/unpkg\.com\/brilliantwear@[^"]+";\s*$/m, '');
+  writeFileSync(join(dir, 'snippet.ts'), `import * as BW from "brilliantwear";\ndeclare let device: BW.Device;\nexport async function snippet() {\n${code}\n}\n`);
+  writeFileSync(join(dir, 'tsconfig.json'), JSON.stringify({
+    compilerOptions: {
+      target: 'ES2022', module: 'ESNext', moduleResolution: 'Bundler', lib: ['ES2022', 'DOM'], strict: false, noEmit: true,
+      skipLibCheck: true, types: [], baseUrl: '.', paths: { brilliantwear: [dts] },
+    },
+    files: ['snippet.ts'],
+  }));
+  try {
+    execFileSync('npx', ['-y', '-p', TS, 'tsc', '-p', dir], { encoding: 'utf8', stdio: 'pipe' });
+  } catch (e) {
+    throw new Error(`TypeScript against brilliantwear@0.0.10 types:\n${(e.stdout || e.message).trim()}`);
+  }
+  return { status: 'passed', note: 'types check against brilliantwear@0.0.10' };
+}
+
+export const HOOKS = {
+  'device-sdk': { typecheck: typecheckDeviceSdk },
+
+  // webhooks.md: the verify() snippet must accept a correct signature and refuse a changed body, a wrong secret, no header.
+  'webhook-verify': {
+    code: `
+const body = Buffer.from(JSON.stringify({ id: 'd1', event: 'RECORDING_UPDATED', payload: {} }));
+const sig = 'sha256=' + createHmac('sha256', 's3cret').update(body).digest('hex');
+const checks = [
+  [verify(body, sig, 's3cret'), true, 'valid signature'],
+  [verify(Buffer.from(body.toString().replace('d1', 'd2')), sig, 's3cret'), false, 'changed body'],
+  [verify(body, sig, 'wrong'), false, 'wrong secret'],
+  [verify(body, undefined, 's3cret'), false, 'missing header'],
+];
+for (const [got, want, what] of checks) if (got !== want) { console.error('FAIL', what, got); process.exit(1); }
+console.log('verify(): 4 of 4 cases right');`,
+  },
+
+  // rate-limits.md: drive fetchWithBackoff() against the mock started with a 3-call, 3-second limit, and print each wait.
+  'backoff-demo': {
+    code: `
+const url = 'http://127.0.0.1:8787/v1/devices';
+const init = { headers: { Authorization: 'Bearer mock-token' } };
+for (let i = 0; i < 3; i++) await fetch(url, init);   // spend the limit
+const realSetTimeout = globalThis.setTimeout;
+let attempt = 0;
+globalThis.setTimeout = (fn, ms, ...rest) => {   // the snippet's own wait, printed as it starts
+  if (new Error().stack.includes('fetchWithBackoff')) console.log(\`HTTP 429, waiting \${Math.round(ms)} ms (attempt \${++attempt} of 5)\`);
+  return realSetTimeout(fn, ms, ...rest);
+};
+const res = await fetchWithBackoff(url, init);
+console.log('final answer: HTTP ' + res.status);
+if (res.status !== 200) process.exit(1);`,
+  },
+
+  // connect-through-the-relay.md: the snippet's free variables point at the mock relay and the session the page's hub
+  // simulator joined (SID); the test counts the frames the snippet prints.
+  'relay-viewer': {
+    prelude: `
+const api = 'http://127.0.0.1:8788', wsBase = 'ws://127.0.0.1:8788', token = 'mock-token', sessionId = process.env.SID;
+let doctestFrames = 0;
+const doctestLog = console.log;
+console.log = (...a) => { if (/^(left|right)$/.test(a[0])) doctestFrames++; doctestLog(...a); };`,
+    code: `
+await new Promise((r) => setTimeout(r, 2000));
+if (doctestFrames === 0) { console.error('the snippet received no frames'); process.exit(1); }
+doctestLog(\`the snippet received \${doctestFrames} frames\`);
+process.exit(0);`,
+  },
+
+  // install-the-sdks.md: after the two lines, the relay client finds a WebSocket on any Node from 18.
+  'ws-global': {
+    code: `
+if (typeof globalThis.WebSocket !== 'function') { console.error('no global WebSocket'); process.exit(1); }
+const { BrilliantWear } = await import('@brilliantwear/sdk');
+if (typeof BrilliantWear !== 'function') process.exit(1);
+console.log('WebSocket available:', globalThis.WebSocket.name);`,
+  },
+
+  // continue-with-brilliantwear.md: the authorize step is a browser page in real life. The test sends the documented
+  // parameters, checks the redirect to the consent screen, then approves as the wearer the way the consent screen does.
+  'oauth-authorize': {
+    async before(req, c) {
+      const verifier = randomBytes(32).toString('base64url');
+      const params = {
+        client_id: c.vars.get('app-id'), redirect_uri: 'http://127.0.0.1:8765/callback', response_type: 'code',
+        scope: 'RECORDINGS_READ PROFILE_READ', state: randomBytes(16).toString('base64url'),
+        code_challenge: createHash('sha256').update(verifier).digest('base64url'), code_challenge_method: 'S256',
+      };
+      c.vars.set('code-verifier', verifier);
+      c.vars.set('oauth-params', JSON.stringify(params));
+      return { ...req, target: `${req.target}?${new URLSearchParams(params)}` };
+    },
+    async after(rec, c) {
+      const loc = rec.headers.location ?? '';
+      if (!/\/oauth\/consent/.test(loc)) throw new Error(`authorize did not redirect to the consent screen: ${rec.status} ${loc}`);
+      const params = JSON.parse(c.vars.get('oauth-params'));
+      const { response_type: _rt, ...body } = params;
+      const res = await fetch(`${c.BASES.stack.api}/v1/oauth/authorize`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${c.tokens.wearer.access}` }, body: JSON.stringify(body),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || !out.redirectUrl) throw new Error(`approving as the wearer answered ${res.status} ${JSON.stringify(out)}`);
+      const back = new URL(out.redirectUrl);
+      if (back.searchParams.get('state') !== params.state) throw new Error(`state came back as ${back.searchParams.get('state')}`);
+      c.vars.set('code', back.searchParams.get('code'));
+      c.outputs.set('authorize-redirect', { stdout: out.redirectUrl, stderr: '' });
+    },
+  },
+
+  // Sign-in snippets: the page's sample address and password become a seeded test account's.
+  'login-dev': { body: (body) => loginBody(body, 'DEV') },
+  'login-partner': { body: (body) => loginBody(body, 'PARTNER') },
+
+  // partner-api-quickstart.md: two different slugs from the registry where the page writes <app-slug> twice.
+  'two-slugs': { body: (body) => { let i = 0; const slugs = ['basic', 'pressure']; return body.replace(/"<app-slug>"/g, () => `"${slugs[i++] ?? 'basic'}"`); } },
+
+  // data-grants.md: the first page of a list has no cursor yet.
+  'first-page': { before: (req) => ({ ...req, target: req.target.replace(/&cursor=<cursor>/, '') }) },
+};
+
+function loginBody(body, who) {
+  const j = JSON.parse(body);
+  j.email = process.env[`DOCTEST_${who}_EMAIL`];
+  j.password = process.env[`DOCTEST_${who}_PASSWORD`];
+  delete j.totpCode; // the test accounts have no two-step sign-in, as the page's "if two-step is on" says
+  return JSON.stringify(j);
+}

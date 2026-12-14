@@ -31,6 +31,7 @@ Every request below is shown with placeholders. The shapes come from the API sou
 
 3. **Sign in to the API.**
 
+   <!-- doctest: http as=none target=stack hook=login-partner -->
    ```http
    POST /v1/auth/login
    Content-Type: application/json
@@ -42,6 +43,7 @@ Every request below is shown with placeholders. The shapes come from the API sou
 
 4. **Find your partner organization.**
 
+   <!-- doctest: http as=partner target=stack -->
    ```http
    GET /v1/organizations
    Authorization: Bearer <access-token>
@@ -51,6 +53,7 @@ Every request below is shown with placeholders. The shapes come from the API sou
 
 5. **Find your brand.** The brand id is not the organization slug.
 
+   <!-- doctest: http as=partner target=stack capture="brand-id=$.0.id" -->
    ```http
    GET /v1/brands/managed
    Authorization: Bearer <access-token>
@@ -60,6 +63,7 @@ Every request below is shown with placeholders. The shapes come from the API sou
 
 6. **Pick apps from the registry.** No sign-in is needed.
 
+   <!-- doctest: http as=none target=stack -->
    ```http
    GET /v1/registry/apps
    ```
@@ -68,6 +72,7 @@ Every request below is shown with placeholders. The shapes come from the API sou
 
 7. **Set your brand's app list.**
 
+   <!-- doctest: http as=partner target=stack hook=two-slugs -->
    ```http
    PUT /v1/brands/<brand-id>/apps
    Authorization: Bearer <access-token>
@@ -80,6 +85,7 @@ Every request below is shown with placeholders. The shapes come from the API sou
 
 8. **Read it back.**
 
+   <!-- doctest: http as=partner target=stack -->
    ```http
    GET /v1/brands/<brand-id>
    Authorization: Bearer <access-token>
@@ -87,6 +93,7 @@ Every request below is shown with placeholders. The shapes come from the API sou
 
    Then, with no `Authorization` header, read what the public and a phone see:
 
+   <!-- doctest: http as=none target=stack -->
    ```http
    GET /v1/registry/apps?brand=<brand-id>
    ```

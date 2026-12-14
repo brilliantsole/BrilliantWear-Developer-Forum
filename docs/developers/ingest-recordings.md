@@ -19,12 +19,14 @@ A recording belongs to a person. Create it and ingest into it with a user access
 
 ## Create a recording
 
+<!-- doctest: http as=wearer target=mock,stack body=next expect=201 id=create capture="recording-id=$.id" -->
 ```http
 POST /v1/recordings
 Authorization: Bearer <access-token>
 Content-Type: application/json
 ```
 
+<!-- doctest: json role=body -->
 ```json
 {
   "title": "Morning walk",
@@ -54,12 +56,14 @@ The answer is `201` with the recording: `id`, `userId`, `title`, `privacy`, `sen
 
 ## Ingest frames
 
+<!-- doctest: http as=wearer target=mock,stack body=next expect=201 id=ingest -->
 ```http
 POST /v1/recordings/<recording-id>/ingest
 Authorization: Bearer <access-token>
 Content-Type: application/json
 ```
 
+<!-- doctest: json role=body -->
 ```json
 {
   "idempotencyKey": "3f0c5d6e-2f1a-4c0e-9d52-0a7c1b6f4e11",
@@ -103,12 +107,14 @@ Every frame has `time` (ISO 8601 in UTC), `deviceId` and `sensorType`. A number 
 
 The motion units are the ones BrilliantWear's sensor catalog states for the same sensors, and the API does not check them. The API accepts further sensor types that are not documented here. Record the units you send in `sensorConfig.units`.
 
+<!-- doctest: json role=frame as=wearer target=mock,stack -->
 ```json
 { "time": "2026-12-14T09:30:01.234Z", "deviceId": "BS-A1B2C3D4", "sensorType": "rotation", "x": 0.1, "y": 0.2, "z": 0.3, "w": 0.9, "heading": 45.0, "pitch": 10.0, "roll": -5.0 }
 ```
 
 ### Pressure
 
+<!-- doctest: json role=frame as=wearer target=mock,stack -->
 ```json
 {
   "time": "2026-12-14T09:30:01.234Z",
@@ -130,6 +136,7 @@ The optional sums and centers are `scaledSum`, `normalizedSum`, `centerX`, `cent
 
 An event frame has `data`, an object, instead of numbers. The `sensorType` is one of `activity`, `stepDetector`, `tapDetector` or `deviceOrientation`.
 
+<!-- doctest: json role=frame as=wearer target=mock,stack -->
 ```json
 { "time": "2026-12-14T09:30:02.100Z", "deviceId": "BS-A1B2C3D4", "sensorType": "activity", "data": { "walking": true, "still": false } }
 ```
@@ -146,6 +153,7 @@ A device that records without a connection can upload later in batches. Create t
 
 ## Close a recording
 
+<!-- doctest: http as=wearer target=stack -->
 ```http
 PATCH /v1/recordings/<recording-id>
 Content-Type: application/json
@@ -157,6 +165,7 @@ The API sets `durationSeconds` from `startedAt` to `endedAt`. The same call can 
 
 ## Read sensor data back
 
+<!-- doctest: http as=wearer target=mock,stack id=read-back -->
 ```http
 GET /v1/recordings/<recording-id>/sensor-data?type=acceleration&limit=10
 ```
@@ -181,14 +190,17 @@ When you leave out `type`, the API reads each of the three groups with your `lim
 
 `examples/ingest-batch.mjs` creates a recording, ingests three acceleration frames twice with one key, and reads them back. It runs against the mock server, which has the same answer shapes as this page.
 
+<!-- doctest: run bg frees=api ready="mock API on" -->
 ```bash
 node examples/mock-api/server.mjs
 ```
 
+<!-- doctest: run id=batch -->
 ```bash
 node examples/ingest-batch.mjs
 ```
 
+<!-- doctest: output of=batch target=mock -->
 ```text
 created recording cf56b56e210face3fa7986adf (HTTP 201)
 first ingest  HTTP 201 {"status":"ingested","syncUploadId":"cb56971ccfa48f279b330a1b8","counts":{"scalars":3,"pressures":0,"events":0,"invalid":0,"unknown":0,"clamped":0}}

@@ -24,6 +24,7 @@ The server speaks MCP over Streamable HTTP, statelessly: every call is a `POST` 
 
 1. Run:
 
+   <!-- doctest: skip reason="adds a server to the reader's own Claude Code settings" -->
    ```bash
    claude mcp add --transport http brilliantwear https://api.brilliantwear.com/mcp
    ```

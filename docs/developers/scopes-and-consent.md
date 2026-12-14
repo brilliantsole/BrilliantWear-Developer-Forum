@@ -53,6 +53,7 @@ A request that comes from an app is a request with an API key or an OAuth token.
 
 If step 2 fails the API answers `403`:
 
+<!-- doctest: json role=response of=no-consent target=stack defer -->
 ```json
 {
   "error": "CONSENT_REQUIRED",
@@ -66,6 +67,7 @@ What an app sees through the gate is reduced. A recording an app reads carries a
 
 An API key names no person. To list one person's recordings with a key, pass their user ID, and that person must have consented to your app:
 
+<!-- doctest: http as=none target=stack expect=403 id=no-consent -->
 ```http
 GET /v1/recordings?userId=<user-id>
 X-API-Key: bw_live_<your-api-key>
@@ -77,6 +79,7 @@ If the person has no active consent for your app the answer is `403 CONSENT_REQU
 
 The person does this with their own signed-in session. An app credential cannot grant consent on a person's behalf.
 
+<!-- doctest: http as=wearer target=stack expect=201 recheck=no-consent:200 -->
 ```http
 POST /v1/consent
 Authorization: Bearer <access-token>

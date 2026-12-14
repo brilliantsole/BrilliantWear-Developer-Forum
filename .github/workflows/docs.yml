@@ -1,0 +1,23 @@
+# Checks the pages on every pull request and every push to main: style rules, links, generated files, and the code
+# blocks of the developer and partner pages run against the mock servers in examples/. About 4 minutes a run.
+name: Docs
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20   # the oldest Node the pages support with a shim; the snippets for it must work
+      - run: node scripts/check-docs.mjs
+      - run: node scripts/check-links.mjs
+      - run: node scripts/doctest.mjs --slow
+      - name: Generated files are committed
+        run: node scripts/build-index.mjs && git diff --exit-code

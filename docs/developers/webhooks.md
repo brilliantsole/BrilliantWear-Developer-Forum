@@ -26,6 +26,7 @@ A webhook is an HTTPS address on your server that BrilliantWear calls when a rec
 
 1. Register the endpoint. `events` lists the events you want.
 
+   <!-- doctest: run id=register needs=api -->
    ```bash
    curl -s -X POST -H 'Authorization: Bearer <access-token>' -H 'Content-Type: application/json' \
      -d '{"appId":"<app-id>","url":"https://example.com/hook","events":["RECORDING_CREATED","RECORDING_UPDATED"]}' \
@@ -34,6 +35,7 @@ A webhook is an HTTPS address on your server that BrilliantWear calls when a rec
 
    This command runs against the local mock server. Against the real API the address is `https://api.brilliantwear.com/v1/webhooks`.
 
+   <!-- doctest: output of=register target=mock -->
    ```json
    {"id":"c639cb88b84aba4ad8d01ecac","appId":"<app-id>","url":"https://example.com/hook","events":["RECORDING_CREATED","RECORDING_UPDATED"],"isActive":true,"createdAt":"2026-12-14T13:26:52.930Z","updatedAt":"2026-12-14T13:26:52.930Z","secret":"mock-webhook-secret-58ebf954"}
    ```
@@ -44,6 +46,7 @@ A webhook is an HTTPS address on your server that BrilliantWear calls when a rec
 
 4. Verify the signature. The API computes the HMAC-SHA256 of the raw body, with your secret as the key, and sends it as lower-case hexadecimal with the prefix `sha256=`.
 
+   <!-- doctest: js mode=module append=webhook-verify -->
    ```js
    import { createHmac, timingSafeEqual } from 'node:crypto';
 
@@ -67,6 +70,7 @@ The runnable example [examples/webhook-verify.mjs](../../examples/webhook-verify
 
 The self-test signs a payload and checks it four ways. This is the output of `node examples/webhook-verify.mjs`:
 
+<!-- doctest: output cmd="node examples/webhook-verify.mjs" -->
 ```text
 PASS: valid signature -> verify() = true
 PASS: body changed by one word -> verify() = false
@@ -77,14 +81,17 @@ X-BW-Signature: sha256=187fdc861eae6f9dccef479815b58b73f36c48cda7ac84b6167b39081
 
 To see a receiver answer, start it in one terminal and send a signed and a tampered delivery from another.
 
+<!-- doctest: run bg ready="receiver on" id=receiver -->
 ```bash
 node examples/webhook-verify.mjs --serve
 ```
 
+<!-- doctest: run id=send -->
 ```bash
 node examples/webhook-verify.mjs --send
 ```
 
+<!-- doctest: output of=send target=mock -->
 ```text
 signed   -> HTTP 200
 tampered -> HTTP 401
@@ -92,6 +99,7 @@ tampered -> HTTP 401
 
 The receiver printed:
 
+<!-- doctest: output of=receiver target=mock wait=3 -->
 ```text
 receiver on http://127.0.0.1:8790/webhook
 RECORDING_UPDATED c-demo-delivery-1 -> 200 handled RECORDING_UPDATED
@@ -119,6 +127,7 @@ The registration call also accepts other event names. Only the events in this ta
 
 ## Delivery format
 
+<!-- doctest: skip reason="a request the API sends to your endpoint: it delivers only over https to a public address, which the local mock and test stack cannot offer" -->
 ```http
 POST /hook HTTP/1.1
 Content-Type: application/json
@@ -128,6 +137,7 @@ X-BW-Delivery: <delivery-id>
 X-BW-Signature: sha256=<signature>
 ```
 
+<!-- doctest: json role=sample -->
 ```json
 {
   "id": "<delivery-id>",

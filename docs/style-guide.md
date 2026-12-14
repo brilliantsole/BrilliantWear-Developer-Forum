@@ -136,6 +136,8 @@ Never call the live API with real credentials from an example that other people 
 ## Accuracy checks
 
 - Run `node scripts/check-docs.mjs` before every commit. It checks front matter, relative links and anchors, that every `related` path exists, banned words, a flat "200 Hz", pasted secrets and internal hostnames. <!-- check:skip -->
+- Run `node scripts/check-links.mjs` before every commit. It checks the links and anchors of every page and example, links to this repository on GitHub, every API route a page names against `docs/reference/openapi.json`, and that outside pages still answer.
+- Every code block on a page under `docs/developers/` or `docs/partners/` has a test comment on the line above it, such as `<!-- doctest: http as=wearer target=mock,stack expect=201 -->`. `node scripts/doctest.mjs` runs each block against the mock servers in `examples/`, compares printed output with the run, and fails on a block that has no comment. A block that cannot run, such as a command that changes the reader's own settings, gets `<!-- doctest: skip reason="..." -->`. The kinds and options are listed at the top of `scripts/doctest.mjs`.
 - Run `node scripts/build-index.mjs` after adding, renaming or removing a page. It regenerates `docs/index.md`, `llms.txt` and `llms-full.txt`.
 - A page not re-verified for 90 days is stale. The check prints a warning; re-run the steps and update `last_verified`.
 - An inline `<!-- check:skip -->` at the end of a line silences the line checks for that line. Use it only for text that quotes a banned word to forbid it.

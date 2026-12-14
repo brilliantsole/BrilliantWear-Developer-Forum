@@ -1,7 +1,7 @@
 // A local stand-in for the BrilliantWear cloud relay, for trying the relay protocol without an account.
 // It follows the documented behavior of wss://api.brilliantwear.com/v1/relay:
 //   POST /v1/relay/session            -> 201 { sessionId } (64 hex characters)
-//   POST /v1/ws-ticket                -> { ticket, expiresIn: 30 }: a one-time ticket for ?ticket= (30 s, single use)
+//   POST /v1/ws-ticket                -> 201 { ticket, expiresIn: 30 }: a one-time ticket for ?ticket= (30 s, single use)
 //   GET  /v1/relay?role=hub|client&sessionId=<64 hex>   with an Authorization header, ?ticket=<ticket>, or ?token=<token> (deprecated)
 //   hub frames go to every viewer, viewer frames go to the hub, at most 8 viewers per session.
 // It accepts any non-empty token. It does not check who owns a session: the real relay does.
@@ -40,7 +40,7 @@ const http = createServer((req, res) => {
     const ticket = randomBytes(32).toString('base64url');
     tickets.add(ticket);
     setTimeout(() => tickets.delete(ticket), 30_000).unref();
-    return json(200, { ticket, expiresIn: 30 });
+    return json(201, { ticket, expiresIn: 30 });
   }
   json(404, { error: 'NOT_FOUND', message: 'Not found' });
 });

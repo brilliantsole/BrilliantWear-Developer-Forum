@@ -30,6 +30,7 @@ BrilliantWear publishes two JavaScript packages. Install `brilliantwear` to talk
 
 2. Install with npm.
 
+   <!-- doctest: run cwd=@tmp slow timeout=600 -->
    ```bash
    npm install brilliantwear
    npm install @brilliantwear/sdk
@@ -37,6 +38,7 @@ BrilliantWear publishes two JavaScript packages. Install `brilliantwear` to talk
 
 3. Or load the device SDK in a page with no install.
 
+   <!-- doctest: fetch module url=https://unpkg.com/brilliantwear@0.0.10/build/brilliantwear.module.js -->
    ```html
    <script type="module">
      import * as BW from "https://unpkg.com/brilliantwear@0.0.10/build/brilliantwear.module.js";
@@ -46,6 +48,7 @@ BrilliantWear publishes two JavaScript packages. Install `brilliantwear` to talk
 
 4. In Node 18 or 20, give `@brilliantwear/sdk` a `WebSocket`. The package uses the global one, which Node 22 provides. For older Node, install `ws` and add this line before you connect:
 
+   <!-- doctest: js mode=module append=ws-global -->
    ```js
    import { WebSocket } from "ws";
    globalThis.WebSocket ??= WebSocket;

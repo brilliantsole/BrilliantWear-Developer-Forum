@@ -30,6 +30,7 @@ The portal steps below name the screens as the portal shows them. The API calls 
 1. Sign in at `https://portal.brilliantwear.com`. If the **Developer** tab is hidden, turn on **Developer mode** in Settings.
 2. Create an organization under **Organizations**, or use one you already own. You become its OWNER.
 
+   <!-- doctest: http target=stack as=dev expect=201 capture="org-id=$.id" -->
    ```http
    POST /v1/organizations
    Authorization: Bearer <access-token>
@@ -49,6 +50,7 @@ The portal steps below name the screens as the portal shows them. The API calls 
 5. Select the scopes. Scopes only for BrilliantWear's own apps are refused with `403` and a message that names them.
 6. Create the app. Copy the API key now. It is shown once and the API stores only a hash, so it cannot be shown again.
 
+   <!-- doctest: http target=stack as=dev expect=201 id=app capture="app-id=$.id api-key=$.apiKey" -->
    ```http
    POST /v1/app-registrations
    Authorization: Bearer <access-token>

@@ -35,6 +35,7 @@ Other `/v1/devices` routes serve BrilliantWear's own apps. They are not document
 
 ## List and read devices
 
+<!-- doctest: http as=wearer target=mock,stack id=devices -->
 ```http
 GET /v1/devices
 Authorization: Bearer <access-token>
@@ -58,6 +59,7 @@ The object carries more fields than these. Ignore fields you do not recognize.
 
 ## Register a device
 
+<!-- doctest: http as=wearer target=stack expect=201 capture="device-id=$.id" -->
 ```http
 POST /v1/devices
 Authorization: Bearer <access-token>
@@ -99,16 +101,19 @@ When a person registers a device through a third-party app, the API does not rel
 
 ## Recordings and statistics
 
+<!-- doctest: http as=wearer target=stack -->
 ```http
 GET /v1/devices/<device-id>/recordings
 ```
 
 Returns up to 50 of the device's recordings, newest first. Each has `id`, `title`, `privacy`, `startedAt`, `endedAt`, `durationSeconds` (seconds) and `createdAt`.
 
+<!-- doctest: http as=wearer target=stack id=stats -->
 ```http
 GET /v1/devices/<device-id>/stats
 ```
 
+<!-- doctest: json role=response of=stats target=stack -->
 ```json
 { "recordingCount": 12, "totalDurationSeconds": 5400, "lastActiveAt": "2026-12-14T09:30:00.000Z" }
 ```

@@ -4,6 +4,7 @@ Runnable examples for the developer pages in `docs/`. The REST and PKCE examples
 
 Start the mock server in one terminal. It listens on `http://127.0.0.1:8787` and keeps everything in memory.
 
+<!-- doctest: run bg frees=api ready="mock API on" -->
 ```bash
 node examples/mock-api/server.mjs
 ```

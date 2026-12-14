@@ -77,20 +77,24 @@ Before you start, you need Node 18 or later and a copy of this repository.
 
 1. Start the mock server in one terminal.
 
+   <!-- doctest: run bg frees=api ready="mock API on" id=mock -->
    ```bash
    node examples/mock-api/server.mjs
    ```
 
+   <!-- doctest: output of=mock target=mock -->
    ```text
    BrilliantWear mock API on http://127.0.0.1:8787 (limit 1000 calls per 60 s)
    ```
 
 2. List the devices, in another terminal.
 
+   <!-- doctest: run id=list -->
    ```bash
    curl -si -H 'Authorization: Bearer <access-token>' http://localhost:8787/v1/devices
    ```
 
+   <!-- doctest: output of=list target=mock -->
    ```text
    HTTP/1.1 200 OK
    content-type: application/json; charset=utf-8
@@ -106,10 +110,12 @@ Before you start, you need Node 18 or later and a copy of this repository.
 
 3. Call again with a token in the URL and no header, to see the error body.
 
+   <!-- doctest: run id=token-in-url -->
    ```bash
    curl -si 'http://localhost:8787/v1/devices?token=abc'
    ```
 
+   <!-- doctest: output of=token-in-url target=mock -->
    ```text
    HTTP/1.1 401 Unauthorized
    content-type: application/json; charset=utf-8

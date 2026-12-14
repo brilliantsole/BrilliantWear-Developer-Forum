@@ -31,10 +31,12 @@ An API key has no person behind it. It cannot own a device, and it cannot create
 
 Send it in a request header, in one of these forms:
 
+<!-- doctest: header path=/v1/devices as=dev target=mock,stack -->
 ```http
 Authorization: Bearer <access-token>
 ```
 
+<!-- doctest: header path=/v1/devices as=none target=mock,stack path@stack=/v1/recordings?userId=<user-id> expect@stack=403 -->
 ```http
 X-API-Key: bw_live_<your-api-key>
 ```
@@ -47,11 +49,13 @@ A `?token=` query parameter is ignored on every REST route. A request that carri
 
 A browser's `WebSocket` cannot set headers. Trade your header for a one-time ticket, then put the ticket in the URL.
 
+<!-- doctest: http service=relay as=dev target=mock,stack expect=201 id=ticket -->
 ```http
 POST /v1/ws-ticket
 Authorization: Bearer <access-token>
 ```
 
+<!-- doctest: json role=response of=ticket target=mock,stack -->
 ```json
 { "ticket": "<ticket>", "expiresIn": 30 }
 ```
@@ -62,6 +66,7 @@ Connect within 30 seconds with `?ticket=<ticket>`. A ticket works once and carri
 
 This route serves BrilliantWear's own apps and scripts you run against your own account. To act for other people, use OAuth.
 
+<!-- doctest: http target=stack as=none hook=login-dev id=login -->
 ```http
 POST /v1/auth/login
 Content-Type: application/json
@@ -69,6 +74,7 @@ Content-Type: application/json
 { "email": "you@example.com", "password": "<password>" }
 ```
 
+<!-- doctest: json role=response of=login target=stack -->
 ```json
 { "accessToken": "<access-token>", "userId": "<user-id>" }
 ```
@@ -79,6 +85,7 @@ Create an account with `POST /v1/auth/register` (`email`, and a `password` of 10
 
 ## Refresh and sign out
 
+<!-- doctest: http target=stack as=dev id=refresh -->
 ```http
 POST /v1/auth/refresh
 ```

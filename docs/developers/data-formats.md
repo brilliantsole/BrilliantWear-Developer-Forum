@@ -75,6 +75,7 @@ Two things to know about scale:
 
 A relay frame is smaller than the device event. For `pressure` it holds `x` and `y`, the normalized center of pressure, `z`, the normalized sum, and a `sensors` array of the normalized value of each pad:
 
+<!-- doctest: json role=sample -->
 ```json
 { "timestamp": 1797254675045, "x": 0.437709, "y": 0.421771, "z": 3.4584,
   "sensors": [0.250836, 0.102065, 0.319154, 0.702512, 0.899681, 0.729386, 0.348194, 0.106572] }

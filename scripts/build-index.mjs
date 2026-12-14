@@ -108,7 +108,7 @@ writeFileSync(join(ROOT, 'llms.txt'), llms);
 // ---- llms-full.txt
 let full = `# BrilliantWear Developer Forum and Knowledge Base: full text\n\n> All pages of the knowledge base in one file, in reading order. Each page starts with its source URL, audience, product and last-verified stamp. Generated ${today} by scripts/build-index.mjs.\n\n`;
 for (const p of pages) {
-  full += `---\n\nSource: ${REPO_BLOB}/${p.path}\nAudience: ${p.audience.join(', ')} | Product: ${p.product} | Last verified: ${p.last_verified}\n\n${p.body.trim()}\n\n`;
+  full += `---\n\nSource: ${REPO_BLOB}/${p.path}\nAudience: ${p.audience.join(', ')} | Product: ${p.product} | Last verified: ${p.last_verified}\n\n${p.body.replace(/^[ \t]*<!--\s*doctest:[\s\S]*?-->[ \t]*\n/gm, '').trim()}\n\n`;
 }
 writeFileSync(join(ROOT, 'llms-full.txt'), full);
 console.log(`indexed ${pages.length} pages -> docs/index.md, docs/index.json, llms.txt, llms-full.txt`);

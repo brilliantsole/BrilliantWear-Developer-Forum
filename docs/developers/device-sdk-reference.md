@@ -37,6 +37,7 @@ The names below are the ones you need to read an insole or a Sense with `brillia
 
 ## Configure sensors
 
+<!-- doctest: js mode=typecheck prelude=device-sdk -->
 ```js
 await device.setSensorConfiguration({ gameRotation: 20, pressure: 20 });  // ms between samples
 console.log(device.sensorConfiguration);
@@ -47,6 +48,7 @@ The rate is the time between samples in milliseconds, in multiples of 5. 0 turns
 
 ## Listen for values
 
+<!-- doctest: js mode=typecheck prelude=device-sdk -->
 ```js
 device.addEventListener("pressure", (event) => event.message.pressure);
 device.addEventListener("gameRotation", (event) => event.message.gameRotationEuler);
@@ -61,6 +63,7 @@ device.addEventListener("isConnected", () => console.log(device.isConnected));
 
 ## Pair left and right insoles
 
+<!-- doctest: js mode=typecheck prelude=device-sdk -->
 ```js
 const pair = BW.DevicePair.insoles;
 pair.addEventListener("pressure", (event) => console.log(event.message));   // both insoles combined

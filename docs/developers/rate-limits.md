@@ -42,6 +42,7 @@ Header names are case-insensitive. The API sends them in lower case.
 
 The `429` body is the usual error body:
 
+<!-- doctest: json role=sample -->
 ```json
 { "error": "TOO_MANY_REQUESTS", "message": "Too many requests. Please try again in 1 minute." }
 ```
@@ -83,6 +84,7 @@ WebSocket and relay connections have their own limits on connections, message si
 4. Give up after a few attempts, and surface the error.
 5. Retry an upload only with the same `idempotencyKey` as the first try. See [Ingest recordings](ingest-recordings.md).
 
+<!-- doctest: js mode=module append=backoff-demo id=backoff defer timeout=30 -->
 ```js
 // Retry on 429 and 503. Wait for Retry-After when the API sends it, otherwise back off exponentially.
 export async function fetchWithBackoff(url, init = {}, { retries = 5, baseMs = 500 } = {}) {
@@ -101,19 +103,23 @@ export async function fetchWithBackoff(url, init = {}, { retries = 5, baseMs = 5
 
 Start the mock server with a limit of 3 calls in a 3-second window, then spend the limit.
 
+<!-- doctest: run bg frees=api ready="mock API on" id=limited-mock env=MOCK_LIMIT=3,MOCK_WINDOW_SECONDS=3 -->
 ```bash
 MOCK_LIMIT=3 MOCK_WINDOW_SECONDS=3 node examples/mock-api/server.mjs
 ```
 
+<!-- doctest: output of=limited-mock target=mock -->
 ```text
 BrilliantWear mock API on http://127.0.0.1:8787 (limit 3 calls per 3 s)
 ```
 
+<!-- doctest: run id=spend -->
 ```bash
-for i in 1 2 3; do curl -s -o /dev/null -w "%{http_code} " -H 'Authorization: Bearer <access-token>' http://localhost:8787/v1/devices; done
+for i in 1 2 3; do curl -s -o /dev/null -w "%{http_code} " -H 'Authorization: Bearer <access-token>' http://localhost:8787/v1/devices; done; echo
 curl -si -H 'Authorization: Bearer <access-token>' http://localhost:8787/v1/devices
 ```
 
+<!-- doctest: output of=spend target=mock -->
 ```text
 200 200 200
 HTTP/1.1 429 Too Many Requests
@@ -129,6 +135,7 @@ retry-after: 2
 
 The mock's message text is fixed. The real text names the window of the route. A short script that calls the snippet against the mock and prints each wait printed this:
 
+<!-- doctest: output of=backoff target=mock defer -->
 ```text
 HTTP 429, waiting 2046 ms (attempt 1 of 5)
 final answer: HTTP 200

@@ -22,6 +22,7 @@ Every version of the BrilliantWear JavaScript packages on npm today is licensed 
 
 Check any version yourself:
 
+<!-- doctest: run expect-stdout="^MIT" -->
 ```bash
 npm view brilliantwear@0.0.10 license
 ```

@@ -57,9 +57,10 @@ if (bw.devices.length === 0) {
 
 for (const device of bw.devices) {
   console.log(`device: ${device.id} (${device.deviceType}, ${device.side}, battery ${device.batteryLevel}%)`);
+  let own = 0; // print every device's 1st, 51st, ... frame, so each device shows up in the sample
   device.subscribe('acceleration', (frame) => {
     frames++;
-    if (frames % 50 === 1) {
+    if (own++ % 50 === 0) {
       console.log(`${device.side} acceleration t=${frame.timestamp} x=${frame.x.toFixed(3)} y=${frame.y.toFixed(3)} z=${frame.z.toFixed(3)}`);
     }
     if (frames === 200) {

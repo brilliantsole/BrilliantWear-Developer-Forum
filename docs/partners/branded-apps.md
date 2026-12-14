@@ -50,11 +50,13 @@ A pending invite does not count as owner or admin. Writes take a signed-in user 
 
 `GET /v1/brands/managed`, signed in. Returns the brands you manage; a BrilliantWear platform admin gets every brand. The brand id is not the organization slug, so look it up here.
 
+<!-- doctest: http as=partner target=stack id=managed -->
 ```http
 GET /v1/brands/managed
 Authorization: Bearer <access-token>
 ```
 
+<!-- doctest: json role=response of=managed target=stack -->
 ```json
 [
   { "id": "acme-wearables", "displayName": "Acme Wearables", "ownerOrgId": "<org-id>", "status": "draft", "keyColor": "#00d4aa" }
@@ -65,6 +67,7 @@ Authorization: Bearer <access-token>
 
 `PUT /v1/brands/acme-wearables`. Send at least one field besides `reason`.
 
+<!-- doctest: http as=partner target=stack -->
 ```http
 PUT /v1/brands/acme-wearables
 Authorization: Bearer <access-token>
@@ -79,6 +82,7 @@ The answer is the brand object. Setting `status: "active"` or turning off `power
 
 The registry is the full list of released apps: `GET /v1/registry/apps`, no sign-in needed. Pick slugs from it, then replace your list in one call.
 
+<!-- doctest: http as=partner target=stack id=set-apps -->
 ```http
 PUT /v1/brands/acme-wearables/apps
 Authorization: Bearer <access-token>
@@ -87,6 +91,7 @@ Content-Type: application/json
 { "apps": ["basic", "pressure", "center-of-pressure"], "reason": "first catalog" }
 ```
 
+<!-- doctest: json role=response of=set-apps target=stack -->
 ```json
 { "brand": "acme-wearables", "apps": ["basic", "pressure", "center-of-pressure"] }
 ```
@@ -105,10 +110,12 @@ All three are `GET` and need no sign-in.
 
 ### The brand
 
+<!-- doctest: http as=none target=stack id=brand -->
 ```http
 GET /v1/brands/acme-wearables
 ```
 
+<!-- doctest: json role=response of=brand target=stack -->
 ```json
 {
   "id": "acme-wearables",
@@ -127,6 +134,7 @@ An active brand read without a token is cacheable: `Cache-Control: public, max-a
 
 ### The brand's catalog
 
+<!-- doctest: http as=none target=stack -->
 ```http
 GET /v1/brands/acme-wearables/apps
 ```
@@ -137,6 +145,7 @@ Returns `{ "brand": "acme-wearables", "locale": "en", "apps": [...], "vocab": {.
 
 ### The phone app's list
 
+<!-- doctest: http as=none target=stack -->
 ```http
 GET /v1/registry/apps?brand=acme-wearables
 ```

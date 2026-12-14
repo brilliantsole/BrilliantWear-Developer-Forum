@@ -26,6 +26,7 @@ You can read pressure and orientation from a BrilliantWear insole or Sense in a 
 1. Get the example. Clone this repository and open its `examples` folder, or save [`examples/web-bluetooth/index.html`](../../examples/web-bluetooth/index.html) on its own.
 2. Serve it on your machine.
 
+   <!-- doctest: run bg probe=http://127.0.0.1:8789/web-bluetooth/ -->
    ```bash
    cd examples
    python3 -m http.server 8789 --bind 127.0.0.1
@@ -35,8 +36,9 @@ You can read pressure and orientation from a BrilliantWear insole or Sense in a 
 4. Press **Connect a device** and pick your device in the chooser. The browser asks for the choice every time; it must happen inside a click.
 5. Watch the values update. The page asks the device for orientation and pressure every 20 ms.
 
-The core of the example is these lines:
+A shorter version of what the example does:
 
+<!-- doctest: js mode=typecheck prelude=device-sdk -->
 ```js
 import * as BW from "https://unpkg.com/brilliantwear@0.0.10/build/brilliantwear.module.js";
 

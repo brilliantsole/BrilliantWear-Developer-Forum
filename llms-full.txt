@@ -2033,7 +2033,7 @@ The cloud relay carries live sensor frames from a person's hub to a viewer, such
    node relay/viewer-sdk.mjs $SID
    ```
 
-The viewer does five things, all visible in [`examples/relay/viewer-sdk.mjs`](../../examples/relay/viewer-sdk.mjs):
+The viewer does four things, all visible in [`examples/relay/viewer-sdk.mjs`](../../examples/relay/viewer-sdk.mjs):
 
 ```js
 import { WebSocket } from "ws";
@@ -2053,8 +2053,9 @@ await bw.connect({
   reconnect: false,
 });
 
-// 3. Ask the hub which devices it has. It answers into bw.devices; no event fires.
+// 3. Ask the hub which devices it has. The answer fills bw.devices but fires no event, so wait for it.
 bw.listDevices();
+for (let i = 0; i < 20 && bw.devices.length === 0; i++) await new Promise((r) => setTimeout(r, 100));
 
 // 4. Subscribe to a sensor on each device.
 for (const device of bw.devices) {
@@ -3289,7 +3290,7 @@ You can read pressure and orientation from a BrilliantWear insole or Sense in a 
 4. Press **Connect a device** and pick your device in the chooser. The browser asks for the choice every time; it must happen inside a click.
 5. Watch the values update. The page asks the device for orientation and pressure every 20 ms.
 
-The core of the example is these lines:
+A shorter version of what the example does:
 
 ```js
 import * as BW from "https://unpkg.com/brilliantwear@0.0.10/build/brilliantwear.module.js";
@@ -3440,7 +3441,7 @@ BrilliantWear mock API on http://127.0.0.1:8787 (limit 3 calls per 3 s)
 ```
 
 ```bash
-for i in 1 2 3; do curl -s -o /dev/null -w "%{http_code} " -H 'Authorization: Bearer <access-token>' http://localhost:8787/v1/devices; done
+for i in 1 2 3; do curl -s -o /dev/null -w "%{http_code} " -H 'Authorization: Bearer <access-token>' http://localhost:8787/v1/devices; done; echo
 curl -si -H 'Authorization: Bearer <access-token>' http://localhost:8787/v1/devices
 ```
 
@@ -5924,6 +5925,8 @@ Never call the live API with real credentials from an example that other people 
 ## Accuracy checks
 
 - Run `node scripts/check-docs.mjs` before every commit. It checks front matter, relative links and anchors, that every `related` path exists, banned words, a flat "200 Hz", pasted secrets and internal hostnames. <!-- check:skip -->
+- Run `node scripts/check-links.mjs` before every commit. It checks the links and anchors of every page and example, links to this repository on GitHub, every API route a page names against `docs/reference/openapi.json`, and that outside pages still answer.
+- Every code block on a page under `docs/developers/` or `docs/partners/` has a test comment on the line above it, such as `<!-- doctest: http as=wearer target=mock,stack expect=201 -->`. `node scripts/doctest.mjs` runs each block against the mock servers in `examples/`, compares printed output with the run, and fails on a block that has no comment. A block that cannot run, such as a command that changes the reader's own settings, gets `<!-- doctest: skip reason="..." -->`. The kinds and options are listed at the top of `scripts/doctest.mjs`.
 - Run `node scripts/build-index.mjs` after adding, renaming or removing a page. It regenerates `docs/index.md`, `llms.txt` and `llms-full.txt`.
 - A page not re-verified for 90 days is stale. The check prints a warning; re-run the steps and update `last_verified`.
 - An inline `<!-- check:skip -->` at the end of a line silences the line checks for that line. Use it only for text that quotes a banned word to forbid it.

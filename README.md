@@ -58,9 +58,19 @@ Details, versions and licenses: [Install the SDKs](docs/developers/install-the-s
 
 Every page names the versions it was checked against in `last_verified`. A page older than 90 days is flagged by the check script.
 
+<!-- doctest: run -->
 ```bash
 node scripts/check-docs.mjs     # frontmatter, links, anchors, style rules
+node scripts/check-links.mjs    # links, anchors, API routes, outside links
 node scripts/build-index.mjs    # regenerates docs/index.* and the llms files
+```
+
+The code on the developer and partner pages runs as tests. A comment above each block, hidden on GitHub, says how to run it.
+
+<!-- doctest: skip reason="runs this test suite itself" -->
+```bash
+node scripts/doctest.mjs                  # every snippet against the mock servers in examples/
+node scripts/doctest.mjs --slow           # also the npm installs and the clone of this repository
 ```
 
 ## License

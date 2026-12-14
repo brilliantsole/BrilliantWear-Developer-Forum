@@ -18,11 +18,13 @@ The relay is one WebSocket endpoint, `wss://api.brilliantwear.com/v1/relay`, tha
 
 `POST /v1/relay/session` returns `201` with a session ID. Only the person's own sign-in or their phone hub may ask, at most 30 times a minute.
 
+<!-- doctest: http service=relay as=wearer target=mock,stack expect=201 id=session -->
 ```http
 POST /v1/relay/session
 Authorization: Bearer <access-token>
 ```
 
+<!-- doctest: json role=response of=session target=mock,stack -->
 ```json
 { "sessionId": "<64 hexadecimal characters>" }
 ```
@@ -31,6 +33,7 @@ A session ID proves who it was issued to. Another account cannot use it. The ser
 
 ## Connect
 
+<!-- doctest: skip reason="a URL template; Connect through the relay opens it as hub and as viewer" -->
 ```text
 wss://api.brilliantwear.com/v1/relay?role=hub|client&sessionId=<session-id>
 ```

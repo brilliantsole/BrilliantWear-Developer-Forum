@@ -23,11 +23,13 @@ Base URL: `https://api.brilliantwear.com`. Request and response shapes come from
 
 An organization that owns a registered app can read what that app collected. See [Register an app](../developers/register-an-app.md) for how an app is registered.
 
+<!-- doctest: http as=dev target=stack -->
 ```http
 GET /v1/app-registrations/<app-id>/data/sessions?limit=50
 Authorization: Bearer <access-token>
 ```
 
+<!-- doctest: http as=dev target=stack hook=first-page -->
 ```http
 GET /v1/app-registrations/<app-id>/data/labels?limit=50&cursor=<cursor>
 Authorization: Bearer <access-token>
@@ -76,6 +78,7 @@ The partner lists its offers and grants with `GET /v1/organizations/<partner-org
 
 **What a device read returns.**
 
+<!-- doctest: json role=sample -->
 ```json
 {
   "devices": [

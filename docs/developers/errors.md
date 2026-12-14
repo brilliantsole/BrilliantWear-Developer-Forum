@@ -14,16 +14,19 @@ related:
 
 An error answer carries an HTTP status and a JSON body with two fields: `error`, a stable upper-case code, and `message`, text for a person. Branch on the status and `error`, never on `message`.
 
+<!-- doctest: json role=response of=no-credential-curl target=mock defer -->
 ```json
 { "error": "UNAUTHORIZED", "message": "Authentication required" }
 ```
 
 That is the real body for a request with no credential. The mock server in `examples/` answers it the same way, and you can reproduce it:
 
+<!-- doctest: run id=no-credential-curl needs=api -->
 ```bash
 curl -s http://localhost:8787/v1/devices
 ```
 
+<!-- doctest: output of=no-credential-curl target=mock -->
 ```text
 {"error":"UNAUTHORIZED","message":"Authentication required"}
 ```
@@ -38,6 +41,7 @@ curl -s http://localhost:8787/v1/devices
 
 Upload limits on ingest, and the phone-to-cloud routes that BrilliantWear's own apps use, answer with the code inside an object:
 
+<!-- doctest: json role=sample -->
 ```json
 { "error": { "code": "rate_limited", "message": "At most 2 uploads at a time", "retryAfterMs": 2000 } }
 ```

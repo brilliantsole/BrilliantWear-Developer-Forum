@@ -27,6 +27,7 @@ An approval is not consent to read data. After the person approves, you still ne
 
 1. Make the PKCE values. The verifier is a random secret that you keep. The challenge is its SHA-256 hash, base64url encoded. `state` is a random value you check when the person comes back.
 
+   <!-- doctest: run id=pkce -->
    ```bash
    node examples/oauth-pkce.mjs
    ```
@@ -45,6 +46,7 @@ An approval is not consent to read data. After the person approves, you still ne
    | `code_challenge` | The S256 challenge |
    | `code_challenge_method` | `S256`. Nothing else is accepted |
 
+   <!-- doctest: http as=none target=stack expect=302|303 hook=oauth-authorize -->
    ```http
    GET https://api.brilliantwear.com/v1/oauth/authorize
    ```
@@ -55,6 +57,7 @@ An approval is not consent to read data. After the person approves, you still ne
 
 3. Receive the redirect. On approval the browser goes to your `redirect_uri` with `code` and `state` added.
 
+   <!-- doctest: output of=authorize-redirect target=stack -->
    ```text
    http://127.0.0.1:8765/callback?code=<code>&state=<state>
    ```
@@ -65,6 +68,7 @@ An approval is not consent to read data. After the person approves, you still ne
 
 4. Exchange the code at the token endpoint, from your server. The body is form-encoded or JSON.
 
+   <!-- doctest: http as=none target=stack id=token capture="oauth-access=$.access_token refresh-token=$.refresh_token" -->
    ```http
    POST https://api.brilliantwear.com/v1/oauth/token
    Content-Type: application/x-www-form-urlencoded
@@ -72,6 +76,7 @@ An approval is not consent to read data. After the person approves, you still ne
    grant_type=authorization_code&client_id=<app-id>&code=<code>&redirect_uri=http%3A%2F%2F127.0.0.1%3A8765%2Fcallback&code_verifier=<code-verifier>
    ```
 
+   <!-- doctest: json role=response of=token target=stack -->
    ```json
    {
      "access_token": "<access-token>",
@@ -86,6 +91,7 @@ An approval is not consent to read data. After the person approves, you still ne
 
 5. Call the API with the access token.
 
+   <!-- doctest: http as=none target=stack token=oauth-access -->
    ```http
    GET https://api.brilliantwear.com/v1/oauth/userinfo
    Authorization: Bearer <access-token>
@@ -97,6 +103,7 @@ An approval is not consent to read data. After the person approves, you still ne
 
 6. Before the access token expires, trade the refresh token for a new pair.
 
+   <!-- doctest: http as=none target=stack id=oauth-refresh capture="oauth-access=$.access_token refresh-token=$.refresh_token access-token-or-refresh-token=$.refresh_token" -->
    ```http
    POST https://api.brilliantwear.com/v1/oauth/token
    Content-Type: application/x-www-form-urlencoded
@@ -108,6 +115,7 @@ An approval is not consent to read data. After the person approves, you still ne
 
 7. When the person signs out of your app, revoke the token.
 
+   <!-- doctest: http as=none target=stack -->
    ```http
    POST https://api.brilliantwear.com/v1/oauth/revoke
    Content-Type: application/x-www-form-urlencoded
@@ -123,6 +131,7 @@ BrilliantWear's own apps get a one-tap screen, "Continue as <email>", instead of
 
 You can read the public details the consent screen uses, with no credential:
 
+<!-- doctest: http as=none target=stack -->
 ```http
 GET https://api.brilliantwear.com/v1/oauth/client?client_id=<app-id>
 ```
@@ -133,6 +142,7 @@ The answer holds `id`, `name`, `orgName`, `scopes`, `redirectUris` and `firstPar
 
 The runnable part prints the PKCE self-test and an authorize URL. This is the output from a run with Node 20:
 
+<!-- doctest: output of=pkce -->
 ```text
 PASS: S256 challenge matches the RFC 7636 appendix B test vector
 verifier length 43 (keep it secret, send it only to /v1/oauth/token)
