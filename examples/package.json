@@ -1,0 +1,11 @@
+{
+  "name": "brilliantwear-kb-examples",
+  "private": true,
+  "type": "module",
+  "description": "Runnable examples for the BrilliantWear Developer Forum knowledge base. Every example runs against a local mock server: no account and no hardware needed.",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@brilliantwear/sdk": "0.1.0",
+    "ws": "^8.18.0"
+  }
+}
