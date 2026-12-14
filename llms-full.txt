@@ -152,7 +152,7 @@ To connect an insole or Sense you need a BrilliantWear account and Google Chrome
 
 ## Apps
 
-These apps are open to everyone today. Each has its own address and signs you in with **Continue with BrilliantWear**.
+These BrilliantWear web apps are open today. Each has its own address and signs you in with **Continue with BrilliantWear**. Data Lab also needs you to be an owner or admin of an organization.
 
 | App | What it is for | Address |
 |---|---|---|
@@ -1648,7 +1648,7 @@ The insoles measure how hard you press on the ground and how your foot moves. Th
 
 ### What the insoles sense
 
-Each Brilliant Sole insole has three kinds of parts, as the product page lists them:
+Each insole has three kinds of parts, as the product page lists them:
 
 - **Pressure points** under the sole. Each point reports how hard it is pressed. The values are raw sensor values, not kilopascals or newtons.
 - **A motion sensor** with an accelerometer, a gyroscope and a magnetometer. It gives acceleration, rotation, orientation, gravity and step detection.
@@ -5546,7 +5546,7 @@ Para conectar una plantilla o un Sense necesitas una cuenta de BrilliantWear y G
 
 ## Apps
 
-Estas apps están abiertas para todos hoy. Cada una tiene su propia dirección y te inicia sesión con **Continue with BrilliantWear**.
+Estas apps web de BrilliantWear están abiertas hoy. Cada una tiene su propia dirección y te inicia sesión con **Continue with BrilliantWear**. Data Lab además requiere que seas propietario o administrador de una organización.
 
 | App | Para qué sirve | Dirección |
 |---|---|---|
@@ -5728,7 +5728,7 @@ Audience: wear, run, build, ai | Product: platform | Last verified: 2026-12-14 p
 
 ## App
 
-目前這些 App 開放給所有人使用。每個 App 都有自己的網址，並用 **Continue with BrilliantWear** 登入。
+目前這些 BrilliantWear 網頁 App 已開放使用。每個 App 都有自己的網址，並用 **Continue with BrilliantWear** 登入。Data Lab 另外需要你是組織的擁有者或管理員。
 
 | App | 用途 | 網址 |
 |---|---|---|
@@ -5793,7 +5793,7 @@ related:
 |---|---|
 | `title` | Sentence case. Names the task or the thing. It is also the H1. Never changes once published, because links and AI indexes use it. |
 | `audience` | `wear`, `run`, `build` or `ai`, or a list of them. |
-| `product` | One of: `platform`, `insoles`, `sense`, `hub`, `portal`, `fleet`, `api`, `relay`, `webhooks`, `sdk`, `partner-sdk`, `apps`. A named app (for example `steady`) is allowed only when the app is live to everyone. |
+| `product` | One of: `platform`, `insoles`, `sense`, `hub`, `portal`, `fleet`, `api`, `relay`, `webhooks`, `sdk`, `partner-sdk`, `apps`. A named app is written `app:<name>`, for example `app:steady`, and is allowed only when the app is live to everyone. |
 | `last_verified` | The date you checked the page, then one or more `repo@sha` or `package@version` of what you checked it against, separated by spaces. Quote the value. Update it whenever you re-check, even with no edit. |
 | `related` | Paths from the repo root to pages a reader or agent should open next. Every path must exist. |
 

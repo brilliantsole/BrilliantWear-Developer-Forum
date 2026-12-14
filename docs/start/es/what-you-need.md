@@ -37,7 +37,7 @@ Para conectar una plantilla o un Sense necesitas una cuenta de BrilliantWear y G
 
 ## Apps
 
-Estas apps están abiertas para todos hoy. Cada una tiene su propia dirección y te inicia sesión con **Continue with BrilliantWear**.
+Estas apps web de BrilliantWear están abiertas hoy. Cada una tiene su propia dirección y te inicia sesión con **Continue with BrilliantWear**. Data Lab además requiere que seas propietario o administrador de una organización.
 
 | App | Para qué sirve | Dirección |
 |---|---|---|

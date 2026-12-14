@@ -36,7 +36,7 @@ for (const f of walk(join(ROOT, 'docs'))) {
     audience: [].concat(data.audience || []),
     product: data.product || '',
     last_verified: data.last_verified || '',
-    summary: summary(body),
+    summary: summary(body, /^docs\/start\/(es|zh-hant)\//.test(path) ? 1 : 0),
     body,
   });
 }
@@ -90,7 +90,7 @@ let llms = `# BrilliantWear Developer Forum and Knowledge Base
 
 > Public documentation for BrilliantWear smart wearables and the BrilliantWear cloud platform: set up and use devices, run them for other people, and build apps and integrations with the SDKs, the REST API, webhooks and the relay. Every page states who it is for and when it was last verified against the source. Questions and ideas go in GitHub Discussions on this repository.
 
-Notes for agents: pages are plain Markdown with front matter (\`title\`, \`audience\`, \`product\`, \`last_verified\`, \`related\`). Use \`last_verified\` to judge how current a page is. \`audience\` is one of \`wear\`, \`run\`, \`build\`, \`ai\`. A machine-readable list of all pages is at ${REPO_RAW}/docs/index.json. All pages in one file: ${REPO_RAW}/llms-full.txt.
+Notes for agents: pages are plain Markdown with front matter (\`title\`, \`audience\`, \`product\`, \`last_verified\`, \`related\`). Use \`last_verified\` to judge how current a page is. \`audience\` is a list drawn from \`wear\`, \`run\`, \`build\` and \`ai\`. A machine-readable list of all pages is at ${REPO_RAW}/docs/index.json. All pages in one file: ${REPO_RAW}/llms-full.txt.
 
 `;
 for (const [, name] of [...SECTIONS, [null, 'Other']]) {
@@ -102,7 +102,7 @@ for (const [, name] of [...SECTIONS, [null, 'Other']]) {
   for (const p of rows) llms += `- [${p.title}](${REPO_RAW}/${p.path}): ${short(p.summary)}\n`;
   llms += '\n';
 }
-llms += `## Optional\n\n- [Documentation index](${REPO_RAW}/docs/index.md): every page with audience and last-verified date\n- [Documentation style guide](${REPO_RAW}/docs/style-guide.md): how pages are written and verified\n- [Contributing](${REPO_RAW}/CONTRIBUTING.md): how to propose a change or report a mistake\n`;
+llms += `## Optional\n\n- [Documentation index](${REPO_RAW}/docs/index.md): every page with audience and last-verified date\n- [Contributing](${REPO_RAW}/CONTRIBUTING.md): how to propose a change or report a mistake\n`;
 writeFileSync(join(ROOT, 'llms.txt'), llms);
 
 // ---- llms-full.txt

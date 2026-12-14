@@ -78,11 +78,16 @@ export function headings(body) {
 export const read = (p) => readFileSync(p, 'utf8');
 
 // First paragraph after the H1, flattened to one line.
-export function summary(body) {
+export function summary(body, skip = 0) {
   const lines = body.split('\n');
   let i = lines.findIndex((l) => /^#\s+/.test(l));
   if (i < 0) return '';
   i += 1;
+  // A translated page may open with a one-line note before its answer: skip that many paragraphs.
+  for (let k = 0; k < skip; k++) {
+    while (i < lines.length && !lines[i].trim()) i++;
+    while (i < lines.length && lines[i].trim()) i++;
+  }
   const para = [];
   let fence = false;
   for (; i < lines.length; i++) {

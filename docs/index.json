@@ -790,7 +790,7 @@
     ],
     "product": "platform",
     "last_verified": "2026-12-14 portal@4161fd39",
-    "summary": "Los pasos detallados de las guías están en inglés.",
+    "summary": "Crea una cuenta, activa el Modo desarrollador (Developer mode) en Configuración (Settings), registra una app para obtener una clave de API y lee las páginas para desarrolladores para lo demás.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/es/start-as-a-builder.md"
   },
   {
@@ -801,7 +801,7 @@
     ],
     "product": "platform",
     "last_verified": "2026-12-14 portal@4161fd39",
-    "summary": "Los pasos detallados de las guías están en inglés.",
+    "summary": "Crea una cuenta, conecta tus plantillas o tu Sense desde Chrome en una computadora, haz una grabación corta y mírala. Luego prueba una app y revisa quién puede ver tus datos.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/es/start-as-a-wearer.md"
   },
   {
@@ -812,7 +812,7 @@
     ],
     "product": "portal",
     "last_verified": "2026-12-14 portal@4161fd39",
-    "summary": "Los pasos detallados de las guías están en inglés.",
+    "summary": "Crea una cuenta, crea una organización, conecta un dispositivo para revisar tu equipo, añade tus dispositivos a la flota de la organización e invita a tu equipo. Luego revisa lo que tu organización puede ver y lo que no.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/es/start-as-an-operator.md"
   },
   {
@@ -826,7 +826,7 @@
     ],
     "product": "platform",
     "last_verified": "2026-12-14 portal@4161fd39",
-    "summary": "Los pasos detallados de las guías están en inglés.",
+    "summary": "Para conectar una plantilla o un Sense necesitas una cuenta de BrilliantWear y Google Chrome en una laptop o computadora de escritorio con Windows o Mac que tenga Bluetooth. Puedes iniciar sesión y ver tus grabaciones desde cualquier navegador, incluso en un teléfono.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/es/what-you-need.md"
   },
   {
@@ -838,7 +838,7 @@
     ],
     "product": "platform",
     "last_verified": "2026-12-14 portal@4161fd39",
-    "summary": "各步驟的詳細指南目前只有英文版。",
+    "summary": "建立帳號，在設定（Settings）中開啟開發者模式（Developer mode），註冊一個 App 以取得 API 金鑰，其餘內容請閱讀開發者頁面。",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/zh-hant/start-as-a-builder.md"
   },
   {
@@ -849,7 +849,7 @@
     ],
     "product": "platform",
     "last_verified": "2026-12-14 portal@4161fd39",
-    "summary": "各步驟的詳細指南目前只有英文版。",
+    "summary": "建立帳號，在電腦上用 Chrome 連接你的鞋墊或 Sense，做一段簡短的錄製並查看結果。接著試用一個 App，並檢查誰可以看到你的資料。",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/zh-hant/start-as-a-wearer.md"
   },
   {
@@ -860,7 +860,7 @@
     ],
     "product": "portal",
     "last_verified": "2026-12-14 portal@4161fd39",
-    "summary": "各步驟的詳細指南目前只有英文版。",
+    "summary": "建立帳號，建立組織，連接一個裝置來檢查你的設備，把你的裝置加入組織的裝置群，再邀請你的團隊。最後檢查你的組織可以看到什麼、看不到什麼。",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/zh-hant/start-as-an-operator.md"
   },
   {
@@ -874,7 +874,7 @@
     ],
     "product": "platform",
     "last_verified": "2026-12-14 portal@4161fd39",
-    "summary": "各步驟的詳細指南目前只有英文版。",
+    "summary": "要連接鞋墊或 Sense，你需要一個 BrilliantWear 帳號，以及一台有藍牙的 Windows 或 Mac 筆電或桌機，並安裝 Google Chrome。你可以用任何瀏覽器登入並查看錄製內容，手機也可以。",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/zh-hant/what-you-need.md"
   },
   {

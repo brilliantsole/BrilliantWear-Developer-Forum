@@ -37,7 +37,7 @@ related:
 
 ## App
 
-目前這些 App 開放給所有人使用。每個 App 都有自己的網址，並用 **Continue with BrilliantWear** 登入。
+目前這些 BrilliantWear 網頁 App 已開放使用。每個 App 都有自己的網址，並用 **Continue with BrilliantWear** 登入。Data Lab 另外需要你是組織的擁有者或管理員。
 
 | App | 用途 | 網址 |
 |---|---|---|

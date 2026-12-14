@@ -18,7 +18,7 @@ The insoles measure how hard you press on the ground and how your foot moves. Th
 
 ### What the insoles sense
 
-Each Brilliant Sole insole has three kinds of parts, as the product page lists them:
+Each insole has three kinds of parts, as the product page lists them:
 
 - **Pressure points** under the sole. Each point reports how hard it is pressed. The values are raw sensor values, not kilopascals or newtons.
 - **A motion sensor** with an accelerometer, a gyroscope and a magnetometer. It gives acceleration, rotation, orientation, gravity and step detection.

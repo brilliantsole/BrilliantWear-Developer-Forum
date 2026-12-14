@@ -2,7 +2,7 @@
 
 > Public documentation for BrilliantWear smart wearables and the BrilliantWear cloud platform: set up and use devices, run them for other people, and build apps and integrations with the SDKs, the REST API, webhooks and the relay. Every page states who it is for and when it was last verified against the source. Questions and ideas go in GitHub Discussions on this repository.
 
-Notes for agents: pages are plain Markdown with front matter (`title`, `audience`, `product`, `last_verified`, `related`). Use `last_verified` to judge how current a page is. `audience` is one of `wear`, `run`, `build`, `ai`. A machine-readable list of all pages is at https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/index.json. All pages in one file: https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/llms-full.txt.
+Notes for agents: pages are plain Markdown with front matter (`title`, `audience`, `product`, `last_verified`, `related`). Use `last_verified` to judge how current a page is. `audience` is a list drawn from `wear`, `run`, `build` and `ai`. A machine-readable list of all pages is at https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/index.json. All pages in one file: https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/llms-full.txt.
 
 ## Start here
 
@@ -93,17 +93,17 @@ Notes for agents: pages are plain Markdown with front matter (`title`, `audience
 
 ## Start here in Spanish
 
-- [Empieza si desarrollas sobre BrilliantWear](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/es/start-as-a-builder.md): Los pasos detallados de las guías están en inglés.
-- [Empieza si usas BrilliantWear](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/es/start-as-a-wearer.md): Los pasos detallados de las guías están en inglés.
-- [Empieza si administras BrilliantWear para otras personas](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/es/start-as-an-operator.md): Los pasos detallados de las guías están en inglés.
-- [Lo que necesitas para usar BrilliantWear](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/es/what-you-need.md): Los pasos detallados de las guías están en inglés.
+- [Empieza si desarrollas sobre BrilliantWear](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/es/start-as-a-builder.md): Crea una cuenta, activa el Modo desarrollador (Developer mode) en Configuración (Settings), registra una app para obtener una clave de API y lee las páginas para desarrolladores para lo demás.
+- [Empieza si usas BrilliantWear](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/es/start-as-a-wearer.md): Crea una cuenta, conecta tus plantillas o tu Sense desde Chrome en una computadora, haz una grabación corta y mírala. Luego prueba una app y revisa quién puede ver tus datos.
+- [Empieza si administras BrilliantWear para otras personas](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/es/start-as-an-operator.md): Crea una cuenta, crea una organización, conecta un dispositivo para revisar tu equipo, añade tus dispositivos a la flota de la organización e invita a tu equipo.
+- [Lo que necesitas para usar BrilliantWear](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/es/what-you-need.md): Para conectar una plantilla o un Sense necesitas una cuenta de BrilliantWear y Google Chrome en una laptop o computadora de escritorio con Windows o Mac que tenga Bluetooth.
 
 ## Start here in Traditional Chinese
 
-- [如果你要在 BrilliantWear 上開發，從這裡開始](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/zh-hant/start-as-a-builder.md): 各步驟的詳細指南目前只有英文版。
-- [如果你要穿戴 BrilliantWear，從這裡開始](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/zh-hant/start-as-a-wearer.md): 各步驟的詳細指南目前只有英文版。
-- [如果你要為他人管理 BrilliantWear，從這裡開始](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/zh-hant/start-as-an-operator.md): 各步驟的詳細指南目前只有英文版。
-- [使用 BrilliantWear 需要準備什麼](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/zh-hant/what-you-need.md): 各步驟的詳細指南目前只有英文版。
+- [如果你要在 BrilliantWear 上開發，從這裡開始](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/zh-hant/start-as-a-builder.md): 建立帳號，在設定（Settings）中開啟開發者模式（Developer mode），註冊一個 App 以取得 API 金鑰，其餘內容請閱讀開發者頁面。
+- [如果你要穿戴 BrilliantWear，從這裡開始](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/zh-hant/start-as-a-wearer.md): 建立帳號，在電腦上用 Chrome 連接你的鞋墊或 Sense，做一段簡短的錄製並查看結果。接著試用一個 App，並檢查誰可以看到你的資料。
+- [如果你要為他人管理 BrilliantWear，從這裡開始](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/zh-hant/start-as-an-operator.md): 建立帳號，建立組織，連接一個裝置來檢查你的設備，把你的裝置加入組織的裝置群，再邀請你的團隊。最後檢查你的組織可以看到什麼、看不到什麼。
+- [使用 BrilliantWear 需要準備什麼](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/zh-hant/what-you-need.md): 要連接鞋墊或 Sense，你需要一個 BrilliantWear 帳號，以及一台有藍牙的 Windows 或 Mac 筆電或桌機，並安裝 Google Chrome。你可以用任何瀏覽器登入並查看錄製內容，手機也可以。
 
 ## Other
 
@@ -112,5 +112,4 @@ Notes for agents: pages are plain Markdown with front matter (`title`, `audience
 ## Optional
 
 - [Documentation index](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/index.md): every page with audience and last-verified date
-- [Documentation style guide](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/style-guide.md): how pages are written and verified
 - [Contributing](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/CONTRIBUTING.md): how to propose a change or report a mistake

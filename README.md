@@ -13,7 +13,7 @@ Pick the line that matches what you want to do.
 | I want to | Start here |
 |---|---|
 | **Wear a device** and see my own data | [Start if you wear BrilliantWear](docs/start/start-as-a-wearer.md) |
-| **Run a team or fleet** of devices | [Start if you run a team](docs/start/start-as-an-operator.md) |
+| **Run a team or fleet** of devices | [Start if you run a team](docs/start/start-as-an-operator.md). A fleet that BrilliantWear has set up for you: [Fleet console](docs/partners/fleet-console.md) |
 | **Build an app** on the SDK, API or relay | [Build on BrilliantWear](docs/developers/overview.md) |
 | **Partner with BrilliantWear** (hardware, branded apps, data grants) | [Partner platform overview](docs/partners/overview.md) |
 | **Point an AI agent at this knowledge base** | [Use this knowledge base with an AI agent](docs/developers/ai-agents.md) and [`llms.txt`](llms.txt) |

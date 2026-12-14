@@ -34,7 +34,7 @@ To connect an insole or Sense you need a BrilliantWear account and Google Chrome
 
 ## Apps
 
-These apps are open to everyone today. Each has its own address and signs you in with **Continue with BrilliantWear**.
+These BrilliantWear web apps are open today. Each has its own address and signs you in with **Continue with BrilliantWear**. Data Lab also needs you to be an owner or admin of an organization.
 
 | App | What it is for | Address |
 |---|---|---|
