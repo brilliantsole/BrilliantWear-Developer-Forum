@@ -5,7 +5,6 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, REPO_RAW, REPO_BLOB, walk, rel, parsePage, summary, read } from './lib.mjs';
 
-
 // Folder -> section title, in reading order. Unknown folders sort last under their own name.
 const SECTIONS = [
   ['docs/start/', 'Start here'],

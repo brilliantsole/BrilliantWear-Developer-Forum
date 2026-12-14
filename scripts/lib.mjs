@@ -1,8 +1,9 @@
-// Shared helpers for the docs scripts. Zero dependencies, Node 18+.
+// Shared helpers for the docs scripts. Zero dependencies, Node 20+.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-export const ROOT = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+export const ROOT = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]$/, ''); // a path with spaces works
 export const REPO_RAW = 'https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main';
 export const REPO_BLOB = 'https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main';
 

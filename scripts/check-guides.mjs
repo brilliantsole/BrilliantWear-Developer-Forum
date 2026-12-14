@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks docs/reference/guides.json against the pages in this repository. Zero dependencies, Node 18+.
+// Checks docs/reference/guides.json against the pages in this repository. Zero dependencies, Node 20+.
 //
 //   node scripts/check-guides.mjs                 check the file and the pages it names
 //   node scripts/check-guides.mjs --routes FILE   also check every portal route against FILE

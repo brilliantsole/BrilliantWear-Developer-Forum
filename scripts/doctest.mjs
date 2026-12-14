@@ -141,12 +141,14 @@ const unresolved = (s) => [...new Set((s.match(/<[a-z][a-z0-9-]*>/g) ?? []))];
 
 // ---------- comparison helpers ----------
 export function maskLine(l) {
-  // HTTP status codes are part of what a page promises, so they stay: "HTTP/1.1 429", "HTTP 401", "-> 200", "200 200 200".
+  // HTTP status codes are part of what a page promises, so they stay: "HTTP/1.1 429", "HTTP 401", "-> 200", "=> 404",
+  // "status 429", "answered 201", "statusCode": 429, and a line of two or more codes ("200 200 200").
   const keep = [];
   const slot = (code) => { keep.push(code); return `\u0000${String.fromCharCode(96 + keep.length)}\u0000`; }; // a letter, so the number mask leaves it alone
   const hold = (m, pre, code) => pre + slot(code);
-  l = l.replace(/(\bHTTP(?:\/[\d.]+)? )([1-5]\d\d)\b/g, hold).replace(/(->\s*)([1-5]\d\d)\b/g, hold);
-  if (/^\s*(?:[1-5]\d\d\s*)+$/.test(l)) l = l.replace(/([1-5]\d\d)/g, (m) => slot(m));
+  l = l.replace(/(\bHTTP(?:\/[\d.]+)? )([1-5]\d\d)\b/g, hold).replace(/((?:->|=>)\s*)([1-5]\d\d)\b/g, hold)
+    .replace(/(\b(?:status|statusCode|status code|answered|answers|returned|returns)\b["']?\s*[:=]?\s*)([1-5]\d\d)\b/gi, hold);
+  if (/^\s*(?:[1-5]\d\d\s+)+[1-5]\d\d\s*$/.test(l)) l = l.replace(/([1-5]\d\d)/g, (m) => slot(m));
   return l
     .replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z/g, '<T>')
     .replace(/[0-9A-Za-z_-]{16,}/g, (t) => (/\d/.test(t) || (/[a-z]/.test(t) && /[A-Z]/.test(t)) ? '<ID>' : t))
@@ -199,8 +201,8 @@ const getPath = (obj, p) => p.replace(/^\$\.?/, '').split('.').filter(Boolean).r
 function sh(cmd, { cwd = ROOT, env = {}, timeout = 60, bg = false, ready } = {}) {
   // The test accounts' passwords stay in the runner: a snippet gets the address and the emails, never a password.
   const clean = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^DOCTEST_.*PASSWORD$/.test(k)));
-  // A page tells the reader to clone this repository from GitHub. The test clones the checkout it runs in instead, so
-  // it tests the examples of the change under review, not of main.
+  // A page tells the reader to clone this repository from GitHub. The test clones the checkout it runs in instead (its
+  // committed HEAD, which is the change under review in CI), so it does not test the examples of main.
   clean.GIT_CONFIG_COUNT = '1';
   clean.GIT_CONFIG_KEY_0 = `url.${ROOT}/.insteadOf`;
   clean.GIT_CONFIG_VALUE_0 = 'https://github.com/brilliantsole/BrilliantWear-Developer-Forum.git';
