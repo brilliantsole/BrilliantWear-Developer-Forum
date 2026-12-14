@@ -6,7 +6,8 @@
 //   options: --no-cache, --json <file>
 //
 // What it checks:
-//   1. Relative links and images in Markdown, and href/src in examples/**/*.html: the file exists; a #anchor exists.
+//   1. Relative links and images in Markdown (also href, src and srcset of HTML in a page), and href/src in
+//      examples/**/*.html: the file exists; a #anchor exists.
 //   2. Links to this repository on GitHub (blob, tree, raw): the path exists in this checkout, so a link works once the
 //      branch is merged. The anchor is checked as in 1.
 //   3. API routes: every `METHOD /v1/...` a page names, in text or in an http snippet, and every
@@ -177,6 +178,9 @@ for (const f of files) {
     if (/<!--\s*check:skip\s*-->/.test(line)) return;
     for (const m of line.matchAll(/`(GET|POST|PUT|PATCH|DELETE) (\/v1\/[^`\s]*)`/g)) checkRoute(where, m[1], m[2]);
     const noCode = line.replace(/`[^`]*`/g, '');
+    // HTML inside Markdown: <img src>, <source srcset>, <a href>.
+    for (const m of noCode.matchAll(/\s(?:href|src)="([^"]+)"/g)) handleUrl(where, path, m[1]);
+    for (const m of noCode.matchAll(/\ssrcset="([^"]+)"/g)) for (const part of m[1].split(',')) handleUrl(where, path, part.trim().split(/\s+/)[0]);
     for (const m of noCode.matchAll(/!?\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\)/g)) handleUrl(where, path, m[1]);
     for (const m of noCode.matchAll(/^\s*\[[^\]]+\]:\s*(\S+)/g)) handleUrl(where, path, m[1]);
     for (const m of noCode.matchAll(/<(https?:\/\/[^>\s]+)>/g)) handleUrl(where, path, m[1]);
