@@ -255,7 +255,7 @@ Data Lab is not for wearers. Its sign-in page says "Operators only". It is for p
 
 ## Before you start
 
-- You need a BrilliantWear account that is an owner or admin of an organization. If it is not, **Lab overview** shows "This account is not an owner or admin of any organisation, so it can't run Data Lab sessions." See [Create an organization](../portal/create-an-organization.md) and [Invite people](../portal/invite-people.md).
+- You need a BrilliantWear account that is an owner or admin of an organization. If it is not, **Lab overview** shows "This account is not an owner or admin of any organization, so it can't run Data Lab sessions." See [Create an organization](../portal/create-an-organization.md) and [Invite people](../portal/invite-people.md).
 - Use desktop Chrome or Edge on macOS, Windows or ChromeOS for real devices. Data Lab says: "Use desktop Chrome or Edge on macOS / Windows / ChromeOS (not Safari or Firefox)."
 - Put the laptop within about 3 m (10 ft) of the participant with a clear line to them. Data Lab's quality check suggests this when the delivered rate is low.
 - Have your consent form ready. Data Lab records the form's version, the date signed and the video choice.
@@ -1780,7 +1780,7 @@ An AI agent can read every page here as plain Markdown, find the right page from
 
 | File | What it is |
 |---|---|
-| [`llms.txt`](../../llms.txt) | A short index in the llms.txt format: one line and a link per page, grouped by audience |
+| [`llms.txt`](../../llms.txt) | A short index in the llms.txt format: one line and a link per page, grouped by section |
 | [`llms-full.txt`](../../llms-full.txt) | Every page in one file, in reading order, each with its source link and last-verified stamp |
 | [`docs/index.json`](../index.json) | The same list as JSON: path, title, audience, product, last-verified, a one-sentence summary and a raw URL |
 | [`docs/index.md`](../index.md) | The list for people, as tables |
@@ -1807,7 +1807,7 @@ The developer MCP server at `https://api.brilliantwear.com/mcp` lets a model rea
 
 ## Report a wrong answer
 
-If a page misled you, open a Discussion in Q&A with the page path, the sentence, and what you found instead. A pull request with the fix is better. See [Contributing](../../CONTRIBUTING.md).
+If a page misled you, open a Discussion in Developers (or Q&A for a question about wearing or running devices) with the page path, the sentence, and what you found instead. A pull request with the fix is better. See [Contributing](../../CONTRIBUTING.md).
 
 ## Related
 
@@ -2038,7 +2038,7 @@ for (const device of bw.devices) {
 
 ### Use your own account and the phone app
 
-1. Sign in at [portal.brilliantwear.com](https://portal.brilliantwear.com). Create or join an organisation and register your app. See [Register an app](register-an-app.md). The app needs a URL the portal can load.
+1. Sign in at [portal.brilliantwear.com](https://portal.brilliantwear.com). Create or join an organization and register your app. See [Register an app](register-an-app.md). The app needs a URL the portal can load.
 2. In the portal, open **Developer**, find your app and choose its test action. Press **Create Session**. The portal shows a session ID and an SDK snippet.
 3. On your phone, open the BrilliantWear app, connect your device, and press **Connect to Portal**. Enter the session ID.
 4. In your app, sign in with [Continue with BrilliantWear](continue-with-brilliantwear.md). Use the access token that sign-in returns with the snippet from the portal.
@@ -2350,7 +2350,7 @@ The device SDK and the cloud ingest page state different units for acceleration.
 | Rotation quaternions | Unitless | Unitless |
 | `pressure` | Raw pad values and uncalibrated scaled values, 8 pads on an insole. No unit | The API checks no unit. The developer MCP server's sensor list labels pressure as newtons and an insole as 16 cells, which does not match the SDK. Treat pressure as uncalibrated |
 
-To upload SDK acceleration, multiply by 9.80665 first, after you check on your own device that the vector length at rest is about 1. Record what you send in `sensorConfig.units`. Which unit is the right one for each path has not been settled between the SDK and the cloud catalogue, so treat the table as what each side states today.
+To upload SDK acceleration, multiply by 9.80665 first (the SDK's graph example rounds to 9.8), after you check on your own device that the vector length at rest is about 1. Record what you send in `sensorConfig.units`. Which unit is the right one for each path has not been settled between the SDK and the cloud catalogue, so treat the table as what each side states today.
 
 ## Timestamps
 
@@ -3014,7 +3014,7 @@ Audience: build, ai | Product: sdk | Last verified: 2026-12-14 brilliantwear@0.0
 
 # Licences
 
-Every version of the BrilliantWear JavaScript packages on npm today is licensed under the MIT licence. The device SDK's public source repository now carries a Business Source Licence 1.1 for new versions. A published version keeps the licence it was published under, so check the `license` field of the exact version you install.
+Every version of the BrilliantWear JavaScript packages on npm today is licensed under the MIT licence. The device SDK's public source repository now carries a Business Source Licence 1.1 for its own future versions, starting at 0.1.0 of the device SDK (`brilliantwear`). That is a different number from `@brilliantwear/sdk` 0.1.0, which is a separate package and is MIT on npm. A published version keeps the licence it was published under, so check the `license` field of the exact version you install.
 
 ## Packages
 
@@ -3032,7 +3032,7 @@ npm view brilliantwear@0.0.10 license
 
 ## Source repository
 
-The device SDK's public repository, `brilliantsole/BrilliantWear-JavaScript-SDK`, says in its README that the source is available under the Business Source Licence 1.1 starting with version 0.1.0. Releases before 0.1.0 remain MIT, and the repository's `examples` folder remains MIT. Each version converts to the GNU General Public License, version 2 or later, four years after it is published.
+The device SDK's public repository, `brilliantsole/BrilliantWear-JavaScript-SDK`, says in its README that the source is available under the Business Source Licence 1.1 starting with version 0.1.0 of the device SDK, which npm does not carry yet. Releases before 0.1.0 remain MIT, and the repository's `examples` folder remains MIT. Each version converts to the GNU General Public License, version 2 or later, four years after it is published.
 
 Under that licence you can use, modify and ship the code:
 
@@ -3132,7 +3132,7 @@ Scope `dev:tools`. All tools run as you, with your connection's rate limit.
 | Tool | What it does | Writes anything? |
 |---|---|---|
 | `get_spec` | Returns a readable slice of the API spec by `path`, `tag`, `operationId` or `section` (`overview`, `sample-worker`, `schemas`). With no arguments it returns the overview and endpoint list. | No |
-| `list_sensors` | Lists sensors with unit, channels, typical rate and sample schema, the stream and scope naming, encodings and the synthetic fixtures. | No |
+| `list_sensors` | Lists sensors with unit, channels, typical rate and sample schema, the stream and scope naming, encodings and the synthetic fixtures. Its pressure entry says newtons and 16 cells for an insole, which does not match the device SDK's raw values and 8 pads: see [Data formats and units](data-formats.md#units-by-path). | No |
 | `validate_manifest` | Checks an app manifest with the same validator the API uses when you save one, and lists every problem. | No |
 | `register_extension_schema` | Registers a versioned JSON Schema (`settings`, `session` or `label.<name>`) for an app you administer. With `dryRun: true` it only checks. A version is immutable. | Your own app's schema |
 | `test_worker` | Runs your worker bundle once on a synthetic batch from a fixture (`walk`, `standing`, `fall`, `jump`). Returns status, CPU time, logs, API calls and the labels, events and settings it produced. | No |
@@ -3209,7 +3209,7 @@ Every wearable talks Bluetooth to a **host**: a browser, the BrilliantWear phone
 |---|---|---|---|
 | Web Bluetooth | In a Chromium browser on the same machine as the device | `brilliantwear` | A device. No account. |
 | Relay | In a browser or on a server, anywhere | `@brilliantwear/sdk`, `wss://api.brilliantwear.com/v1/relay` | A BrilliantWear account, a hub that is signed in to the same account, and an access token |
-| REST API | On your server | `https://api.brilliantwear.com/v1` | An organisation, a registered app, an API key, and the wearer's consent |
+| REST API | On your server | `https://api.brilliantwear.com/v1` | An organization, a registered app, an API key, and the wearer's consent |
 | Webhooks | On your server | Your HTTPS endpoint | A registered app and a webhook secret |
 
 A fifth piece sits across all four: **Continue with BrilliantWear** lets a person sign in to your app with their BrilliantWear account and approve what your app may read. See [Add Continue with BrilliantWear to your app](continue-with-brilliantwear.md).
@@ -3230,7 +3230,7 @@ On 14 Dec 2026 the two mock paths were walked from a fresh clone with the publis
 | Relay, local mock | About 3 minutes | `git clone`, `npm install`, three commands |
 | Web Bluetooth | About 5 minutes with a device in hand | Pairing in the browser's device chooser |
 | REST API, local mock | About 5 minutes | `npm install`, start the mock, run one example |
-| REST API, live | Not minutes: an account, an organisation, an app registration, then the wearer's consent | Consent is by design a step the wearer takes |
+| REST API, live | Not minutes: an account, an organization, an app registration, then the wearer's consent | Consent is by design a step the wearer takes |
 
 ## Limits
 
@@ -3625,7 +3625,7 @@ A request with no credential fails with `401` before the upgrade.
 | Role | Allowed | Not allowed |
 |---|---|---|
 | `hub` | The person's own signed-in session, or their BrilliantWear phone app | Any app that a person only approved; any other account |
-| `client` | The person's own signed-in session; BrilliantWear's own apps acting for them; an app you registered, acting for you, when you are an accepted member of the organisation that registered it | An app that a person has only approved. The relay sends one stream to every viewer, so it cannot enforce one app's scopes |
+| `client` | The person's own signed-in session; BrilliantWear's own apps acting for them; an app you registered, acting for you, when you are an accepted member of the organization that registered it | An app that a person has only approved. The relay sends one stream to every viewer, so it cannot enforce one app's scopes |
 
 Only one hub holds a session. A newer hub of the same person replaces the older one, and the older one is closed with code 4010. A session has at most 8 viewers.
 
@@ -4014,7 +4014,7 @@ A webhook is an HTTPS address on your server that BrilliantWear calls when a rec
 
 5. Answer `2xx` within 10 seconds, then do your work. Any other answer, or no answer in time, makes the API retry.
 
-6. Skip a delivery you already handled, and reject one with a `timestamp` more than 5 minutes from now. `id` is the same in every attempt of one delivery. `timestamp` is the time of that attempt and signed, so it changes with each retry.
+6. Skip a delivery you already handled, and reject one whose `timestamp` differs from your server's clock by more than 5 minutes. `id` is the same in every attempt of one delivery. `timestamp` is the time of that attempt and signed, so it changes with each retry.
 
 The runnable example [examples/webhook-verify.mjs](../../examples/webhook-verify.mjs) signs a sample delivery and verifies it, and can serve a receiver with `node:http`.
 
@@ -5845,7 +5845,7 @@ Number the steps in a task page. One action per step. Say what the reader should
 ## Names
 
 - The company and platform are **BrilliantWear**. It was named BrilliantSole until 17 Apr 2026, and some public package names, URLs and repo names still say `brilliantsole`. Use the old name only when quoting a package, URL or repo exactly, and say once on the page that it is the same product.
-- Package names are exactly as published, always in code font: `brilliantwear` (the device SDK: Bluetooth straight to a device, from a browser or Node) and `@brilliantwear/sdk` (the hub and relay client). The device SDK was published as `brilliantsole` until version 0.0.79 and its public repository is still named `BrilliantWear-JavaScript-SDK` under the `brilliantsole` GitHub organisation. Mention the old package name only to help someone who finds it.
+- Package names are exactly as published, always in code font: `brilliantwear` (the device SDK: Bluetooth straight to a device, from a browser or Node) and `@brilliantwear/sdk` (the hub and relay client). The device SDK was published as `brilliantsole` until version 0.0.79 and its public repository is still named `BrilliantWear-JavaScript-SDK` under the `brilliantsole` GitHub organization. Mention the old package name only to help someone who finds it.
 - The phone app is "the hub". The web console is "the portal". Sign-in is "Continue with BrilliantWear". Hardware is "insoles" and "Sense". Name other hardware only when it ships to customers.
 
 ## Numbers, units and dates

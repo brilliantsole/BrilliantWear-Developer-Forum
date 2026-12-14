@@ -23,7 +23,7 @@ Every wearable talks Bluetooth to a **host**: a browser, the BrilliantWear phone
 |---|---|---|---|
 | Web Bluetooth | In a Chromium browser on the same machine as the device | `brilliantwear` | A device. No account. |
 | Relay | In a browser or on a server, anywhere | `@brilliantwear/sdk`, `wss://api.brilliantwear.com/v1/relay` | A BrilliantWear account, a hub that is signed in to the same account, and an access token |
-| REST API | On your server | `https://api.brilliantwear.com/v1` | An organisation, a registered app, an API key, and the wearer's consent |
+| REST API | On your server | `https://api.brilliantwear.com/v1` | An organization, a registered app, an API key, and the wearer's consent |
 | Webhooks | On your server | Your HTTPS endpoint | A registered app and a webhook secret |
 
 A fifth piece sits across all four: **Continue with BrilliantWear** lets a person sign in to your app with their BrilliantWear account and approve what your app may read. See [Add Continue with BrilliantWear to your app](continue-with-brilliantwear.md).
@@ -44,7 +44,7 @@ On 14 Dec 2026 the two mock paths were walked from a fresh clone with the publis
 | Relay, local mock | About 3 minutes | `git clone`, `npm install`, three commands |
 | Web Bluetooth | About 5 minutes with a device in hand | Pairing in the browser's device chooser |
 | REST API, local mock | About 5 minutes | `npm install`, start the mock, run one example |
-| REST API, live | Not minutes: an account, an organisation, an app registration, then the wearer's consent | Consent is by design a step the wearer takes |
+| REST API, live | Not minutes: an account, an organization, an app registration, then the wearer's consent | Consent is by design a step the wearer takes |
 
 ## Limits
 

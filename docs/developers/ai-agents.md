@@ -17,7 +17,7 @@ An AI agent can read every page here as plain Markdown, find the right page from
 
 | File | What it is |
 |---|---|
-| [`llms.txt`](../../llms.txt) | A short index in the llms.txt format: one line and a link per page, grouped by audience |
+| [`llms.txt`](../../llms.txt) | A short index in the llms.txt format: one line and a link per page, grouped by section |
 | [`llms-full.txt`](../../llms-full.txt) | Every page in one file, in reading order, each with its source link and last-verified stamp |
 | [`docs/index.json`](../index.json) | The same list as JSON: path, title, audience, product, last-verified, a one-sentence summary and a raw URL |
 | [`docs/index.md`](../index.md) | The list for people, as tables |
@@ -44,7 +44,7 @@ The developer MCP server at `https://api.brilliantwear.com/mcp` lets a model rea
 
 ## Report a wrong answer
 
-If a page misled you, open a Discussion in Q&A with the page path, the sentence, and what you found instead. A pull request with the fix is better. See [Contributing](../../CONTRIBUTING.md).
+If a page misled you, open a Discussion in Developers (or Q&A for a question about wearing or running devices) with the page path, the sentence, and what you found instead. A pull request with the fix is better. See [Contributing](../../CONTRIBUTING.md).
 
 ## Related
 

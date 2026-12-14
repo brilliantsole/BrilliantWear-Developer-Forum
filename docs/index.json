@@ -501,7 +501,7 @@
     ],
     "product": "sdk",
     "last_verified": "2026-12-14 brilliantwear@0.0.10 @brilliantwear/sdk@0.1.0",
-    "summary": "Every version of the BrilliantWear JavaScript packages on npm today is licensed under the MIT licence. The device SDK's public source repository now carries a Business Source Licence 1.1 for new versions. A published version keeps the licence it was published under, so check the license field of the exact version you install.",
+    "summary": "Every version of the BrilliantWear JavaScript packages on npm today is licensed under the MIT licence. The device SDK's public source repository now carries a Business Source Licence 1.1 for its own future versions, starting at 0.1.0 of the device SDK (brilliantwear). That is a different number from @brilliantwear/sdk 0.1.0, which is a separate package and is MIT on npm. A published version keeps the licence it was published under, so check the license field of the exact version you install.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/licences.md"
   },
   {

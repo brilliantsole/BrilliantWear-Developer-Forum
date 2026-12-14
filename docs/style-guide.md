@@ -89,7 +89,7 @@ Number the steps in a task page. One action per step. Say what the reader should
 ## Names
 
 - The company and platform are **BrilliantWear**. It was named BrilliantSole until 17 Apr 2026, and some public package names, URLs and repo names still say `brilliantsole`. Use the old name only when quoting a package, URL or repo exactly, and say once on the page that it is the same product.
-- Package names are exactly as published, always in code font: `brilliantwear` (the device SDK: Bluetooth straight to a device, from a browser or Node) and `@brilliantwear/sdk` (the hub and relay client). The device SDK was published as `brilliantsole` until version 0.0.79 and its public repository is still named `BrilliantWear-JavaScript-SDK` under the `brilliantsole` GitHub organisation. Mention the old package name only to help someone who finds it.
+- Package names are exactly as published, always in code font: `brilliantwear` (the device SDK: Bluetooth straight to a device, from a browser or Node) and `@brilliantwear/sdk` (the hub and relay client). The device SDK was published as `brilliantsole` until version 0.0.79 and its public repository is still named `BrilliantWear-JavaScript-SDK` under the `brilliantsole` GitHub organization. Mention the old package name only to help someone who finds it.
 - The phone app is "the hub". The web console is "the portal". Sign-in is "Continue with BrilliantWear". Hardware is "insoles" and "Sense". Name other hardware only when it ships to customers.
 
 ## Numbers, units and dates

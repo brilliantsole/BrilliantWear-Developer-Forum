@@ -59,7 +59,7 @@ A webhook is an HTTPS address on your server that BrilliantWear calls when a rec
 
 5. Answer `2xx` within 10 seconds, then do your work. Any other answer, or no answer in time, makes the API retry.
 
-6. Skip a delivery you already handled, and reject one with a `timestamp` more than 5 minutes from now. `id` is the same in every attempt of one delivery. `timestamp` is the time of that attempt and signed, so it changes with each retry.
+6. Skip a delivery you already handled, and reject one whose `timestamp` differs from your server's clock by more than 5 minutes. `id` is the same in every attempt of one delivery. `timestamp` is the time of that attempt and signed, so it changes with each retry.
 
 The runnable example [examples/webhook-verify.mjs](../../examples/webhook-verify.mjs) signs a sample delivery and verifies it, and can serve a receiver with `node:http`.
 

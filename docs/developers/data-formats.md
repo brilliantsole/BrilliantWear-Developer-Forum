@@ -105,7 +105,7 @@ The device SDK and the cloud ingest page state different units for acceleration.
 | Rotation quaternions | Unitless | Unitless |
 | `pressure` | Raw pad values and uncalibrated scaled values, 8 pads on an insole. No unit | The API checks no unit. The developer MCP server's sensor list labels pressure as newtons and an insole as 16 cells, which does not match the SDK. Treat pressure as uncalibrated |
 
-To upload SDK acceleration, multiply by 9.80665 first, after you check on your own device that the vector length at rest is about 1. Record what you send in `sensorConfig.units`. Which unit is the right one for each path has not been settled between the SDK and the cloud catalogue, so treat the table as what each side states today.
+To upload SDK acceleration, multiply by 9.80665 first (the SDK's graph example rounds to 9.8), after you check on your own device that the vector length at rest is about 1. Record what you send in `sensorConfig.units`. Which unit is the right one for each path has not been settled between the SDK and the cloud catalogue, so treat the table as what each side states today.
 
 ## Timestamps
 

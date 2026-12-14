@@ -53,7 +53,7 @@ A request with no credential fails with `401` before the upgrade.
 | Role | Allowed | Not allowed |
 |---|---|---|
 | `hub` | The person's own signed-in session, or their BrilliantWear phone app | Any app that a person only approved; any other account |
-| `client` | The person's own signed-in session; BrilliantWear's own apps acting for them; an app you registered, acting for you, when you are an accepted member of the organisation that registered it | An app that a person has only approved. The relay sends one stream to every viewer, so it cannot enforce one app's scopes |
+| `client` | The person's own signed-in session; BrilliantWear's own apps acting for them; an app you registered, acting for you, when you are an accepted member of the organization that registered it | An app that a person has only approved. The relay sends one stream to every viewer, so it cannot enforce one app's scopes |
 
 Only one hub holds a session. A newer hub of the same person replaces the older one, and the older one is closed with code 4010. A session has at most 8 viewers.
 

@@ -81,7 +81,7 @@ for (const device of bw.devices) {
 
 ### Use your own account and the phone app
 
-1. Sign in at [portal.brilliantwear.com](https://portal.brilliantwear.com). Create or join an organisation and register your app. See [Register an app](register-an-app.md). The app needs a URL the portal can load.
+1. Sign in at [portal.brilliantwear.com](https://portal.brilliantwear.com). Create or join an organization and register your app. See [Register an app](register-an-app.md). The app needs a URL the portal can load.
 2. In the portal, open **Developer**, find your app and choose its test action. Press **Create Session**. The portal shows a session ID and an SDK snippet.
 3. On your phone, open the BrilliantWear app, connect your device, and press **Connect to Portal**. Enter the session ID.
 4. In your app, sign in with [Continue with BrilliantWear](continue-with-brilliantwear.md). Use the access token that sign-in returns with the snippet from the portal.

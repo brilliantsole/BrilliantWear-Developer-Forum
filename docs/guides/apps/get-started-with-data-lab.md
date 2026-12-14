@@ -18,7 +18,7 @@ Data Lab is not for wearers. Its sign-in page says "Operators only". It is for p
 
 ## Before you start
 
-- You need a BrilliantWear account that is an owner or admin of an organization. If it is not, **Lab overview** shows "This account is not an owner or admin of any organisation, so it can't run Data Lab sessions." See [Create an organization](../portal/create-an-organization.md) and [Invite people](../portal/invite-people.md).
+- You need a BrilliantWear account that is an owner or admin of an organization. If it is not, **Lab overview** shows "This account is not an owner or admin of any organization, so it can't run Data Lab sessions." See [Create an organization](../portal/create-an-organization.md) and [Invite people](../portal/invite-people.md).
 - Use desktop Chrome or Edge on macOS, Windows or ChromeOS for real devices. Data Lab says: "Use desktop Chrome or Edge on macOS / Windows / ChromeOS (not Safari or Firefox)."
 - Put the laptop within about 3 m (10 ft) of the participant with a clear line to them. Data Lab's quality check suggests this when the delivered rate is low.
 - Have your consent form ready. Data Lab records the form's version, the date signed and the video choice.

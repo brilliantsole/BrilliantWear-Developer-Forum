@@ -10,7 +10,7 @@ related:
 
 # Licences
 
-Every version of the BrilliantWear JavaScript packages on npm today is licensed under the MIT licence. The device SDK's public source repository now carries a Business Source Licence 1.1 for new versions. A published version keeps the licence it was published under, so check the `license` field of the exact version you install.
+Every version of the BrilliantWear JavaScript packages on npm today is licensed under the MIT licence. The device SDK's public source repository now carries a Business Source Licence 1.1 for its own future versions, starting at 0.1.0 of the device SDK (`brilliantwear`). That is a different number from `@brilliantwear/sdk` 0.1.0, which is a separate package and is MIT on npm. A published version keeps the licence it was published under, so check the `license` field of the exact version you install.
 
 ## Packages
 
@@ -28,7 +28,7 @@ npm view brilliantwear@0.0.10 license
 
 ## Source repository
 
-The device SDK's public repository, `brilliantsole/BrilliantWear-JavaScript-SDK`, says in its README that the source is available under the Business Source Licence 1.1 starting with version 0.1.0. Releases before 0.1.0 remain MIT, and the repository's `examples` folder remains MIT. Each version converts to the GNU General Public License, version 2 or later, four years after it is published.
+The device SDK's public repository, `brilliantsole/BrilliantWear-JavaScript-SDK`, says in its README that the source is available under the Business Source Licence 1.1 starting with version 0.1.0 of the device SDK, which npm does not carry yet. Releases before 0.1.0 remain MIT, and the repository's `examples` folder remains MIT. Each version converts to the GNU General Public License, version 2 or later, four years after it is published.
 
 Under that licence you can use, modify and ship the code:
 

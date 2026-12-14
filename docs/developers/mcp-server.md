@@ -72,7 +72,7 @@ Scope `dev:tools`. All tools run as you, with your connection's rate limit.
 | Tool | What it does | Writes anything? |
 |---|---|---|
 | `get_spec` | Returns a readable slice of the API spec by `path`, `tag`, `operationId` or `section` (`overview`, `sample-worker`, `schemas`). With no arguments it returns the overview and endpoint list. | No |
-| `list_sensors` | Lists sensors with unit, channels, typical rate and sample schema, the stream and scope naming, encodings and the synthetic fixtures. | No |
+| `list_sensors` | Lists sensors with unit, channels, typical rate and sample schema, the stream and scope naming, encodings and the synthetic fixtures. Its pressure entry says newtons and 16 cells for an insole, which does not match the device SDK's raw values and 8 pads: see [Data formats and units](data-formats.md#units-by-path). | No |
 | `validate_manifest` | Checks an app manifest with the same validator the API uses when you save one, and lists every problem. | No |
 | `register_extension_schema` | Registers a versioned JSON Schema (`settings`, `session` or `label.<name>`) for an app you administer. With `dryRun: true` it only checks. A version is immutable. | Your own app's schema |
 | `test_worker` | Runs your worker bundle once on a synthetic batch from a fixture (`walk`, `standing`, `fall`, `jump`). Returns status, CPU time, logs, API calls and the labels, events and settings it produced. | No |
