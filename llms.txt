@@ -1,0 +1,15 @@
+# BrilliantWear Developer Forum and Knowledge Base
+
+> Public documentation for BrilliantWear smart wearables and the BrilliantWear cloud platform: set up and use devices, run them for other people, and build apps and integrations with the SDKs, the REST API, webhooks and the relay. Every page states who it is for and when it was last verified against the source. Questions and ideas go in GitHub Discussions on this repository.
+
+Notes for agents: pages are plain Markdown with front matter (`title`, `audience`, `product`, `last_verified`, `related`). Use `last_verified` to judge how current a page is. `audience` is one of `wear`, `run`, `build`, `ai`. A machine-readable list of all pages is at https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/index.json. All pages in one file: https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/llms-full.txt.
+
+## Other
+
+- [Documentation style guide](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/style-guide.md): Every page in this repo follows one page format, one set of headings, one voice and one set of rules, so readers and AI agents can find and trust what a page says.
+
+## Optional
+
+- [Documentation index](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/index.md): every page with audience and last-verified date
+- [Documentation style guide](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/style-guide.md): how pages are written and verified
+- [Contributing](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/CONTRIBUTING.md): how to propose a change or report a mistake

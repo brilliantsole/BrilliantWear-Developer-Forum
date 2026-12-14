@@ -1,0 +1,15 @@
+[
+  {
+    "path": "docs/style-guide.md",
+    "title": "Documentation style guide",
+    "audience": [
+      "build",
+      "run",
+      "ai"
+    ],
+    "product": "platform",
+    "last_verified": "2026-12-14 brilliantwear-kb@kb-dev-1214",
+    "summary": "Every page in this repo follows one page format, one set of headings, one voice and one set of rules, so readers and AI agents can find and trust what a page says. Both halves of the knowledge base follow it: the wearer and operator pages, and the developer and partner pages.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/style-guide.md"
+  }
+]
