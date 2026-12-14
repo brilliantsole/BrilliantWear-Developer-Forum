@@ -102,7 +102,7 @@ for (const [, name] of [...SECTIONS, [null, 'Other']]) {
   for (const p of rows) llms += `- [${p.title}](${REPO_RAW}/${p.path}): ${short(p.summary)}\n`;
   llms += '\n';
 }
-llms += `## Optional\n\n- [Documentation index](${REPO_RAW}/docs/index.md): every page with audience and last-verified date\n- [Contributing](${REPO_RAW}/CONTRIBUTING.md): how to propose a change or report a mistake\n`;
+llms += `## Optional\n\n- [Documentation index](${REPO_RAW}/docs/index.md): every page with audience and last-verified date\n- [Contributing](${REPO_RAW}/CONTRIBUTING.md): how to propose a change or report a mistake\n- [REST API routes (OpenAPI 3.0)](${REPO_RAW}/docs/reference/openapi.json): the public routes with methods and path parameters, no body schemas\n`;
 writeFileSync(join(ROOT, 'llms.txt'), llms);
 
 // ---- llms-full.txt

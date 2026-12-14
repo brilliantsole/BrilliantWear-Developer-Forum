@@ -113,3 +113,4 @@ Notes for agents: pages are plain Markdown with front matter (`title`, `audience
 
 - [Documentation index](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/index.md): every page with audience and last-verified date
 - [Contributing](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/CONTRIBUTING.md): how to propose a change or report a mistake
+- [REST API routes (OpenAPI 3.0)](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/reference/openapi.json): the public routes with methods and path parameters, no body schemas

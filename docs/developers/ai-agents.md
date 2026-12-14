@@ -21,6 +21,7 @@ An AI agent can read every page here as plain Markdown, find the right page from
 | [`llms-full.txt`](../../llms-full.txt) | Every page in one file, in reading order, each with its source link and last-verified stamp |
 | [`docs/index.json`](../index.json) | The same list as JSON: path, title, audience, product, last-verified, a one-sentence summary and a raw URL |
 | [`docs/index.md`](../index.md) | The list for people, as tables |
+| [`docs/reference/openapi.json`](../reference/openapi.json) | OpenAPI 3.0 file for the public REST routes: methods, paths, path parameters and areas. It has no body schemas; see [REST API overview](rest-api.md) |
 
 The raw URL of any page is `https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/<path>`.
 

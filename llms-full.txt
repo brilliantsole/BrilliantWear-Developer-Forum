@@ -1809,6 +1809,7 @@ An AI agent can read every page here as plain Markdown, find the right page from
 | [`llms-full.txt`](../../llms-full.txt) | Every page in one file, in reading order, each with its source link and last-verified stamp |
 | [`docs/index.json`](../index.json) | The same list as JSON: path, title, audience, product, last-verified, a one-sentence summary and a raw URL |
 | [`docs/index.md`](../index.md) | The list for people, as tables |
+| [`docs/reference/openapi.json`](../reference/openapi.json) | OpenAPI 3.0 file for the public REST routes: methods, paths, path parameters and areas. It has no body schemas; see [REST API overview](rest-api.md) |
 
 The raw URL of any page is `https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/<path>`.
 
@@ -3770,9 +3771,11 @@ Only the areas a third-party app can use are listed. A user session is a person 
 
 The areas of the API that serve BrilliantWear's own apps, staff and billing are not part of the public surface and are not documented here.
 
-## Interactive reference
+## Machine-readable reference
 
-The hosted API at `api.brilliantwear.com` does not serve an interactive reference or an OpenAPI document (checked 14 Dec 2026). This knowledge base is the supported reference.
+[`docs/reference/openapi.json`](../reference/openapi.json) is an OpenAPI 3.0 file for the routes a third-party app or partner can call. It was generated on 14 Dec 2026 from the API's own route table, so every route in it exists. Load it into an API client or give it to an AI agent to get the list of routes, their methods, path parameters and areas. Besides the areas in the table above it lists the partner areas (brands and partners), a person's own privacy requests and relay sessions, which other pages describe.
+
+It does not describe request or response bodies, query parameters, or which credential a route needs. The pages in this knowledge base are the reference for those, and where the file and a page differ, trust the page. The hosted API at `api.brilliantwear.com` does not serve an interactive reference or an OpenAPI document of its own (checked 14 Dec 2026).
 
 ## First request
 
