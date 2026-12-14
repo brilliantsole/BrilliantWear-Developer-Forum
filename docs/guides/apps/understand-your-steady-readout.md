@@ -19,7 +19,7 @@ Steady compares you only with your own usual, never with other people. It needs 
 
 **Your usual.** Your usual is built from your own recent days of wear. Steady never compares you with other people.
 
-**Building it.** Until Steady has enough days of wear, the readout says **Learning your usual** and tells you about how many more days it needs. The **Getting started** item **Wear them for a week** counts "Day 1 of 7" and up. The first comparison can come a few days after that count reaches 7.
+**Building it.** Until Steady has enough days of wear, the readout says **Learning your usual** and tells you about how many more days it needs. The **Getting started** item **Wear them for a week** counts "Day 1 of 7" and up. When that count reaches 7, Steady starts comparing you with your usual.
 
 **What the words mean.**
 

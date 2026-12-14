@@ -43,17 +43,17 @@ If the invite has expired or was used, the page says "This invite has expired or
 
 By default a family member sees four things: how you are doing overall and what changed, your walking time and steps, alerts, and your Steady Check results. A clinician sees more by default: every line below, including detailed walking measures, balance, sway and standing up, notes, and **Set check-ins, exercises and alert sensitivity**.
 
-Each line on **What they see** is one thing you can share:
+The **What they see** sheet has one line for each thing you can share. This table describes them in plain words:
 
 | Line on the sheet | What it covers |
 |---|---|
 | How they're doing overall, and what changed | The status. This line is always on and cannot be switched off. |
 | Walking time and steps | Daily walking minutes and step counts. |
-| Alerts | Alerts, and the alert emails below. |
+| The line about alerts | Alerts, and the alert emails below. |
 | Steady Check results | Results of your 6-minute Steady Check. |
 | Detailed walking measures | Gait measures. |
 | Balance, sway and standing up | Balance measures. |
-| Notes and logged events | Notes and events you or your circle add. |
+| The line about notes and logged events | Notes and events you or your circle add. |
 | Set check-ins, exercises and alert sensitivity | Offered for clinicians only. |
 
 Circle members see only what you share. They cannot create alerts. They can mark an alert as seen, add a note, send you a cheer, and leave your circle.
@@ -62,7 +62,7 @@ Steady's Settings screen says the same in one line: you choose who sees what on 
 
 ## How alerts reach them
 
-Steady sends an alert email to each active circle member whose **Alerts** line is on, when you ask for help or when an alert is waiting for your answer. The email names you and links to Steady. It does not carry health details. Its subject is "Steady: {your name} may need you".
+Steady sends an alert email to each active circle member whose alerts line is on, when you ask for help or when an alert is waiting for your answer. The email names you and links to Steady. It does not carry health details. Its subject is "Steady: {your name} may need you".
 
 Limits the server enforces on these emails:
 
