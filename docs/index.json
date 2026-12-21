@@ -121,7 +121,7 @@
     ],
     "product": "app:burst",
     "last_verified": "2026-12-21 burst@c7a1819",
-    "summary": "If you coach athletes, Burst measures a jump with the insoles under the athlete's feet and puts the results on one board. This page walks one athlete through the Vertical test and then shows where a squad comes together. It takes about two and a half minutes. Burst is a training and fun measure, not a medical device. Each athlete uses their own Burst account, because Burst has no coach-owned roster yet.",
+    "summary": "Burst measures a jump with the insoles under the athlete's feet, and a crew lets a squad see each other's progress. This page walks one athlete through the Vertical test and then shows where a squad comes together. Burst is a training and fun measure, not a medical device. Each athlete uses their own Burst account. Burst has no coach-owned roster.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/apps/run-a-jump-test-with-burst.md"
   },
   {
