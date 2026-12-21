@@ -30,6 +30,7 @@ Every page in this knowledge base, grouped by section, with who it is for and wh
 | [Get started with Steady](guides/apps/get-started-with-steady.md) | wear | app:steady | 2026-12-14 steady@a842487 |
 | [Invite someone to your Steady circle](guides/apps/invite-someone-to-watch-your-steady-days.md) | wear | app:steady | 2026-12-14 steady@a842487 |
 | [Join a Burst crew](guides/apps/join-a-burst-crew.md) | wear | app:burst | 2026-12-14 burst@c7a1819 |
+| [Run a study in Data Lab](guides/apps/run-a-study-in-data-lab.md) | run | app:datalab | 2026-12-21 datalab@practice-lab |
 | [Set up Steady for someone you care about](guides/apps/set-up-steady-for-someone-you-care-about.md) | wear | app:steady | 2026-12-21 steady@a842487 |
 | [Understand your Steady readout](guides/apps/understand-your-steady-readout.md) | wear | app:steady | 2026-12-14 steady@a842487 |
 | [Choose an insole size](guides/devices/choose-an-insole-size.md) | wear | insoles | 2026-12-03 support-kb@faq |
@@ -37,6 +38,7 @@ Every page in this knowledge base, grouped by section, with who it is for and wh
 | [Read pressure values](guides/devices/read-pressure-values.md) | wear, build, ai | insoles | 2026-12-14 sdk@3e2b160d |
 | [Accept an invitation to an organization](guides/portal/accept-an-invitation.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
 | [Add devices to your organization's device fleet](guides/portal/add-devices-to-the-fleet.md) | run | portal | 2026-12-14 portal@4161fd39 |
+| [Bring a client on board](guides/portal/bring-a-client-on-board.md) | run | portal | 2026-12-21 portal@3949ddf |
 | [Create a BrilliantWear account](guides/portal/create-an-account.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
 | [Create an organization](guides/portal/create-an-organization.md) | run | portal | 2026-12-14 portal@4161fd39 |
 | [Download your recordings](guides/portal/export-recordings.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |

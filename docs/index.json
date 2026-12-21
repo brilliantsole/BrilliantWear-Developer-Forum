@@ -114,6 +114,17 @@
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/apps/join-a-burst-crew.md"
   },
   {
+    "path": "docs/guides/apps/run-a-study-in-data-lab.md",
+    "title": "Run a study in Data Lab",
+    "audience": [
+      "run"
+    ],
+    "product": "app:datalab",
+    "last_verified": "2026-12-21 datalab@practice-lab",
+    "summary": "Running a study means consent, clean data and a file you can analyze. Data Lab is the browser app for all three. This page takes one participant from sign-up to export. The steps were recorded in a practice lab with made-up participants and simulated insoles. For setup, sign-in and browser requirements, see Get started with Data Lab.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/apps/run-a-study-in-data-lab.md"
+  },
+  {
     "path": "docs/guides/apps/set-up-steady-for-someone-you-care-about.md",
     "title": "Set up Steady for someone you care about",
     "audience": [
@@ -193,6 +204,17 @@
     "last_verified": "2026-12-14 portal@4161fd39",
     "summary": "The device fleet is the organization's list of the devices its team uses. You add a device from the Device fleet tab, and only the account that registered the device can add it.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/add-devices-to-the-fleet.md"
+  },
+  {
+    "path": "docs/guides/portal/bring-a-client-on-board.md",
+    "title": "Bring a client on board",
+    "audience": [
+      "run"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-21 portal@3949ddf",
+    "summary": "If you run a clinic or a studio, this is how a new client joins your organization in the portal, and how you open the recordings they choose to share with you. It takes about two minutes. Clients decide what to share, one recording at a time. What you see is movement and balance information for coaching, not a medical finding.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/bring-a-client-on-board.md"
   },
   {
     "path": "docs/guides/portal/create-an-account.md",
