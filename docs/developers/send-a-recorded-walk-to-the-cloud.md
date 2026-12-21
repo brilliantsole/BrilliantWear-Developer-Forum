@@ -59,7 +59,7 @@ A Node script can create a recording, upload sensor frames in batches and close 
    const G = 9.80665; // the SDK reports g; the API documents m/s^2
    const frames = JSON.parse(readFileSync("frames.json", "utf8")).map((f) =>
      f.sensorType === "linearAcceleration"
-       ? { ...f, x: f.x * G, y: f.y * G, z: f.z * G }
+       ? { ...f, x: f.x == null ? null : f.x * G, y: f.y == null ? null : f.y * G, z: f.z == null ? null : f.z * G }
        : f,
    );
 
@@ -108,7 +108,6 @@ A Node script can create a recording, upload sensor frames in batches and close 
    ```
 
 3. Read the notes on what the script does. Every batch carries an `idempotencyKey`. If a connection drops and you resend the same batch with the same key, the API answers `already_processed` and stores nothing twice. Read `counts` in each answer: a frame that is invalid or of an unknown type is dropped without an error.
-
 
 ## Result
 

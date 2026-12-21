@@ -1,5 +1,5 @@
 ---
-title: Stream pressure and rotation in a web page
+title: Stream device data in a web page
 audience: [build, ai]
 product: sdk
 last_verified: "2026-12-21 brilliantwear@0.0.11"
@@ -10,7 +10,7 @@ related:
   - docs/developers/data-formats.md
 ---
 
-# Stream pressure and rotation in a web page
+# Stream device data in a web page
 
 A single HTML file can connect to a BrilliantWear insole over Web Bluetooth and print pressure and rotation live. The page loads the `brilliantwear` device SDK from a URL, so you need no install and no account.
 

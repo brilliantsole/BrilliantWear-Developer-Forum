@@ -30,7 +30,7 @@ Two rules for your app:
 ## Limits
 
 - The hub decides what your app receives. You cannot ask a device for more than the person allowed.
-- This page covers the phone hub. A browser page that connects to a device itself, as in [Stream pressure and rotation in a web page](stream-pressure-and-rotation-in-a-page.md), is a separate path.
+- This page covers the phone hub. A browser page that connects to a device itself, as in [Stream device data in a web page](stream-device-data-in-a-web-page.md), is a separate path.
 
 ## Related
 

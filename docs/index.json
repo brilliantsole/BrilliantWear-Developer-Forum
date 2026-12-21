@@ -121,7 +121,7 @@
     ],
     "product": "app:steady",
     "last_verified": "2026-12-21 steady@a842487",
-    "summary": "You can set up Steady for a parent in one sitting: sign them up on their phone, let their insoles learn their usual walk for a week, then invite yourself so you can see how they are doing. Steady is about everyday movement and balance. It is not a medical check.",
+    "summary": "You can set up Steady for a parent in one sitting: sign them up on a computer, let their insoles learn their usual walk for a week, then invite yourself so you can see how they are doing. Steady is about everyday movement and balance. It is not a medical check.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/apps/set-up-steady-for-someone-you-care-about.md"
   },
   {
@@ -705,8 +705,8 @@
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/sign-people-in-with-a-local-script.md"
   },
   {
-    "path": "docs/developers/stream-pressure-and-rotation-in-a-page.md",
-    "title": "Stream pressure and rotation in a web page",
+    "path": "docs/developers/stream-device-data-in-a-web-page.md",
+    "title": "Stream device data in a web page",
     "audience": [
       "build",
       "ai"
@@ -714,7 +714,7 @@
     "product": "sdk",
     "last_verified": "2026-12-21 brilliantwear@0.0.11",
     "summary": "A single HTML file can connect to a BrilliantWear insole over Web Bluetooth and print pressure and rotation live. The page loads the brilliantwear device SDK from a URL, so you need no install and no account.",
-    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/stream-pressure-and-rotation-in-a-page.md"
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/stream-device-data-in-a-web-page.md"
   },
   {
     "path": "docs/developers/webhooks.md",

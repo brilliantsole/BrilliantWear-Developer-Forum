@@ -90,7 +90,7 @@ Every page in this knowledge base, grouped by section, with who it is for and wh
 | [Scopes and consent](developers/scopes-and-consent.md) | build, ai | api | 2026-12-14 cloud_app@4161fd39 |
 | [Send a recorded walk to the cloud](developers/send-a-recorded-walk-to-the-cloud.md) | build, ai | api | 2026-12-21 cloud_app@3949ddf |
 | [Sign people in with Continue with BrilliantWear from a script](developers/sign-people-in-with-a-local-script.md) | build, ai | api | 2026-12-21 cloud_app@3949ddf |
-| [Stream pressure and rotation in a web page](developers/stream-pressure-and-rotation-in-a-page.md) | build, ai | sdk | 2026-12-21 brilliantwear@0.0.11 |
+| [Stream device data in a web page](developers/stream-device-data-in-a-web-page.md) | build, ai | sdk | 2026-12-21 brilliantwear@0.0.11 |
 | [Webhooks](developers/webhooks.md) | build, ai | webhooks | 2026-12-14 cloud_app@4161fd39 |
 
 ## Partners
