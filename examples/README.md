@@ -11,6 +11,8 @@ node examples/mock-api/server.mjs
 
 The mock accepts any `X-API-Key: bw_live_<anything>` or any `Authorization: Bearer <anything>`. The real API checks the credential, the scopes and the person's consent; the mock checks none of them. Set `MOCK_LIMIT` to the number of calls allowed per window (default 1000) and `MOCK_WINDOW_SECONDS` to the window length (default 60) to see the `429` answer.
 
+The examples use fixed local ports: 8787 for the mock API, 8788 for the mock relay and 8789 for the Web Bluetooth page. On a shared machine, or when one is already taken, set `MOCK_PORT` or `PORT` for the server, or pass the base address as the script's argument. The relay scripts default to `127.0.0.1:8788`, so point them at the new address when you move the relay.
+
 | File | What it shows | Run it |
 |---|---|---|
 | `mock-api/server.mjs` | A local stand-in for recordings, ingest, sensor data, devices and webhook registration, with rate-limit headers and the real error body | `node examples/mock-api/server.mjs` |

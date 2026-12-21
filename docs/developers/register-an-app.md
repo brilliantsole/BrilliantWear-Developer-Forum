@@ -28,7 +28,7 @@ The portal steps below name the screens as the portal shows them. The API calls 
 ## Steps
 
 1. Sign in at `https://portal.brilliantwear.com`.
-2. Open **Organizations** and pick an organization where you are OWNER or ADMIN, or create one. You become the OWNER of an organization you create.
+2. If the portal's sidebar shows no Developer group (a signed-in developer lands on "No access" at `/develop`), that is the **Developer mode** switch in Settings, which is off by default. You do not need it for this page: **Organizations** is always there. Open **Organizations** and pick an organization where you are OWNER or ADMIN, or create one. You become the OWNER of an organization you create.
 
    <!-- doctest: http target=stack as=dev expect=201 capture="org-id=$.id" -->
    ```http
@@ -80,6 +80,8 @@ You have three things:
 | API key `bw_live_<your-api-key>` | The `X-API-Key` header of server-to-server calls. See [Authentication](authentication.md) |
 | Scopes | The ceiling of what your app can ask for. A person still has to consent before your app reads their data |
 
+An API key alone cannot create or ingest a recording. It acts for nobody, so the first calls it can make on a person's data answer `403` until that person has consented. Creating and ingesting a recording needs a person's access token. See [Ingest recordings](ingest-recordings.md) and [Scopes and consent](scopes-and-consent.md).
+
 ## Manage the app
 
 | Task | Call | Who may do it |
@@ -90,6 +92,8 @@ You have three things:
 | Replace the API key | `POST /v1/app-registrations/<app-id>/rotate-key` returns `{ "apiKey", "prefix" }` | OWNER or ADMIN |
 | Switch it off | `PATCH` with `{ "isActive": false }` | OWNER or ADMIN |
 | Delete it | `DELETE /v1/app-registrations/<app-id>` answers `204` | OWNER |
+
+As of 21 Dec 2026 the app list in the portal shows the name, app ID, key prefix and scopes, but not the redirect URIs, and has no edit button. A mistyped redirect URI shows up as an error page when you try to sign in. Check it with `GET /v1/app-registrations/<app-id>` and fix it with the `PATCH` above. The key banner has a Dismiss button and no Copy button: select the key text and copy it before you dismiss.
 
 Rotating the key makes the old key stop working at once. Switching an app off, or deleting it, also revokes every access and refresh token the app holds for every person.
 

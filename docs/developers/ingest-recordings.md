@@ -92,6 +92,8 @@ The key protects a retried request only. The same frames sent again under a new 
 
 Every frame has `time` (ISO 8601 in UTC), `deviceId` and `sensorType`. A number may be `null`, which the API stores as empty, so one bad axis does not drop the frame. The API stores the numbers you send. It does not convert units.
 
+**Units trap.** The table below states m/s². The device SDK reports `linearAcceleration` in g (see [Data formats and units](data-formats.md)). Send the SDK's numbers unchanged and they are stored as g, about ten times smaller than the same motion in m/s², and nothing warns you. Either multiply by 9.80665 before you send, or say what you sent in `sensorConfig.units`, for example `"units": { "linearAcceleration": "g" }`, so a reader of the recording knows. The API stores the label and does not check it.
+
 ### Scalar sensors
 
 `x`, `y`, `z`, `w`, `heading`, `pitch` and `roll` are all optional numbers. Which of them a sensor type uses follows the SDK's output.

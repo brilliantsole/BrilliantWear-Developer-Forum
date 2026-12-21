@@ -28,6 +28,10 @@ BrilliantWear publishes two JavaScript packages. Install `brilliantwear` to talk
    | Bluetooth straight to a device, in a page or in Node | `brilliantwear` | 0.0.10 |
    | A hub or the cloud relay as the source of frames | `@brilliantwear/sdk` | 0.1.0 |
 
+   The two names look alike. If your code talks to a device over Bluetooth, you want `brilliantwear`. If it reads frames that a hub or the relay already holds, you want `@brilliantwear/sdk`.
+
+   The pages in this guide were verified against `brilliantwear` 0.0.10. npm's latest is now 0.0.11 (MIT), and on 21 Dec 2026 a dry run confirmed the names used in [Get first data over Web Bluetooth](quickstart-web-bluetooth.md) against it: `Device.Connect`, `setSensorConfiguration`, `gameRotationEuler`, `normalizedCenter` and `DevicePair.insoles`. The commands below pin 0.0.10 on purpose, so a page you copy keeps working; change the pin when you move up.
+
 2. Install with npm.
 
    <!-- doctest: run cwd=@tmp slow timeout=600 -->
@@ -62,6 +66,8 @@ BrilliantWear publishes two JavaScript packages. Install `brilliantwear` to talk
 
 - **`npm install brilliantsole` installs something old.** `brilliantsole` is the earlier name of `brilliantwear`; its last version is 0.0.79. Install `brilliantwear`.
 - **`WebSocket is not defined` in Node.** Add the two lines in step 4.
+- **`window is not defined` when you `import "brilliantwear"` in Node.** The package's default entry is the browser build. In Node, import the Node build with `import * as BW from "brilliantwear/node"` (a CommonJS script can `require("brilliantwear/node")`).
+- **`npm install brilliantwear` is large and prints install-script warnings.** The package brings in Node-only pieces (serial, USB, image and media tools), about 270 packages and close to 400 MB on a dry run, and `usb`, `@serialport/bindings-cpp` and `core-js` print warnings. A page in a browser needs none of them. For a first try, use step 3, which loads the browser build from a URL with no install.
 - **The page shows `Cannot use import statement outside a module`.** Use `<script type="module">`.
 - **`@brilliantwear/sdk` has no README on npm.** This page and [Connect through the relay](connect-through-the-relay.md) are its documentation.
 

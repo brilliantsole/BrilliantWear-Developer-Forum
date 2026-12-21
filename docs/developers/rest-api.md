@@ -108,6 +108,18 @@ Before you start, you need Node 18 or later and a copy of this repository.
 
    Some header lines and the second device are left out here to keep it short.
 
+   No `curl` (a plain Windows machine has none, or an old one)? The same call in Node 18 or later, with no install:
+
+   <!-- doctest: skip reason="the same call as the curl block above, shown for readers without curl; it prints the status and the body" -->
+   ```js
+   const res = await fetch("http://localhost:8787/v1/devices", {
+     headers: { Authorization: "Bearer <access-token>" },
+   });
+   console.log(res.status, await res.json());
+   ```
+
+   Save it as `list.mjs` and run `node list.mjs`. The body is JSON, so you do not need `jq` to read it.
+
 3. Call again with a token in the URL and no header, to see the error body.
 
    <!-- doctest: run id=token-in-url -->

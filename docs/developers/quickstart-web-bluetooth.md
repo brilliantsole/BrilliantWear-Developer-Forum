@@ -32,7 +32,9 @@ You can read pressure and orientation from a BrilliantWear insole or Sense in a 
    python3 -m http.server 8789 --bind 127.0.0.1
    ```
 
-3. Open `http://localhost:8789/web-bluetooth/` in your browser.
+   Any static file server on a `localhost` address works. If `python3 -m http.server` starts but the page never loads (seen with a Homebrew Python on a Mac), use `npx serve examples -l 8789` or `npx http-server examples -a 127.0.0.1 -p 8789` from the repository root instead.
+
+3. Open `http://localhost:8789/web-bluetooth/` in your browser (or the port your server printed).
 4. Press **Connect a device** and pick your device in the chooser. The browser asks for the choice every time; it must happen inside a click.
 5. Watch the values update. The page asks the device for orientation and pressure every 20 ms.
 
@@ -74,6 +76,7 @@ If no device is awake nearby, the chooser stays empty. When you close it, the pa
 ## If it does not work
 
 - **The button is disabled and the page says there is no Web Bluetooth.** Use a Chromium browser, turn Bluetooth on, and open the page from `localhost` or `https`.
+- **The page never loads, or the server prints nothing.** Use another static server, as under step 2.
 - **The chooser is empty.** Wake the device and make sure no other app is connected to it.
 - **`Could not connect: ... GATT ...` or `NetworkError`.** The device dropped the link or another host holds it. Close the other host and press the button again.
 - **Values arrive more slowly than you asked.** A device does not always deliver the rate you request. Ask for up to 200 Hz with a 5 ms rate, and measure what arrives. See [Data formats and units](data-formats.md#sample-rates).
