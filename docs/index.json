@@ -114,6 +114,17 @@
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/apps/join-a-burst-crew.md"
   },
   {
+    "path": "docs/guides/apps/run-a-jump-test-with-burst.md",
+    "title": "Run a jump test with Burst",
+    "audience": [
+      "run"
+    ],
+    "product": "app:burst",
+    "last_verified": "2026-12-21 burst@c7a1819",
+    "summary": "If you coach athletes, Burst measures a jump with the insoles under the athlete's feet and puts the results on one board. This page walks one athlete through the Vertical test and then shows where a squad comes together. It takes about two and a half minutes. Burst is a training and fun measure, not a medical device. Each athlete uses their own Burst account, because Burst has no coach-owned roster yet.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/apps/run-a-jump-test-with-burst.md"
+  },
+  {
     "path": "docs/guides/apps/run-a-study-in-data-lab.md",
     "title": "Run a study in Data Lab",
     "audience": [
