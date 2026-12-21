@@ -82,12 +82,14 @@ Notes for agents: pages are plain Markdown with front matter (`title`, `audience
 
 ## Partners
 
+- [Add people, give seats, ask for data](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/add-people-give-seats-ask-for-data.md): If you run safety or operations for a site with hundreds of workers, the first questions are who has access and what each person has chosen to share.
 - [Branded apps](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/branded-apps.md): A hardware partner has a brand: a display name, a key color, an optional logo, and an ordered list of BrilliantWear apps its customers see.
 - [Data grants](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/data-grants.md): A partner can read two kinds of data, each through its own grant. Your own apps' sessions and labels are readable per wearer, only for wearers who consent to that app.
 - [Fleet console](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/fleet-console.md): The fleet console lets an enterprise operator, or a hardware partner overseeing its customers, manage the people, groups, apps and limits of a fleet of devices, with a tamper-evident audit trail.
 - [Partner platform overview](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/overview.md): A hardware partner or an enterprise operator gets an organization on BrilliantWear, a portal to run it, and a small set of controlled ways to manage devices and see data.
 - [Partner API quickstart](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/partner-api-quickstart.md): From a hardware partner organization that BrilliantWear has created for you, to your first partner call: sign in, find your brand, set its app list and read it back as the public sees it.
 - [Partner portal](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/partner-portal.md): The portal at https://portal.brilliantwear.com is where a partner or enterprise organization manages its members and invites, its device list and the phones its devices run on, and sees which areas…
+- [Roll out an app update](https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/roll-out-an-app-update.md): A new version of an app is ready and you have hundreds of phones in the field. You want it to reach everyone, and you want to be able to stop it if something goes wrong.
 
 ## Reference
 

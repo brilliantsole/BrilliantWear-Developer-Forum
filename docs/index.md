@@ -99,12 +99,14 @@ Every page in this knowledge base, grouped by section, with who it is for and wh
 
 | Page | For | Product | Last verified |
 |---|---|---|---|
+| [Add people, give seats, ask for data](partners/add-people-give-seats-ask-for-data.md) | run | fleet | 2026-12-21 cloud_app@3949ddf |
 | [Branded apps](partners/branded-apps.md) | build, run, ai | platform | 2026-12-14 cloud_app@4161fd39 |
 | [Data grants](partners/data-grants.md) | build, run, ai | api | 2026-12-14 cloud_app@4161fd39 |
 | [Fleet console](partners/fleet-console.md) | build, run, ai | fleet | 2026-12-14 cloud_app@4161fd39 |
 | [Partner platform overview](partners/overview.md) | build, run, ai | platform | 2026-12-14 cloud_app@4161fd39 |
 | [Partner API quickstart](partners/partner-api-quickstart.md) | build, run, ai | api | 2026-12-14 cloud_app@4161fd39 |
 | [Partner portal](partners/partner-portal.md) | build, run, ai | portal | 2026-12-14 cloud_app@4161fd39 |
+| [Roll out an app update](partners/roll-out-an-app-update.md) | run | fleet | 2026-12-21 cloud_app@3949ddf |
 
 ## Reference
 
