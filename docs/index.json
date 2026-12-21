@@ -230,6 +230,17 @@
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/export-recordings.md"
   },
   {
+    "path": "docs/guides/portal/find-a-phone-recording-in-the-portal.md",
+    "title": "Find a phone recording in the portal",
+    "audience": [
+      "wear"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-21 portal@3949ddf",
+    "summary": "You can record a walk with the BrilliantWear app, then open the recording in the portal, name it, replay your pressure and download the data. It takes about two minutes. Your insoles must already be paired; if they are not, start with Your first ten minutes.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/find-a-phone-recording-in-the-portal.md"
+  },
+  {
     "path": "docs/guides/portal/install-an-app-from-the-app-store.md",
     "title": "Install an app from the App store",
     "audience": [
@@ -275,17 +286,6 @@
     "last_verified": "2026-12-14 portal@4161fd39",
     "summary": "You record from the Session Recording card on the Devices page: connect each device over Bluetooth, select Start Recording, then Stop Recording. Keep the Chrome tab open until the recording says it is saved.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/make-a-recording.md"
-  },
-  {
-    "path": "docs/guides/portal/record-on-your-phone-and-find-it-in-the-portal.md",
-    "title": "Record on your phone and find it in the portal",
-    "audience": [
-      "wear"
-    ],
-    "product": "portal",
-    "last_verified": "2026-12-21 portal@3949ddf",
-    "summary": "You can record a walk with the BrilliantWear app, then open the recording in the portal, name it, replay your pressure and download the data. It takes about two minutes. Your insoles must already be paired; if they are not, start with Your first ten minutes.",
-    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/record-on-your-phone-and-find-it-in-the-portal.md"
   },
   {
     "path": "docs/guides/portal/reset-your-password.md",
@@ -370,15 +370,15 @@
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/privacy/export-or-delete-your-data.md"
   },
   {
-    "path": "docs/privacy/see-and-change-who-has-your-data.md",
-    "title": "See and change who has your data",
+    "path": "docs/privacy/review-who-has-your-data.md",
+    "title": "Review who has your data",
     "audience": [
       "wear"
     ],
     "product": "portal",
     "last_verified": "2026-12-21 portal@3949ddf",
-    "summary": "Apps on the platform get only what you allow. In the portal, Access shows who can see your data, lets you take access away, and lists every time someone looked. Your insoles measure movement, not video or sound.",
-    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/privacy/see-and-change-who-has-your-data.md"
+    "summary": "Apps on the platform get only what you allow. In the portal, Access shows who can see your data, lets you take access away, and shows who has looked recently. Your insoles measure movement, not video or sound.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/privacy/review-who-has-your-data.md"
   },
   {
     "path": "docs/privacy/what-apps-can-see.md",
@@ -682,14 +682,14 @@
   },
   {
     "path": "docs/developers/send-a-recorded-walk-to-the-cloud.md",
-    "title": "Send a recorded walk to the cloud and verify a webhook",
+    "title": "Send a recorded walk to the cloud",
     "audience": [
       "build",
       "ai"
     ],
     "product": "api",
     "last_verified": "2026-12-21 cloud_app@3949ddf",
-    "summary": "A Node script can create a recording, upload sensor frames in batches, close the recording and read rows back. A second script checks the signature on a webhook before you trust it. Both use a person's access token, not an API key.",
+    "summary": "A Node script can create a recording, upload sensor frames in batches and close the recording. It uses a person's access token, not an API key. To be told when a recording changes, see Webhooks, which also shows how to check a webhook's signature.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/send-a-recorded-walk-to-the-cloud.md"
   },
   {

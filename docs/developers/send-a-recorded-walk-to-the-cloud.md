@@ -1,5 +1,5 @@
 ---
-title: Send a recorded walk to the cloud and verify a webhook
+title: Send a recorded walk to the cloud
 audience: [build, ai]
 product: api
 last_verified: "2026-12-21 cloud_app@3949ddf"
@@ -10,15 +10,15 @@ related:
   - docs/developers/continue-with-brilliantwear.md
 ---
 
-# Send a recorded walk to the cloud and verify a webhook
+# Send a recorded walk to the cloud
 
-A Node script can create a recording, upload sensor frames in batches, close the recording and read rows back. A second script checks the signature on a webhook before you trust it. Both use a person's access token, not an API key.
+A Node script can create a recording, upload sensor frames in batches and close the recording. It uses a person's access token, not an API key. To be told when a recording changes, see [Webhooks](webhooks.md), which also shows how to check a webhook's signature.
 
 ## Before you start
 
 - Node 20 or later.
 - A person's access token. An API key cannot create or ingest recordings, because a recording belongs to a person. [Continue with BrilliantWear](continue-with-brilliantwear.md) shows how to get one.
-- A file `frames.json`: a JSON array of frames in the ingest format. Each frame has a `time`, a `deviceId`, a `sensorType` and the numbers. Two small frames look like this. The full format is in [Ingest recordings](ingest-recordings.md).
+- A file `frames.json`: a JSON array of frames in the ingest format, with acceleration as the device SDK reports it, in g. Each frame has a `time`, a `deviceId`, a `sensorType` and the numbers. Two small frames look like this. The full format is in [Ingest recordings](ingest-recordings.md).
 
 <!-- doctest: skip reason="a sample of the frames file the script reads, not a request" -->
 ```json
@@ -42,7 +42,7 @@ A Node script can create a recording, upload sensor frames in batches, close the
 ]
 ```
 
-- Units are yours to declare. The API never converts them, and the SDK's `linearAcceleration` is in g, not m/s². Say so in `sensorConfig.units`, as the script below does. See the units note in [Ingest recordings](ingest-recordings.md#frame-formats).
+- The API never converts units, and it documents acceleration in m/s². The SDK's `linearAcceleration` is in g. The script below multiplies by 9.80665 before it uploads and declares `m/s^2` in `sensorConfig.units`. See [Data formats and units](data-formats.md).
 - These steps were checked against a practice server on 21 Dec 2026, not the live API.
 
 ## Steps
@@ -56,7 +56,12 @@ A Node script can create a recording, upload sensor frames in batches, close the
 
    const base = process.env.BW_API;
    const token = process.env.BW_TOKEN;
-   const frames = JSON.parse(readFileSync("frames.json", "utf8"));
+   const G = 9.80665; // the SDK reports g; the API documents m/s^2
+   const frames = JSON.parse(readFileSync("frames.json", "utf8")).map((f) =>
+     f.sensorType === "linearAcceleration"
+       ? { ...f, x: f.x * G, y: f.y * G, z: f.z * G }
+       : f,
+   );
 
    async function call(method, path, body) {
      const res = await fetch(base + path, {
@@ -75,7 +80,7 @@ A Node script can create a recording, upload sensor frames in batches, close the
      sensorConfig: {
        sensorTypes: ["linearAcceleration"],
        sampleRates: { linearAcceleration: 50 },
-       units: { linearAcceleration: "g" },
+       units: { linearAcceleration: "m/s^2" },
      },
      devices: [{ deviceId: "BS-A1B2C3D4", deviceType: "insole", deviceSide: "left" }],
    });
@@ -104,39 +109,15 @@ A Node script can create a recording, upload sensor frames in batches, close the
 
 3. Read the notes on what the script does. Every batch carries an `idempotencyKey`. If a connection drops and you resend the same batch with the same key, the API answers `already_processed` and stores nothing twice. Read `counts` in each answer: a frame that is invalid or of an unknown type is dropped without an error.
 
-4. To get notified when a recording is created or changed, register an `https` address on your server as a webhook. See [Webhooks](webhooks.md). BrilliantWear sends a signed message there. Check the signature against the raw body before you trust it. Save this as `webhook.mjs`:
-
-   <!-- doctest: skip reason="a signature check on a sample payload; the checked version is examples/webhook-verify.mjs" -->
-   ```js
-   import { createHmac, timingSafeEqual } from "node:crypto";
-
-   export function verify(rawBody, header, secret) {
-     const expected = "sha256=" + createHmac("sha256", secret).update(rawBody).digest("hex");
-     const a = Buffer.from(String(header));
-     const b = Buffer.from(expected);
-     return a.length === b.length && timingSafeEqual(a, b);
-   }
-
-   const secret = "<webhook-secret>";
-   const body = JSON.stringify({ id: "d-1", event: "RECORDING_UPDATED", payload: { recordingId: "r-1" } });
-   const header = "sha256=" + createHmac("sha256", secret).update(body).digest("hex");
-
-   console.log("valid signature:", verify(body, header, secret));
-   console.log("body changed:", verify(body + " ", header, secret));
-   console.log("wrong secret:", verify(body, header, "other-secret"));
-   console.log("missing header:", verify(body, undefined, secret));
-   ```
-
-5. Run `node webhook.mjs`.
 
 ## Result
 
-`upload.mjs` prints `created recording <recording-id>` and one line per batch with `counts`. The recording is now in the person's list in the portal. `webhook.mjs` prints `true` for the valid signature and `false` for the changed body, the wrong secret and the missing header.
+`upload.mjs` prints `created recording <recording-id>` and one line per batch with `counts`. The recording is now in the person's list in the portal.
 
 ## If it does not work
 
 - **`401` or `403` on create.** You used an API key, or the token lacks `RECORDINGS_WRITE`. Use a person's access token. See [Scopes and consent](scopes-and-consent.md).
-- **Acceleration values look ten times too small.** You declared no unit, or the wrong one. The SDK reports g.
+- **Acceleration values look ten times too small.** Frames in g were uploaded without the conversion. The API stores what it receives.
 - **`already_processed` and nothing written.** That key was used before. Use a new `idempotencyKey` for a new batch.
 
 ## Related

@@ -21,7 +21,7 @@ A short Node script can run the whole "Continue with BrilliantWear" sign-in: it 
 - Your client ID.
 - These steps were checked against a practice server on 21 Dec 2026, not the live API.
 
-## How it works
+The flow has four parts:
 
 1. Your app sends the person to BrilliantWear.
 2. They approve.

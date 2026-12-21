@@ -1,5 +1,5 @@
 ---
-title: Record on your phone and find it in the portal
+title: Find a phone recording in the portal
 audience: wear
 product: portal
 last_verified: "2026-12-21 portal@3949ddf"
@@ -10,7 +10,7 @@ related:
   - docs/troubleshooting/recording-wont-save.md
 ---
 
-# Record on your phone and find it in the portal
+# Find a phone recording in the portal
 
 You can record a walk with the BrilliantWear app, then open the recording in the portal, name it, replay your pressure and download the data. It takes about two minutes. Your insoles must already be paired; if they are not, start with [Your first ten minutes](../../start/your-first-ten-minutes.md).
 

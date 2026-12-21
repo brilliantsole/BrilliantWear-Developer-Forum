@@ -40,11 +40,11 @@ Every page in this knowledge base, grouped by section, with who it is for and wh
 | [Create a BrilliantWear account](guides/portal/create-an-account.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
 | [Create an organization](guides/portal/create-an-organization.md) | run | portal | 2026-12-14 portal@4161fd39 |
 | [Download your recordings](guides/portal/export-recordings.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
+| [Find a phone recording in the portal](guides/portal/find-a-phone-recording-in-the-portal.md) | wear | portal | 2026-12-21 portal@3949ddf |
 | [Install an app from the App store](guides/portal/install-an-app-from-the-app-store.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
 | [Invite people to your organization](guides/portal/invite-people.md) | run | portal | 2026-12-14 portal@4161fd39 |
 | [Join or leave a study](guides/portal/join-or-leave-a-study.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
 | [Make a recording](guides/portal/make-a-recording.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
-| [Record on your phone and find it in the portal](guides/portal/record-on-your-phone-and-find-it-in-the-portal.md) | wear | portal | 2026-12-21 portal@3949ddf |
 | [Reset your password](guides/portal/reset-your-password.md) | wear, run | portal | 2026-12-14 portal@c54c050e |
 | [Set up your first device in the portal](guides/portal/set-up-a-device.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
 | [Switch between metric and imperial units](guides/portal/switch-units-and-theme.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
@@ -57,7 +57,7 @@ Every page in this knowledge base, grouped by section, with who it is for and wh
 |---|---|---|---|
 | [Control who can see your data](privacy/control-who-can-see-your-data.md) | wear | portal | 2026-12-14 portal@4161fd39 |
 | [Export or delete your data](privacy/export-or-delete-your-data.md) | wear | portal | 2026-12-14 portal@4161fd39 |
-| [See and change who has your data](privacy/see-and-change-who-has-your-data.md) | wear | portal | 2026-12-21 portal@3949ddf |
+| [Review who has your data](privacy/review-who-has-your-data.md) | wear | portal | 2026-12-21 portal@3949ddf |
 | [What apps can see](privacy/what-apps-can-see.md) | wear, ai | platform | 2026-12-14 portal@4161fd39 |
 | [What the devices measure](privacy/what-the-devices-measure.md) | wear, ai | platform | 2026-12-14 portal@4161fd39 |
 | [What your organization can see](privacy/what-your-organization-can-see.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
@@ -88,7 +88,7 @@ Every page in this knowledge base, grouped by section, with who it is for and wh
 | [Relay WebSocket reference](developers/relay-websocket.md) | build, ai | relay | 2026-12-14 cloud_app@4161fd39 @brilliantwear/sdk@0.1.0 |
 | [REST API overview](developers/rest-api.md) | build, ai | api | 2026-12-14 cloud_app@4161fd39 |
 | [Scopes and consent](developers/scopes-and-consent.md) | build, ai | api | 2026-12-14 cloud_app@4161fd39 |
-| [Send a recorded walk to the cloud and verify a webhook](developers/send-a-recorded-walk-to-the-cloud.md) | build, ai | api | 2026-12-21 cloud_app@3949ddf |
+| [Send a recorded walk to the cloud](developers/send-a-recorded-walk-to-the-cloud.md) | build, ai | api | 2026-12-21 cloud_app@3949ddf |
 | [Sign people in with Continue with BrilliantWear from a script](developers/sign-people-in-with-a-local-script.md) | build, ai | api | 2026-12-21 cloud_app@3949ddf |
 | [Stream pressure and rotation in a web page](developers/stream-pressure-and-rotation-in-a-page.md) | build, ai | sdk | 2026-12-21 brilliantwear@0.0.11 |
 | [Webhooks](developers/webhooks.md) | build, ai | webhooks | 2026-12-14 cloud_app@4161fd39 |
