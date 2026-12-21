@@ -120,7 +120,7 @@
       "run"
     ],
     "product": "app:datalab",
-    "last_verified": "2026-12-21 datalab@practice-lab",
+    "last_verified": "2026-12-21 datalab@3c31b80",
     "summary": "Running a study means consent, clean data and a file you can analyze. Data Lab is the browser app for all three. This page takes one participant from sign-up to export. The steps were recorded in a practice lab with made-up participants and simulated insoles. For setup, sign-in and browser requirements, see Get started with Data Lab.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/apps/run-a-study-in-data-lab.md"
   },
@@ -751,15 +751,26 @@
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/webhooks.md"
   },
   {
-    "path": "docs/partners/add-people-give-seats-ask-for-data.md",
-    "title": "Add people, give seats, ask for data",
+    "path": "docs/partners/add-people-and-give-seats.md",
+    "title": "Add people and give them seats",
     "audience": [
       "run"
     ],
     "product": "fleet",
     "last_verified": "2026-12-21 cloud_app@3949ddf",
-    "summary": "If you run safety or operations for a site with hundreds of workers, the first questions are who has access and what each person has chosen to share. This page shows how the fleet console answers both, with the person always in control. The console is available to organizations BrilliantWear has set up. For the full model, roles and API, see Fleet console.",
-    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/add-people-give-seats-ask-for-data.md"
+    "summary": "If you run safety or operations for a site with hundreds of workers, the first question is who has access. This page shows how to add people to the fleet console, give them seats and take access away. The console is available to organizations BrilliantWear has set up. For the full model, roles and API, see Fleet console.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/add-people-and-give-seats.md"
+  },
+  {
+    "path": "docs/partners/ask-your-people-to-share-data.md",
+    "title": "Ask your people to share data",
+    "audience": [
+      "run"
+    ],
+    "product": "fleet",
+    "last_verified": "2026-12-21 cloud_app@3949ddf",
+    "summary": "In the fleet console you can read a person's sessions only if they said yes, and only from the moment they said it. This page shows how to ask, what the worker sees and how to read the answers. For the full model, see Fleet console.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/ask-your-people-to-share-data.md"
   },
   {
     "path": "docs/partners/branded-apps.md",
@@ -838,17 +849,6 @@
     "last_verified": "2026-12-14 cloud_app@4161fd39",
     "summary": "The portal at https://portal.brilliantwear.com is where a partner or enterprise organization manages its members and invites, its device list and the phones its devices run on, and sees which areas are on. Each action below also has an API call; the portal calls the same routes. Usage data about people appears only where wearers consent, and is covered in Data grants.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/partner-portal.md"
-  },
-  {
-    "path": "docs/partners/roll-out-an-app-update.md",
-    "title": "Roll out an app update",
-    "audience": [
-      "run"
-    ],
-    "product": "fleet",
-    "last_verified": "2026-12-21 cloud_app@3949ddf",
-    "summary": "A new version of an app is ready and you have hundreds of phones in the field. You want it to reach everyone, and you want to be able to stop it if something goes wrong. Builds and channels in the fleet console is where you do that. These are app builds only. The console is available to organizations BrilliantWear has set up; for the full model, see Fleet console.",
-    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/partners/roll-out-an-app-update.md"
   },
   {
     "path": "docs/reference/guides-index.md",

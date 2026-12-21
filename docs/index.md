@@ -30,7 +30,7 @@ Every page in this knowledge base, grouped by section, with who it is for and wh
 | [Get started with Steady](guides/apps/get-started-with-steady.md) | wear | app:steady | 2026-12-14 steady@a842487 |
 | [Invite someone to your Steady circle](guides/apps/invite-someone-to-watch-your-steady-days.md) | wear | app:steady | 2026-12-14 steady@a842487 |
 | [Join a Burst crew](guides/apps/join-a-burst-crew.md) | wear | app:burst | 2026-12-14 burst@c7a1819 |
-| [Run a study in Data Lab](guides/apps/run-a-study-in-data-lab.md) | run | app:datalab | 2026-12-21 datalab@practice-lab |
+| [Run a study in Data Lab](guides/apps/run-a-study-in-data-lab.md) | run | app:datalab | 2026-12-21 datalab@3c31b80 |
 | [Set up Steady for someone you care about](guides/apps/set-up-steady-for-someone-you-care-about.md) | wear | app:steady | 2026-12-21 steady@a842487 |
 | [Understand your Steady readout](guides/apps/understand-your-steady-readout.md) | wear | app:steady | 2026-12-14 steady@a842487 |
 | [Choose an insole size](guides/devices/choose-an-insole-size.md) | wear | insoles | 2026-12-03 support-kb@faq |
@@ -99,14 +99,14 @@ Every page in this knowledge base, grouped by section, with who it is for and wh
 
 | Page | For | Product | Last verified |
 |---|---|---|---|
-| [Add people, give seats, ask for data](partners/add-people-give-seats-ask-for-data.md) | run | fleet | 2026-12-21 cloud_app@3949ddf |
+| [Add people and give them seats](partners/add-people-and-give-seats.md) | run | fleet | 2026-12-21 cloud_app@3949ddf |
+| [Ask your people to share data](partners/ask-your-people-to-share-data.md) | run | fleet | 2026-12-21 cloud_app@3949ddf |
 | [Branded apps](partners/branded-apps.md) | build, run, ai | platform | 2026-12-14 cloud_app@4161fd39 |
 | [Data grants](partners/data-grants.md) | build, run, ai | api | 2026-12-14 cloud_app@4161fd39 |
 | [Fleet console](partners/fleet-console.md) | build, run, ai | fleet | 2026-12-14 cloud_app@4161fd39 |
 | [Partner platform overview](partners/overview.md) | build, run, ai | platform | 2026-12-14 cloud_app@4161fd39 |
 | [Partner API quickstart](partners/partner-api-quickstart.md) | build, run, ai | api | 2026-12-14 cloud_app@4161fd39 |
 | [Partner portal](partners/partner-portal.md) | build, run, ai | portal | 2026-12-14 cloud_app@4161fd39 |
-| [Roll out an app update](partners/roll-out-an-app-update.md) | run | fleet | 2026-12-21 cloud_app@3949ddf |
 
 ## Reference
 

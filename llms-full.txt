@@ -614,7 +614,7 @@ Ghost mode hides you from public boards. Burst says: "Ghost mode is on. Your cre
 ---
 
 Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/apps/run-a-study-in-data-lab.md
-Audience: run | Product: app:datalab | Last verified: 2026-12-21 datalab@practice-lab
+Audience: run | Product: app:datalab | Last verified: 2026-12-21 datalab@3c31b80
 
 # Run a study in Data Lab
 
@@ -632,7 +632,7 @@ Running a study means consent, clean data and a file you can analyze. Data Lab i
 2. Open **Participants** and select **Add participant**. Choose the cohort, then fill in the measurements your protocol needs. Never type a name, initials, birthday, email or phone number. The server gives the participant a code, such as S-001, and that code is all anyone sees.
 3. On the same form, fill in **Consent**: the version of the consent form and the date it was signed. Video is a separate box. Tick it only for people who opted in.
 4. Open **Protocols**. Search by name, device or group. Each protocol says what it captures and which devices it needs. Pick one, select **Run…**, choose your participant and select **Open runner**.
-5. The runner has five steps. Start with the setup checklist: equipment, the room and the participant. Consent on file is one of the items. Then open **Devices** and select **Apply sensor settings**. A protocol cannot start until every required device is streaming at the rate it needs.
+5. The runner has five steps. Start with the setup checklist: equipment, the room and the participant. Consent on file is one of the items. Then open **Devices** and select **Apply sensor settings & check**. A protocol cannot start until every required device is streaming at the rate it needs.
 6. With real insoles, the browser asks which Bluetooth devices to use, and they appear here with the same check. With simulated devices you can learn the screens first.
 7. Fill in the session labels. **Footwear** is required. Select **Begin session**. Each trial has its own **Start** button. Select it, wait for the countdown and have the participant walk. Save the trial if it went well, or redo it. If you mark a trial invalid, you say why. Every choice stays on the record.
 8. When every trial is saved, select **Finish** to upload the session. Data Lab runs its quality check and marks the session pass, warn or fail. Open the session under **Sessions** to see why. You can add labels after video review, and the check runs again.
@@ -647,7 +647,7 @@ One participant has a code, a recorded consent, a saved session with a quality r
 
 - **Begin session stays disabled.** Something required is missing: a device that is not streaming at its rate, a required label such as **Footwear**, or consent. Read the message under the button.
 - **The recruitment list is empty.** Recruitment targets are set by the server, not in the app. If **Home** says there are no targets, ask the person who set up your organization.
-- **Only one file per session.** A whole-study export is not available yet. Download each session as you finish it.
+- **You need the whole study in one file.** Data Lab exports one session at a time. Download each session as you finish it.
 - **Insoles do not appear.** See [My app does not connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md).
 
 ## Related
@@ -1026,8 +1026,8 @@ If you run a clinic or a studio, this is how a new client joins your organizatio
 
 1. On your **Today** page, find **Your organizations** and open your clinic.
 2. Open **Members**. Type your client's email, leave the role on **Member** and select **Invite**. The client does not need an account yet, and joining is their choice. Invite your therapists the same way, with the **Admin** role.
-3. Check the member table. **Invited** means the invitation is waiting. **Joined** means the person is in.
-4. Ask your client to record in the BrilliantWear app as they always do. Before they start, they choose **File to** and pick your clinic's name. If they leave it on **Only me**, you see nothing. Sharing is their decision, one recording at a time.
+3. Wait for the client to accept. A pending invitation does not appear in the member table until the person accepts. Once they do, they are listed as a member.
+4. Ask your client to record, then open the recording in the portal. Under **Filed to** on the recording's page, or under **File to** when they record in the portal, they choose your clinic's name. If they leave it on **Only me**, you see nothing. Sharing is their decision, one recording at a time.
 5. When a client has filed a recording, open **Recordings** and choose the tab for your clinic. Every recording filed to the clinic is listed, with the email of the person who recorded it.
 6. Open one. The page shows who recorded it and that it is filed to your clinic. Replay it and read the numbers. You can download it from the **Export** card. You cannot rename or change it. Only the person who recorded it can.
 
@@ -1037,7 +1037,7 @@ Your client has joined, and the recordings they file to your clinic appear in yo
 
 ## If it does not work
 
-- **The invitation stays on Invited.** The client has not accepted yet. See [Invitation problems](../../troubleshooting/invitation-problems.md).
+- **The client is not in the member table.** They have not accepted the invitation yet. See [Invitation problems](../../troubleshooting/invitation-problems.md).
 - **Your clinic's tab is empty.** No client has filed a recording to the clinic yet. A recording left on **Only me** never shows here.
 - **A therapist cannot open a client's recording.** Only owners and admins can. Check their role under **Members**.
 
@@ -4945,48 +4945,85 @@ There is no call to change a secret. To rotate it, register a second webhook, ma
 
 ---
 
-Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/partners/add-people-give-seats-ask-for-data.md
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/partners/add-people-and-give-seats.md
 Audience: run | Product: fleet | Last verified: 2026-12-21 cloud_app@3949ddf
 
-# Add people, give seats, ask for data
+# Add people and give them seats
 
-If you run safety or operations for a site with hundreds of workers, the first questions are who has access and what each person has chosen to share. This page shows how the fleet console answers both, with the person always in control. The console is available to organizations BrilliantWear has set up. For the full model, roles and API, see [Fleet console](fleet-console.md).
+If you run safety or operations for a site with hundreds of workers, the first question is who has access. This page shows how to add people to the fleet console, give them seats and take access away. The console is available to organizations BrilliantWear has set up. For the full model, roles and API, see [Fleet console](fleet-console.md).
 
 ## Before you start
 
-- You are an owner or admin of a fleet, and two-step sign-in is on for your account.
-- Asking for data needs a fresh sign-in, so have your password and authenticator ready.
+- You are an owner, fleet admin or group admin of a fleet, and two-step sign-in is on for your account.
 - For a whole shift, a CSV file with two columns, `email` and `name`.
 
 ## Steps
 
-1. Open the left menu. These steps use **People and seats**, **Wearer data** and **Audit and export**. On your first day, **Getting started** walks you through six steps, from your organization to seeing it work.
-2. Open **People and seats** and select **Invite a person**. Type an email and a name and choose the group, which the console calls a unit, such as a dock or a shift. **Send the invitation now** is unticked on purpose. You can set up a whole team first, and nobody hears about it until you decide. Select **Add person**.
+1. Open the left menu. These steps use **People and seats** and **Audit and export**. On your first day, **Getting started** walks you through six steps, from your organization to seeing it work.
+2. Open **People and seats** and select **Invite a person**. Type an email and a name and choose the group, which the console calls a unit, such as a dock or a shift. **Send the invitation now** is unticked on purpose, so you can set up a whole team before anyone hears about it. Select **Add person**.
 3. For a whole shift, select **Import CSV**. Use the two columns `email` and `name`, with up to 5,000 rows. Choose the group once. Every row gets its own result, so a typo in one line does not stop the others.
 4. Select **Assign seats**. A seat is permission to use one app. Choose **Assign to a group**, pick the group, and everyone in it gets a seat, including people who join the group later. The dialog shows how many seats are free. Anyone past that is listed as not seated.
-5. When someone leaves, open their record and select **Offboard**. Their seats end and any code they have not used is voided. To end one seat only, revoke it from the **Seats** tab. The record of who did what stays in the audit trail.
-6. Open **Wearer data**. The rule is on the page: only what each person agreed to share, and only from the moment they agreed. The top numbers show how many said yes, how many said no and how many have not answered. For a group below the console's minimum group size, the no and not-answered counts are hidden so nobody can be singled out. Nothing is read until a person answers.
-7. Select **Ask for data**. Choose who to ask, a group or the whole organization. Say what the request is for, in plain words, between 10 and 500 characters. Everyone you ask reads this exact text. Choose **Sessions**, which covers when, how long and which app. Raw data is a separate choice.
-8. Before you select **Ask**, agree the purpose with your legal and worker-representative contacts, and ask only for what you can explain in one sentence. Then select **Ask** and sign in again.
-9. On each worker's phone, the request arrives with your exact words. They choose yes or no, and nobody can answer for them. A yes starts from that moment, and the worker can stop sharing whenever they like.
-10. Back in the console, each request shows its answers: yes, no and waiting. Open a person who said yes to see their sessions since the yes, and nothing before it. Close the request and reading stops for everyone at once. The answers stay on record and nobody is asked again.
-11. Open **Audit and export** to see the tamper-evident record of console actions, with who did them and when. It is a list, not a guess.
+5. When someone leaves, open their record and select **Offboard**. Their seats end and any code they have not used is voided. To end one seat only, revoke it from the **Seats** tab.
+6. Open **Audit and export** to see the tamper-evident record of console actions, with who did them and when.
 
 ## Result
 
-Your people are in groups with the seats they need, and you can read sessions only from people who said yes, only from the moment they said it. Each sensitive action is on the audit record.
+Your people are in groups with the seats they need, and each change is on the audit record.
 
 ## If it does not work
 
 - **Add person will not submit.** The form needs a group. A small site with no groups yet needs to create one first.
 - **Some people are listed as not seated.** The seat pool is full. Free a seat or ask your BrilliantWear contact for more.
-- **The console asks you to sign in again.** Asking for data, offboarding and similar actions need a fresh sign-in that lasts 5 minutes.
-- **A person does not appear to answer.** Nothing is read until they answer. Their phone must be enrolled in your fleet.
+- **The console asks you to sign in again.** Offboarding and similar actions need a fresh sign-in that lasts 5 minutes.
 
 ## Related
 
 - [Fleet console](fleet-console.md)
-- [Roll out an app update](roll-out-an-app-update.md)
+- [Ask your people to share data](ask-your-people-to-share-data.md)
+- [What your organization can see](../privacy/what-your-organization-can-see.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/partners/ask-your-people-to-share-data.md
+Audience: run | Product: fleet | Last verified: 2026-12-21 cloud_app@3949ddf
+
+# Ask your people to share data
+
+In the fleet console you can read a person's sessions only if they said yes, and only from the moment they said it. This page shows how to ask, what the worker sees and how to read the answers. For the full model, see [Fleet console](fleet-console.md).
+
+## Before you start
+
+- You are an owner of the fleet. Fleet admins and group admins cannot ask for wearer data.
+- Asking needs a fresh sign-in, so have your password and authenticator ready.
+- The people you ask are already in the console. See [Add people and give them seats](add-people-and-give-seats.md).
+
+## Steps
+
+1. Open **Wearer data**. The rule is on the page: only what each person agreed to share, and only from the moment they agreed. The top numbers show how many said yes, how many said no and how many have not answered. For a group below the console's minimum group size, the no and not-answered counts are hidden so nobody can be singled out. Nothing is read until a person answers.
+2. Select **Ask for data**. Choose who to ask, a group or the whole organization.
+3. Say what the request is for, in plain words, between 10 and 500 characters. Everyone you ask reads this exact text.
+4. Choose **Sessions**, which covers when, how long, which app and which of your devices were used. Raw data is a separate choice.
+5. Before you select **Ask**, agree the purpose with your legal and worker-representative contacts, and ask only for what you can explain in one sentence.
+6. Select **Ask** and sign in again.
+7. On each worker's phone, the request arrives with your exact words. They choose yes or no, and nobody can answer for them. A yes starts from that moment, and the worker can stop sharing whenever they like.
+8. Back in the console, each request shows its answers: yes, no and waiting. Open a person who said yes to see their sessions since the yes, and nothing before it.
+9. To stop, close the request. Reading stops for everyone at once. The answers stay on record and nobody is asked again.
+10. Open **Audit and export** to see the tamper-evident record of console actions, with who did them and when.
+
+## Result
+
+You can read sessions only from people who said yes, only from the moment they said it, and every request is on the audit record.
+
+## If it does not work
+
+- **You see "Your role does not include this".** Only a fleet owner can ask for wearer data.
+- **A person has not answered.** Nothing is read until they answer.
+- **The console asks you to sign in again.** Asking needs a fresh sign-in that lasts 5 minutes.
+
+## Related
+
+- [Fleet console](fleet-console.md)
+- [Add people and give them seats](add-people-and-give-seats.md)
 - [What your organization can see](../privacy/what-your-organization-can-see.md)
 
 ---
@@ -5757,48 +5794,6 @@ Core errors read `{ "error": "<CODE>", "message": "<text>" }`.
 - [Data grants](data-grants.md)
 - [Partner API quickstart](partner-api-quickstart.md)
 - [Authentication](../developers/authentication.md)
-
----
-
-Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/partners/roll-out-an-app-update.md
-Audience: run | Product: fleet | Last verified: 2026-12-21 cloud_app@3949ddf
-
-# Roll out an app update
-
-A new version of an app is ready and you have hundreds of phones in the field. You want it to reach everyone, and you want to be able to stop it if something goes wrong. **Builds and channels** in the fleet console is where you do that. These are app builds only. The console is available to organizations BrilliantWear has set up; for the full model, see [Fleet console](fleet-console.md).
-
-## Before you start
-
-- You are an owner or admin of a fleet.
-- Advancing, pausing and rolling back need a fresh sign-in with your password and authenticator code. The sign-in lasts 5 minutes.
-- For the stability check to stop a wave by itself, operational telemetry must be on for your fleet. If it is off, the console says auto-advance is unavailable, and you decide each step yourself.
-
-## Steps
-
-1. Open **Builds and channels** from the left menu and choose the app at the top. The headline shows how far this version has reached, as a percentage of its seats. Each group runs the build it is set to, and a new build applies the next time the app starts.
-2. Read the chart. Each line is one release travelling through your groups, one wave at a time. A small first wave goes to a pilot group, then a bigger one, then everyone. You can see which waves are done and which are next.
-3. Look at the **Health gate**. It watches how many sessions end cleanly on the new build. If that number falls below the line, the wave stops by itself before the next group gets the update.
-4. When you are happy, select **Advance**. The box explains that this opens the next wave and phones pick it up the next time they check in. Confirm and sign in again. The change is written to the audit trail with your name on it.
-5. If something looks wrong, select **Pause**. No new phones move, and the ones already updated stay as they are. **Roll back** goes further: it moves the channel back to the previous build, so the next start uses the old version. Rolling back below a security floor needs a named reason. Both actions are audited.
-6. Use channels to choose which build each group follows. **Stable** is the default. **Beta** suits a pilot group. **Pinned** holds a group on one exact version until you move it. Select a group's tag to change its channel, and for **Pinned** type the version. Groups below it follow, unless they have their own.
-7. Watch it arrive. **Running** is phones already on the new version. **On** is phones set to it that will move at their next start. **Unknown** is phones that have not checked in for 7 days. Those are the ones to chase.
-8. Open **Audit and export** to see every advance, pause and rollback, with who did it and when.
-
-## Result
-
-The new build is moving through your groups wave by wave, you know which phones are on it, and you can pause or undo it. Each step is on the audit record.
-
-## If it does not work
-
-- **The health gate says it is off.** Operational telemetry is off for your fleet. An owner can turn it on after seeing which events would flow. Until then, check each wave yourself.
-- **Apps that are running an incident do not change build.** The new build applies at the next start, never mid-session.
-- **Many phones show Unknown.** They have not checked in for 7 days. Find them under **People and seats** and ask the people to open the app.
-- **Roll back asks for a reason.** The previous build is below a security floor. Give a named reason.
-
-## Related
-
-- [Fleet console](fleet-console.md)
-- [Add people, give seats, ask for data](add-people-give-seats-ask-for-data.md)
 
 ---
 
