@@ -28,7 +28,7 @@ The portal steps below name the screens as the portal shows them. The API calls 
 ## Steps
 
 1. Sign in at `https://portal.brilliantwear.com`.
-2. If the portal's sidebar shows no Developer group (a signed-in developer lands on "No access" at `/develop`), that is the **Developer mode** switch in Settings, which is off by default. You do not need it for this page: **Organizations** is always there. Open **Organizations** and pick an organization where you are OWNER or ADMIN, or create one. You become the OWNER of an organization you create.
+2. The **Developer** page is not where keys come from. With **Developer mode** off (the default in Settings), the sidebar's Developers group shows only "API docs" and `/develop` answers "No access"; turning the mode on does not add keys to that page either. Open **Organizations** and pick an organization where you are OWNER or ADMIN, or create one. You become the OWNER of an organization you create.
 
    <!-- doctest: http target=stack as=dev expect=201 capture="org-id=$.id" -->
    ```http

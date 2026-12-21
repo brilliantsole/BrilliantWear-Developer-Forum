@@ -66,7 +66,7 @@ BrilliantWear publishes two JavaScript packages. Install `brilliantwear` to talk
 
 - **`npm install brilliantsole` installs something old.** `brilliantsole` is the earlier name of `brilliantwear`; its last version is 0.0.79. Install `brilliantwear`.
 - **`WebSocket is not defined` in Node.** Add the two lines in step 4.
-- **`window is not defined` when you `import "brilliantwear"` in Node.** The package's default entry is the browser build. In Node, import the Node build with `import * as BW from "brilliantwear/node"` (a CommonJS script can `require("brilliantwear/node")`).
+- **`window is not defined` when you `import "brilliantwear"` in Node.** The package's default entry is the browser build. In Node, import the Node build with `import * as BW from "brilliantwear/node"`.
 - **`npm install brilliantwear` is large and prints install-script warnings.** The package brings in Node-only pieces (serial, USB, image and media tools), about 270 packages and close to 400 MB on a dry run, and `usb`, `@serialport/bindings-cpp` and `core-js` print warnings. A page in a browser needs none of them. For a first try, use step 3, which loads the browser build from a URL with no install.
 - **The page shows `Cannot use import statement outside a module`.** Use `<script type="module">`.
 - **`@brilliantwear/sdk` has no README on npm.** This page and [Connect through the relay](connect-through-the-relay.md) are its documentation.
