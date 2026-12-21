@@ -2,7 +2,7 @@
 title: Documentation index
 audience: [wear, run, build, ai]
 product: platform
-last_verified: "2026-12-14 brilliantwear-kb@generated"
+last_verified: "2026-12-21 brilliantwear-kb@generated"
 related:
   - docs/style-guide.md
 ---
@@ -19,6 +19,7 @@ Every page in this knowledge base, grouped by section, with who it is for and wh
 | [Start if you wear BrilliantWear](start/start-as-a-wearer.md) | wear | platform | 2026-12-14 portal@4161fd39 |
 | [Start if you run BrilliantWear for other people](start/start-as-an-operator.md) | run | portal | 2026-12-14 portal@4161fd39 |
 | [What you need to use BrilliantWear](start/what-you-need.md) | wear, run, build, ai | platform | 2026-12-14 portal@4161fd39 |
+| [Your first ten minutes](start/your-first-ten-minutes.md) | wear | portal | 2026-12-21 portal@3949ddf |
 
 ## Guides
 
@@ -29,6 +30,7 @@ Every page in this knowledge base, grouped by section, with who it is for and wh
 | [Get started with Steady](guides/apps/get-started-with-steady.md) | wear | app:steady | 2026-12-14 steady@a842487 |
 | [Invite someone to your Steady circle](guides/apps/invite-someone-to-watch-your-steady-days.md) | wear | app:steady | 2026-12-14 steady@a842487 |
 | [Join a Burst crew](guides/apps/join-a-burst-crew.md) | wear | app:burst | 2026-12-14 burst@c7a1819 |
+| [Set up Steady for someone you care about](guides/apps/set-up-steady-for-someone-you-care-about.md) | wear | app:steady | 2026-12-21 steady@a842487 |
 | [Understand your Steady readout](guides/apps/understand-your-steady-readout.md) | wear | app:steady | 2026-12-14 steady@a842487 |
 | [Choose an insole size](guides/devices/choose-an-insole-size.md) | wear | insoles | 2026-12-03 support-kb@faq |
 | [Insoles and Sense at a glance](guides/devices/insole-and-sense-at-a-glance.md) | wear, ai | insoles | 2026-12-14 sdk@3e2b160d |
@@ -42,6 +44,7 @@ Every page in this knowledge base, grouped by section, with who it is for and wh
 | [Invite people to your organization](guides/portal/invite-people.md) | run | portal | 2026-12-14 portal@4161fd39 |
 | [Join or leave a study](guides/portal/join-or-leave-a-study.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
 | [Make a recording](guides/portal/make-a-recording.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
+| [Record on your phone and find it in the portal](guides/portal/record-on-your-phone-and-find-it-in-the-portal.md) | wear | portal | 2026-12-21 portal@3949ddf |
 | [Reset your password](guides/portal/reset-your-password.md) | wear, run | portal | 2026-12-14 portal@c54c050e |
 | [Set up your first device in the portal](guides/portal/set-up-a-device.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
 | [Switch between metric and imperial units](guides/portal/switch-units-and-theme.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
@@ -54,6 +57,7 @@ Every page in this knowledge base, grouped by section, with who it is for and wh
 |---|---|---|---|
 | [Control who can see your data](privacy/control-who-can-see-your-data.md) | wear | portal | 2026-12-14 portal@4161fd39 |
 | [Export or delete your data](privacy/export-or-delete-your-data.md) | wear | portal | 2026-12-14 portal@4161fd39 |
+| [See and change who has your data](privacy/see-and-change-who-has-your-data.md) | wear | portal | 2026-12-21 portal@3949ddf |
 | [What apps can see](privacy/what-apps-can-see.md) | wear, ai | platform | 2026-12-14 portal@4161fd39 |
 | [What the devices measure](privacy/what-the-devices-measure.md) | wear, ai | platform | 2026-12-14 portal@4161fd39 |
 | [What your organization can see](privacy/what-your-organization-can-see.md) | wear, run | portal | 2026-12-14 portal@4161fd39 |
@@ -70,17 +74,23 @@ Every page in this knowledge base, grouped by section, with who it is for and wh
 | [Device SDK reference](developers/device-sdk-reference.md) | build, ai | sdk | 2026-12-14 brilliantwear@0.0.10 |
 | [Devices API](developers/devices-api.md) | build, ai | api | 2026-12-14 cloud_app@4161fd39 |
 | [API errors](developers/errors.md) | build, ai | api | 2026-12-14 cloud_app@4161fd39 |
+| [Make your first API call](developers/first-api-call.md) | build, ai | api | 2026-12-21 cloud_app@3949ddf |
+| [How apps share one pair of insoles](developers/how-apps-share-one-pair-of-insoles.md) | build, ai | hub | 2026-12-21 cloud_app@3949ddf |
 | [Ingest recordings](developers/ingest-recordings.md) | build, ai | api | 2026-12-14 cloud_app@4161fd39 |
 | [Install the SDKs](developers/install-the-sdks.md) | build, ai | sdk | 2026-12-14 brilliantwear@0.0.10 @brilliantwear/sdk@0.1.0 |
 | [Licenses](developers/licenses.md) | build, ai | sdk | 2026-12-14 brilliantwear@0.0.10 @brilliantwear/sdk@0.1.0 |
 | [Developer MCP server](developers/mcp-server.md) | build, ai | api | 2026-12-14 cloud_app@4161fd39 |
 | [Build on BrilliantWear](developers/overview.md) | build, ai | platform | 2026-12-14 brilliantwear@0.0.10 @brilliantwear/sdk@0.1.0 cloud_app@4161fd39 |
+| [Publish your app to the App store](developers/publish-your-app-to-the-app-store.md) | build, ai | portal | 2026-12-21 cloud_app@3949ddf |
 | [Get first data over Web Bluetooth](developers/quickstart-web-bluetooth.md) | build, ai | sdk | 2026-12-14 brilliantwear@0.0.10 |
 | [Rate limits](developers/rate-limits.md) | build, ai | api | 2026-12-14 cloud_app@4161fd39 |
 | [Register an app and get an API key](developers/register-an-app.md) | build, ai | portal | 2026-12-14 cloud_app@4161fd39 |
 | [Relay WebSocket reference](developers/relay-websocket.md) | build, ai | relay | 2026-12-14 cloud_app@4161fd39 @brilliantwear/sdk@0.1.0 |
 | [REST API overview](developers/rest-api.md) | build, ai | api | 2026-12-14 cloud_app@4161fd39 |
 | [Scopes and consent](developers/scopes-and-consent.md) | build, ai | api | 2026-12-14 cloud_app@4161fd39 |
+| [Send a recorded walk to the cloud and verify a webhook](developers/send-a-recorded-walk-to-the-cloud.md) | build, ai | api | 2026-12-21 cloud_app@3949ddf |
+| [Sign people in with Continue with BrilliantWear from a script](developers/sign-people-in-with-a-local-script.md) | build, ai | api | 2026-12-21 cloud_app@3949ddf |
+| [Stream pressure and rotation in a web page](developers/stream-pressure-and-rotation-in-a-page.md) | build, ai | sdk | 2026-12-21 brilliantwear@0.0.11 |
 | [Webhooks](developers/webhooks.md) | build, ai | webhooks | 2026-12-14 cloud_app@4161fd39 |
 
 ## Partners

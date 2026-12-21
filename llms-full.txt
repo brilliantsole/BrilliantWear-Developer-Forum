@@ -1,6 +1,6 @@
 # BrilliantWear Developer Forum and Knowledge Base: full text
 
-> All pages of the knowledge base in one file, in reading order. Each page starts with its source URL, audience, product and last-verified stamp. Generated 2026-12-14 by scripts/build-index.mjs.
+> All pages of the knowledge base in one file, in reading order. Each page starts with its source URL, audience, product and last-verified stamp. Generated 2026-12-21 by scripts/build-index.mjs.
 
 ---
 
@@ -182,6 +182,48 @@ The portal is in English, Spanish and Traditional Chinese. Pick the language on 
 - [Start if you wear BrilliantWear](start-as-a-wearer.md)
 - [Start if you run BrilliantWear for other people](start-as-an-operator.md)
 - [Start if you build on BrilliantWear](start-as-a-builder.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/start/your-first-ten-minutes.md
+Audience: wear | Product: portal | Last verified: 2026-12-21 portal@3949ddf
+
+# Your first ten minutes
+
+In about ten minutes you can sign in to the portal, add your first device, watch it respond to pressure and choose metric or imperial units. This page is the short path; each step links to the full guide.
+
+## Before you start
+
+- A BrilliantWear device with some charge, for example a pair of insoles. Insoles have no off switch, so there is nothing to turn on.
+- A computer with Chrome or Edge, so the portal can reach your device over Bluetooth. If you only have a phone, skip steps 3 to 5 and use the phone steps under **Result**.
+- An email address, and a password of at least 10 characters.
+
+## Steps
+
+1. Go to `https://portal.brilliantwear.com`. Enter your email and password and select **Sign in**. New here? Select **Create one** instead. BrilliantWear emails you a link to confirm your address. See [Create an account](../guides/portal/create-an-account.md).
+2. You land on **Today**. At the top is a **Getting started** card. Each step ticks itself off when you finish it. The first step is **Connect your first device**.
+3. Select **Set up a device**. The guide first checks your browser, then asks what you are setting up. Choose **Insole**, make sure the insoles have some charge, and select **My device is ready**.
+4. Select **Scan via Bluetooth**. Chrome opens its own list of nearby devices. Choose yours and select **Pair**. Keep the device close to the computer. The guide shows what it will add to your account: the device name, its type and its side. If that is right, select **Add to my account**.
+5. Press on the pads with your thumb. Each pad lights up while you press it and keeps an outline once it has answered. When enough pads have answered, the guide tells you the device is reading pressure.
+6. Open **Settings**, find **Display**, and next to **Units** choose inches, feet and pounds, or centimeters, meters and kilograms. Your data is always stored in metric. Only what you read changes.
+
+## Result
+
+Your device is on your account and you have seen live pressure from it. The **Getting started** card shows the first step done.
+
+To use your phone instead: open the BrilliantWear app, go to **Devices**, and connect your left and right insole. Both feet connect. In the live view, stand on one foot and watch the pressure move to it.
+
+## If it does not work
+
+- **The guide says your browser cannot connect devices.** Open the portal in Chrome or Edge on a computer. You can still sign in, open your recordings and download them from any browser. See [Bluetooth is unavailable](../troubleshooting/bluetooth-unavailable.md).
+- **Your device is not in Chrome's list.** Put some weight on the insoles so they wake, and move them closer to the computer. See [Device not found](../troubleshooting/device-not-found.md).
+- **The confirmation email does not arrive.** See [Cannot sign in](../troubleshooting/cannot-sign-in.md).
+
+## Related
+
+- [Set up your first device in the portal](../guides/portal/set-up-a-device.md)
+- [Switch between metric and imperial units](../guides/portal/switch-units-and-theme.md)
+- [Make a recording](../guides/portal/make-a-recording.md)
 
 ---
 
@@ -568,6 +610,45 @@ Ghost mode hides you from public boards. Burst says: "Ghost mode is on. Your cre
 
 - [Get started with Burst](get-started-with-burst.md)
 - [Control who can see your data](../../privacy/control-who-can-see-your-data.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/apps/set-up-steady-for-someone-you-care-about.md
+Audience: wear | Product: app:steady | Last verified: 2026-12-21 steady@a842487
+
+# Set up Steady for someone you care about
+
+You can set up Steady for a parent in one sitting: sign them up on their phone, let their insoles learn their usual walk for a week, then invite yourself so you can see how they are doing. Steady is about everyday movement and balance. It is not a medical check.
+
+## Before you start
+
+- Their BrilliantWear insoles, and their phone or computer with Chrome.
+- Their first name and an email address they can open.
+- Your own phone, for the last steps.
+
+## Steps
+
+1. Sit down with them. On their phone or computer, open Chrome and go to `https://steady.brilliantwear.com`. Select **Get started**.
+2. Steady asks how it will be used. Because they are the one wearing the insoles, choose **For myself** and select **Continue**. You are asked this once, and you can add other ways later in **Settings**.
+3. Scroll past the first two buttons to the form. Type their first name and their email address and select **Email me a code**. There is no password: Steady sends a six-digit code to that email and they type it in. The **Start now** button skips the sign-up, but their data then stays on that phone and you cannot see it from yours.
+4. This is **Today**. The **Getting started** card has four steps. Their name is added by the sign-up. To connect the insoles, put them in their shoes and Steady finds them; if it does not, tap **Find insoles**. Then they wear the insoles for a week while Steady learns their usual. Steady compares them with themselves, so it needs a few days to know what normal looks like.
+5. The last step is **Invite someone to look out for you**. Select **Go** to open **Your circle**, choose **Invite family**, type your name and your email address and select **Send invite**. Steady sends you a link and a code. It works once and expires after 7 days.
+6. On your own phone, open the link, or enter the code in Steady. You do not need a password; you confirm your email. Your home screen is called **People you look out for**. Tap their card to open their page.
+
+## Result
+
+Their page shows how they are walking today, set against their own usual, with a short note when something changes. Steady can email you when something is worth a check-in.
+
+## If it does not work
+
+- **Steady does not find the insoles.** Tap **Find insoles**, and see [App won't connect to my insoles](../../troubleshooting/app-wont-connect-to-my-insoles.md).
+- **The invite does not work.** A code works once and expires after 7 days. Send a new invite.
+
+## Related
+
+- [Get started with Steady](get-started-with-steady.md)
+- [Invite someone to watch your Steady days](invite-someone-to-watch-your-steady-days.md)
+- [Understand your Steady readout](understand-your-steady-readout.md)
 
 ---
 
@@ -1236,6 +1317,45 @@ The button returns to **Start Recording** and **View Recording →** appears nex
 
 ---
 
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/portal/record-on-your-phone-and-find-it-in-the-portal.md
+Audience: wear | Product: portal | Last verified: 2026-12-21 portal@3949ddf
+
+# Record on your phone and find it in the portal
+
+You can record a walk with the BrilliantWear app, then open the recording in the portal, name it, replay your pressure and download the data. It takes about two minutes. Your insoles must already be paired; if they are not, start with [Your first ten minutes](../../start/your-first-ten-minutes.md).
+
+## Before you start
+
+- A pair of insoles connected to the BrilliantWear app, and a signed-in account.
+- The portal open on a computer at `https://portal.brilliantwear.com`, signed in to the same account.
+
+## Steps
+
+1. Put on your insoles and open the BrilliantWear app. Tap **Capture** and stay on **Record**. Under **Devices** it says **Both insoles connected**.
+2. Under **Quick capture**, tap **Start recording**. Walk on the spot for about 30 seconds, then tap **Stop recording**.
+3. Your recording uploads to your account on its own. In the app, tap **Library**, then tap the recording. If it says it has not uploaded, tap **Upload now**. **Open in portal** jumps straight to it.
+4. On the computer, open **Recordings** in the sidebar. The list shows every recording you have captured, newest first, with its length and the devices it used. Select the one you made.
+5. Give it a name you will recognize. Select the pencil next to the name, type "Morning walk" and press Enter. The top of the page also shows when the recording started and ended, how long it lasted and which devices were on.
+6. Look at the **Pressure map** near the top. It shows both feet, with a dot for your balance point (the center of pressure). Select any point on a chart and the pads show that moment. Select further along to step through your walk and watch your weight roll from heel to toe and from one foot to the other.
+7. To take the data with you, go to **Export** near the bottom. Select **Download CSV** for a spreadsheet or **Download JSON** for the full detail. The raw numbers are all there, not only a score.
+
+## Result
+
+The recording is in your list with the name you gave it, you have replayed your pressure on the **Pressure map**, and you have a CSV or JSON file of the numbers.
+
+## If it does not work
+
+- **The app says the recording has not uploaded.** Tap **Upload now**. See [Recording won't save](../../troubleshooting/recording-wont-save.md).
+- **The recording is not in the portal list.** Check that the portal and the app use the same account.
+
+## Related
+
+- [View a recording](view-a-recording.md)
+- [Download your recordings](export-recordings.md)
+- [Control who can see your data](../../privacy/control-who-can-see-your-data.md)
+
+---
+
 Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/guides/portal/reset-your-password.md
 Audience: wear, run | Product: portal | Last verified: 2026-12-14 portal@c54c050e
 
@@ -1632,6 +1752,44 @@ While you wait, **Delete my account** shows one of two notes: "Check your email 
 - [Control who can see your data](control-who-can-see-your-data.md)
 - [What the devices measure](what-the-devices-measure.md)
 - [Create an account](../guides/portal/create-an-account.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/privacy/see-and-change-who-has-your-data.md
+Audience: wear | Product: portal | Last verified: 2026-12-21 portal@3949ddf
+
+# See and change who has your data
+
+Apps on the platform get only what you allow. In the portal, **Access** shows who can see your data, lets you take access away, and lists every time someone looked. Your insoles measure movement, not video or sound.
+
+## Before you start
+
+- A signed-in portal account at `https://portal.brilliantwear.com`.
+- If your clinic or workplace has asked to see your recordings, the BrilliantWear app on your phone asks you first.
+
+## Steps
+
+1. When your clinic or workplace wants to see your recordings, your phone asks you first. The sheet says who is asking and what for. Tick the kinds of data you are happy to share and tap **Share**. Or tap **No, don't share** and nothing goes to them. **Not now** is fine too. You can change your answer later.
+2. In the portal, open **Access** (page title **Who sees your data**). At the top, one sentence gives the answer: **Only you can see your data**, or a count of who else can. Below it are three lists: **People** (for example someone in a care circle), **Apps** you connected, and **Studies** you joined.
+3. To stop an app, select **Revoke** next to it and confirm. It stops reading your data right away. What it already received stays with it, so choose carefully. People have a **Remove** button, and studies have **Withdraw**.
+4. Further down, **Who looked** shows every time someone else opened your data, day by day. If nobody did, it says so.
+5. Open **Data sharing**. This is research sharing, and it is off until you turn it on. If you choose to share, you pick which kinds of data, and you can stop at any time. What has already gone out is not recalled. It is separate from any app you have allowed, so one never means the other.
+6. To keep a copy of your data, open **Settings** and select **Download** next to **Download my data**. It gives you your profile, devices, recording list and consents. For the sensor numbers, open a recording and select **Download CSV** or **Download JSON**. To leave, select **Request deletion** next to **Delete my account**. BrilliantWear emails you a link to confirm first, nothing is deleted until you do, and the deletion happens 24 hours after you confirm.
+
+## Result
+
+You know who can see your data, you have taken away anything you did not want to allow, and you know where the download and deletion controls are.
+
+## If it does not work
+
+- **You do not see a person, app or study you expected.** The lists show only what is connected to your account today.
+- **A deletion email does not arrive.** See [Export or delete your data](export-or-delete-your-data.md).
+
+## Related
+
+- [Control who can see your data](control-who-can-see-your-data.md)
+- [What apps can see](what-apps-can-see.md)
+- [Export or delete your data](export-or-delete-your-data.md)
 
 ---
 
@@ -2799,6 +2957,98 @@ Other codes exist for specific features. Treat an unknown code by its HTTP statu
 
 ---
 
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/developers/first-api-call.md
+Audience: build, ai | Product: api | Last verified: 2026-12-21 cloud_app@3949ddf
+
+# Make your first API call
+
+You register an app, get an API key, and call the API: first without the key (`401`), then with it (`403 CONSENT_REQUIRED`, because a person has not said yes yet). That `403` is the API working as designed: a person's data is theirs, and your app reads it only after they consent.
+
+## Before you start
+
+- A BrilliantWear account and a terminal with `curl` and `jq`. On a machine without them, use the Node `fetch` version in [REST API](rest-api.md).
+- The key in this guide is a placeholder. Use your own key and keep it on your server.
+- These steps were checked against a practice server on 21 Dec 2026, not the live API. Check the `403` with your own key before you rely on it.
+
+## Steps
+
+1. Sign in at the portal and open **Settings**. Turn on **Developer mode**. This adds the **Developer** page, where you later publish apps to the store. API keys do not come from that page.
+2. Open **Organizations**, pick your organization, then open the **App registrations** tab. Select **New app registration**.
+3. Enter an app name and a redirect address, which is where people land after they sign in with BrilliantWear. The form takes one address and has no edit button after you create the registration, so check it before you create. For a local test, use `http://127.0.0.1:8765/callback`.
+4. Choose scopes. Scopes are the most your app may ever ask for, so pick the fewest you need. `RECORDINGS_READ` is already ticked; also tick `PROFILE_READ`.
+5. Select **Create**. A green banner shows your API key once. Copy it now: only a fingerprint is stored, so it cannot be shown again. The banner has a Dismiss button and no Copy button, so select the text and copy it. Keep the key in a secret store or an environment variable, never in a web page or a mobile app. The app card also shows your **client ID**, which you use to sign people in.
+6. Put the key in an environment variable:
+
+   ```bash
+   export BW_API=https://api.brilliantwear.com
+   export BW_API_KEY=<your-api-key>
+   ```
+
+7. Leave the key out. You get `401`, because the API does not know who you are:
+
+   ```bash
+   curl -s -o /dev/null -w "%{http_code}\n" "$BW_API/v1/recordings?userId=<person-id>"
+   ```
+
+8. Add the key:
+
+   ```bash
+   curl -s -H "X-API-Key: $BW_API_KEY" "$BW_API/v1/recordings?userId=<person-id>" | jq .
+   ```
+
+## Result
+
+Step 7 prints `401`. Step 8 prints an error body with `CONSENT_REQUIRED` and status `403`. The API now knows who your app is, and your app sees a person's recordings only after that person consents. See [Scopes and consent](scopes-and-consent.md) and [Continue with BrilliantWear](continue-with-brilliantwear.md).
+
+An API key acts for your app, not for a person. It cannot list devices, because devices belong to people, and it cannot create or ingest recordings.
+
+## If it does not work
+
+- **You land on "No access" at the Developer page.** Developer mode is off. Turn it on in **Settings**. You do not need it for keys.
+- **You cannot find where to create a key.** It is **Organizations**, then **App registrations**, then **New app registration**. **New app** on the **Developer** page makes an app-store listing, not a key.
+- **You lost the key.** Rotate it. See [Register an app](register-an-app.md#manage-the-app).
+
+## Related
+
+- [Register an app and get an API key](register-an-app.md)
+- [Authentication](authentication.md)
+- [Scopes and consent](scopes-and-consent.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/developers/how-apps-share-one-pair-of-insoles.md
+Audience: build, ai | Product: hub | Last verified: 2026-12-21 cloud_app@3949ddf
+
+# How apps share one pair of insoles
+
+Several apps can use one pair of insoles at the same time, because your app never talks to an insole directly. It asks the hub, and the hub hands it only what the person allowed. The hub is the BrilliantWear app on the person's phone.
+
+## How it works
+
+An insole belongs to the person wearing it. The hub holds the Bluetooth connection once and shares it with each app the person allows. Every app they open becomes a layer on top of that one connection.
+
+The first time an app opens, the hub asks "Allow this app to use your devices?". It lists each permission in plain words, with a label for how sensitive it is. The person chooses **Allow** or **Don't allow**. At any time they can switch one permission off, pause the app's device access, or remove everything.
+
+## What it means for you
+
+Two rules for your app:
+
+1. Ask for the fewest permissions you can.
+2. Handle a no. Keep working with what you have and say what is missing. Never assume a sensor is there.
+
+## Limits
+
+- The hub decides what your app receives. You cannot ask a device for more than the person allowed.
+- This page covers the phone hub. A browser page that connects to a device itself, as in [Stream pressure and rotation in a web page](stream-pressure-and-rotation-in-a-page.md), is a separate path.
+
+## Related
+
+- [Publish your app to the App store](publish-your-app-to-the-app-store.md)
+- [Scopes and consent](scopes-and-consent.md)
+- [What apps can see](../privacy/what-apps-can-see.md)
+
+---
+
 Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/developers/ingest-recordings.md
 Audience: build, ai | Product: api | Last verified: 2026-12-14 cloud_app@4161fd39
 
@@ -3326,6 +3576,47 @@ On 14 Dec 2026 the two mock paths were walked from a fresh clone with the publis
 - [Install the SDKs](install-the-sdks.md)
 - [Licenses](licenses.md)
 - [Documentation style guide](../style-guide.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/developers/publish-your-app-to-the-app-store.md
+Audience: build, ai | Product: portal | Last verified: 2026-12-21 cloud_app@3949ddf
+
+# Publish your app to the App store
+
+You publish an app in the portal by creating a listing, testing it with your own phone, submitting it for review and pressing **Publish to App Store** once it is approved. A listing is not an API registration: it has no API key. For a key, see [Register an app](register-an-app.md).
+
+## Before you start
+
+- A portal account with **Developer mode** turned on in **Settings**. This adds **Developer** to the menu.
+- The address where your app runs.
+- For **Test**: a phone with the BrilliantWear app, which is the hub. See [How apps share one pair of insoles](how-apps-share-one-pair-of-insoles.md).
+
+## Steps
+
+1. Open **Developer** and select **New app**.
+2. Step 1: enter a name, a one-line tagline and the address where your app runs. Choose **Web app**.
+3. Step 2: choose the devices it needs, for example **Left Insole** and **Right Insole**. Pick only devices you can use today.
+4. Step 3, triggers, is optional. Select **Create App**.
+5. The app starts as a **Draft**. Select **Test** to load it with your own phone as the hub. Test needs a phone running the hub: create a session in the portal and enter the code in the app.
+6. Select **Submit for review**. The badge changes to **In review**.
+7. When it is approved, select **Publish to App Store**.
+
+## Result
+
+Your app shows in the **App store** for the people your listing allows. Its badge goes from **Draft** to **In review** to published.
+
+## If it does not work
+
+- **Test does nothing.** It needs a phone with the hub and a session code. See step 5.
+- **The review is slow.** The portal shows **In review** with no estimate and no notice of a decision. Check the badge.
+- **You wanted an API key.** **New app** here creates an app-store listing and no key. Use **Organizations**, then **App registrations**.
+
+## Related
+
+- [How apps share one pair of insoles](how-apps-share-one-pair-of-insoles.md)
+- [Register an app and get an API key](register-an-app.md)
+- [Build on BrilliantWear](overview.md)
 
 ---
 
@@ -4045,6 +4336,350 @@ If your app has a webhook for `CONSENT_GRANTED` or `CONSENT_REVOKED`, it learns 
 - [Authentication](authentication.md)
 - [Webhooks](webhooks.md)
 - [Errors](errors.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/developers/send-a-recorded-walk-to-the-cloud.md
+Audience: build, ai | Product: api | Last verified: 2026-12-21 cloud_app@3949ddf
+
+# Send a recorded walk to the cloud and verify a webhook
+
+A Node script can create a recording, upload sensor frames in batches, close the recording and read rows back. A second script checks the signature on a webhook before you trust it. Both use a person's access token, not an API key.
+
+## Before you start
+
+- Node 20 or later.
+- A person's access token. An API key cannot create or ingest recordings, because a recording belongs to a person. [Continue with BrilliantWear](continue-with-brilliantwear.md) shows how to get one.
+- A file `frames.json`: a JSON array of frames in the ingest format. Each frame has a `time`, a `deviceId`, a `sensorType` and the numbers. Two small frames look like this. The full format is in [Ingest recordings](ingest-recordings.md).
+
+```json
+[
+  {
+    "time": "2026-12-21T09:30:00.000Z",
+    "deviceId": "BS-A1B2C3D4",
+    "sensorType": "linearAcceleration",
+    "x": 0.009,
+    "y": 0.0105,
+    "z": -0.0081
+  },
+  {
+    "time": "2026-12-21T09:30:00.020Z",
+    "deviceId": "BS-A1B2C3D4",
+    "sensorType": "linearAcceleration",
+    "x": 0.011,
+    "y": 0.0098,
+    "z": -0.0077
+  }
+]
+```
+
+- Units are yours to declare. The API never converts them, and the SDK's `linearAcceleration` is in g, not m/s². Say so in `sensorConfig.units`, as the script below does. See the units note in [Ingest recordings](ingest-recordings.md#frame-formats).
+- These steps were checked against a practice server on 21 Dec 2026, not the live API.
+
+## Steps
+
+1. Save this as `upload.mjs`.
+
+   ```js
+   import { randomUUID } from "node:crypto";
+   import { readFileSync } from "node:fs";
+
+   const base = process.env.BW_API;
+   const token = process.env.BW_TOKEN;
+   const frames = JSON.parse(readFileSync("frames.json", "utf8"));
+
+   async function call(method, path, body) {
+     const res = await fetch(base + path, {
+       method,
+       headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+       body: body && JSON.stringify(body),
+     });
+     const json = await res.json();
+     if (!res.ok) throw new Error(`${method} ${path}: ${res.status} ${JSON.stringify(json)}`);
+     return json;
+   }
+
+   const { id } = await call("POST", "/v1/recordings", {
+     title: "Morning walk",
+     startedAt: frames[0].time,
+     sensorConfig: {
+       sensorTypes: ["linearAcceleration"],
+       sampleRates: { linearAcceleration: 50 },
+       units: { linearAcceleration: "g" },
+     },
+     devices: [{ deviceId: "BS-A1B2C3D4", deviceType: "insole", deviceSide: "left" }],
+   });
+   console.log("created recording", id);
+
+   for (let i = 0; i < frames.length; i += 500) {
+     const batch = frames.slice(i, i + 500);
+     const r = await call("POST", `/v1/recordings/${id}/ingest`, {
+       idempotencyKey: randomUUID(),
+       frames: batch,
+     });
+     console.log(`batch ${i / 500 + 1}: ${r.status}`, JSON.stringify(r.counts));
+   }
+
+   await call("PATCH", `/v1/recordings/${id}`, { endedAt: frames.at(-1).time });
+   ```
+
+2. Run it:
+
+   ```bash
+   export BW_API=https://api.brilliantwear.com
+   export BW_TOKEN=<access-token>
+   node upload.mjs
+   ```
+
+3. Read the notes on what the script does. Every batch carries an `idempotencyKey`. If a connection drops and you resend the same batch with the same key, the API answers `already_processed` and stores nothing twice. Read `counts` in each answer: a frame that is invalid or of an unknown type is dropped without an error.
+
+4. To get notified when a recording is created or changed, register an `https` address on your server as a webhook. See [Webhooks](webhooks.md). BrilliantWear sends a signed message there. Check the signature against the raw body before you trust it. Save this as `webhook.mjs`:
+
+   ```js
+   import { createHmac, timingSafeEqual } from "node:crypto";
+
+   export function verify(rawBody, header, secret) {
+     const expected = "sha256=" + createHmac("sha256", secret).update(rawBody).digest("hex");
+     const a = Buffer.from(String(header));
+     const b = Buffer.from(expected);
+     return a.length === b.length && timingSafeEqual(a, b);
+   }
+
+   const secret = "<webhook-secret>";
+   const body = JSON.stringify({ id: "d-1", event: "RECORDING_UPDATED", payload: { recordingId: "r-1" } });
+   const header = "sha256=" + createHmac("sha256", secret).update(body).digest("hex");
+
+   console.log("valid signature:", verify(body, header, secret));
+   console.log("body changed:", verify(body + " ", header, secret));
+   console.log("wrong secret:", verify(body, header, "other-secret"));
+   console.log("missing header:", verify(body, undefined, secret));
+   ```
+
+5. Run `node webhook.mjs`.
+
+## Result
+
+`upload.mjs` prints `created recording <recording-id>` and one line per batch with `counts`. The recording is now in the person's list in the portal. `webhook.mjs` prints `true` for the valid signature and `false` for the changed body, the wrong secret and the missing header.
+
+## If it does not work
+
+- **`401` or `403` on create.** You used an API key, or the token lacks `RECORDINGS_WRITE`. Use a person's access token. See [Scopes and consent](scopes-and-consent.md).
+- **Acceleration values look ten times too small.** You declared no unit, or the wrong one. The SDK reports g.
+- **`already_processed` and nothing written.** That key was used before. Use a new `idempotencyKey` for a new batch.
+
+## Related
+
+- [Ingest recordings](ingest-recordings.md)
+- [Webhooks](webhooks.md)
+- [Data formats and units](data-formats.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/developers/sign-people-in-with-a-local-script.md
+Audience: build, ai | Product: api | Last verified: 2026-12-21 cloud_app@3949ddf
+
+# Sign people in with Continue with BrilliantWear from a script
+
+A short Node script can run the whole "Continue with BrilliantWear" sign-in: it sends the person to BrilliantWear, catches the redirect, swaps the one-time code for a token and reads who signed in. This is the standard OAuth 2.0 authorization code flow with PKCE (Proof Key for Code Exchange). [Continue with BrilliantWear](continue-with-brilliantwear.md) is the full reference.
+
+## Before you start
+
+- Node 20 or later.
+- An app registration from [Register an app](register-an-app.md), with the redirect address `http://127.0.0.1:8765/callback` registered exactly, character for character, port included. Check it before you create the registration: the portal has no edit button for it today.
+- Your client ID.
+- These steps were checked against a practice server on 21 Dec 2026, not the live API.
+
+## How it works
+
+1. Your app sends the person to BrilliantWear.
+2. They approve.
+3. BrilliantWear sends them back to your address with a one-time code.
+4. Your server swaps the code for a token, using a one-time secret (the verifier) that only your app made for this sign-in.
+
+The verifier stays with your app. The challenge is its hash, and that is what you send first. `state` is a random value you check on the way back.
+
+## Steps
+
+1. Save this as `signin.mjs`.
+
+   ```js
+   import { createHash, randomBytes } from "node:crypto";
+   import { createServer } from "node:http";
+
+   const api = process.env.BW_API;
+   const clientId = process.env.BW_CLIENT_ID;
+   const redirectUri = "http://127.0.0.1:8765/callback";
+
+   const verifier = randomBytes(32).toString("base64url");
+   const challenge = createHash("sha256").update(verifier).digest("base64url");
+   const state = randomBytes(16).toString("base64url");
+
+   const url = new URL(`${api}/v1/oauth/authorize`);
+   url.search = new URLSearchParams({
+     client_id: clientId,
+     redirect_uri: redirectUri,
+     response_type: "code",
+     scope: "RECORDINGS_READ PROFILE_READ",
+     state,
+     code_challenge: challenge,
+     code_challenge_method: "S256",
+   });
+   console.log("Open this address in your browser:\n" + url);
+
+   const code = await new Promise((resolve, reject) => {
+     const server = createServer((req, res) => {
+       const q = new URL(req.url, redirectUri).searchParams;
+       res.end("You can close this tab.");
+       server.close();
+       if (q.get("state") !== state) return reject(new Error("state does not match"));
+       q.get("code") ? resolve(q.get("code")) : reject(new Error("no code: the person said no"));
+     });
+     server.listen(8765, "127.0.0.1");
+   });
+   console.log("code received, state matches");
+
+   const res = await fetch(`${api}/v1/oauth/token`, {
+     method: "POST",
+     headers: { "content-type": "application/x-www-form-urlencoded" },
+     body: new URLSearchParams({
+       grant_type: "authorization_code",
+       client_id: clientId,
+       code,
+       redirect_uri: redirectUri,
+       code_verifier: verifier,
+     }),
+   });
+   const token = await res.json();
+   console.log("scopes granted:", token.scope, "| expires in", token.expires_in, "seconds");
+
+   const me = await (
+     await fetch(`${api}/v1/oauth/userinfo`, { headers: { authorization: `Bearer ${token.access_token}` } })
+   ).json();
+   console.log("signed in as", me.email ?? me.id);
+   ```
+
+2. Run it:
+
+   ```bash
+   export BW_API=https://api.brilliantwear.com
+   export BW_CLIENT_ID=<app-id>
+   node signin.mjs
+   ```
+
+3. Open the address it prints. The person sees your app's name, your organization and exactly what you asked for, and can approve or deny. They can take access back at any time.
+
+## Result
+
+The script prints `code received, state matches`, the scopes granted with `expires in 900 seconds`, and `signed in as` the person's email or ID. The access token lasts 15 minutes. The refresh token lasts 30 days, and each use returns a new one.
+
+Approval is not consent to read data. The consent screen grants your app a token with scopes, but it does not create the person's consent record. To read this person's recordings your app still needs their consent, a separate step they take themselves. Until then a recordings read answers `403`. See [Scopes and consent](scopes-and-consent.md).
+
+## If it does not work
+
+- **`state does not match`.** The redirect came from a different sign-in than the one this script started. Run the script again.
+- **`no code: the person said no`.** The person denied. Nothing was granted.
+- **The browser shows an error page on the redirect.** The redirect address in the request is not the one in the registration, character for character. Check it with `GET /v1/app-registrations/<app-id>` and fix it with `PATCH`. See [Register an app](register-an-app.md#manage-the-app).
+
+## Related
+
+- [Continue with BrilliantWear](continue-with-brilliantwear.md)
+- [Register an app and get an API key](register-an-app.md)
+- [Scopes and consent](scopes-and-consent.md)
+
+---
+
+Source: https://github.com/brilliantsole/BrilliantWear-Developer-Forum/blob/main/docs/developers/stream-pressure-and-rotation-in-a-page.md
+Audience: build, ai | Product: sdk | Last verified: 2026-12-21 brilliantwear@0.0.11
+
+# Stream pressure and rotation in a web page
+
+A single HTML file can connect to a BrilliantWear insole over Web Bluetooth and print pressure and rotation live. The page loads the `brilliantwear` device SDK from a URL, so you need no install and no account.
+
+## Before you start
+
+- Chrome or Edge, and a BrilliantWear insole.
+- A way to serve a file from `localhost`. Web Bluetooth needs a secure context, and `localhost` counts.
+- `brilliantwear` is the device SDK. `brilliantsole` is an older name for it. Do not install that one.
+
+## Steps
+
+1. Check the current version of the package:
+
+   ```bash
+   npm view brilliantwear version
+   ```
+
+2. Save this as `index.html`. The import is pinned to a version so your page cannot change under you.
+
+   ```html
+   <button id="go">Connect a device</button>
+   <pre id="out">Press the button.</pre>
+
+   <script type="module">
+     import * as BW from
+       "https://unpkg.com/brilliantwear@0.0.11/build/brilliantwear.module.js";
+
+     const out = document.getElementById("out");
+     const latest = {};
+     const show = () => (out.textContent = JSON.stringify(latest, null, 2));
+
+     document.getElementById("go").onclick = async () => {
+       const device = await BW.Device.Connect();
+       if (!device) return;
+       latest.name = device.name;
+
+       device.addEventListener("pressure", ({ message }) => {
+         latest.pressure = Number(message.pressure.scaledSum.toFixed(4));
+         show();
+       });
+       device.addEventListener("gameRotation", ({ message }) => {
+         const { heading, pitch, roll } = message.gameRotationEuler;
+         latest.orientation = {
+           heading: Math.round(heading),
+           pitch: Math.round(pitch),
+           roll: Math.round(roll),
+         };
+         show();
+       });
+
+       await device.setSensorConfiguration({ pressure: 20, gameRotation: 20 });
+     };
+   </script>
+   ```
+
+3. Serve the folder, then open `http://localhost:8789/index.html`:
+
+   ```bash
+   python3 -m http.server 8789 --bind 127.0.0.1
+   ```
+
+   If that server starts but the page never loads, use `npx serve -l 8789` instead.
+
+4. Select **Connect a device** and choose your insole.
+
+## Result
+
+The page prints your device name, a `pressure` number and an `orientation` with `heading`, `pitch` and `roll`, updating as you press and move the insole.
+
+What the code does:
+
+- `BW.Device.Connect()` opens the browser's own device chooser, so it must run inside a click. It returns a device, or nothing if the person closes the chooser.
+- `pressure` events carry a message. `scaledSum` is how hard the foot presses, all pads added together.
+- `gameRotation` gives heading, pitch and roll in degrees.
+- `setSensorConfiguration` sets the rate: the time between readings in milliseconds, in steps of 5. `20` is 50 readings a second; `5` asks for up to 200 Hz. A device does not always deliver the rate you ask for, so measure what arrives.
+- The motion frame is +x to the right, +y up, +z toward the heel. Acceleration is in g, rotation speed in degrees per second. See [Data formats and units](data-formats.md).
+
+## If it does not work
+
+- **The chooser is empty.** Wake the device and make sure no other app is connected to it.
+- **The page says there is no Web Bluetooth.** Use Chrome or Edge, turn Bluetooth on, and open the page from `localhost` or `https`.
+- **`import "brilliantwear"` fails in Node with `window is not defined`.** Import `brilliantwear/node` instead. See [Install the SDKs](install-the-sdks.md).
+
+## Related
+
+- [Install the SDKs](install-the-sdks.md)
+- [Get first data over Web Bluetooth](quickstart-web-bluetooth.md)
+- [Device SDK reference](device-sdk-reference.md)
 
 ---
 

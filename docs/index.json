@@ -48,6 +48,17 @@
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/what-you-need.md"
   },
   {
+    "path": "docs/start/your-first-ten-minutes.md",
+    "title": "Your first ten minutes",
+    "audience": [
+      "wear"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-21 portal@3949ddf",
+    "summary": "In about ten minutes you can sign in to the portal, add your first device, watch it respond to pressure and choose metric or imperial units. This page is the short path; each step links to the full guide.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/start/your-first-ten-minutes.md"
+  },
+  {
     "path": "docs/guides/apps/get-started-with-burst.md",
     "title": "Get started with Burst",
     "audience": [
@@ -101,6 +112,17 @@
     "last_verified": "2026-12-14 burst@c7a1819",
     "summary": "Open the Crew tab in Burst, select Join with a code, type the 8-character code a crew member gave you, then select Find the crew and Join. A crew holds up to 30 members, and you can be in up to 3 crews.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/apps/join-a-burst-crew.md"
+  },
+  {
+    "path": "docs/guides/apps/set-up-steady-for-someone-you-care-about.md",
+    "title": "Set up Steady for someone you care about",
+    "audience": [
+      "wear"
+    ],
+    "product": "app:steady",
+    "last_verified": "2026-12-21 steady@a842487",
+    "summary": "You can set up Steady for a parent in one sitting: sign them up on their phone, let their insoles learn their usual walk for a week, then invite yourself so you can see how they are doing. Steady is about everyday movement and balance. It is not a medical check.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/apps/set-up-steady-for-someone-you-care-about.md"
   },
   {
     "path": "docs/guides/apps/understand-your-steady-readout.md",
@@ -255,6 +277,17 @@
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/make-a-recording.md"
   },
   {
+    "path": "docs/guides/portal/record-on-your-phone-and-find-it-in-the-portal.md",
+    "title": "Record on your phone and find it in the portal",
+    "audience": [
+      "wear"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-21 portal@3949ddf",
+    "summary": "You can record a walk with the BrilliantWear app, then open the recording in the portal, name it, replay your pressure and download the data. It takes about two minutes. Your insoles must already be paired; if they are not, start with Your first ten minutes.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/guides/portal/record-on-your-phone-and-find-it-in-the-portal.md"
+  },
+  {
     "path": "docs/guides/portal/reset-your-password.md",
     "title": "Reset your password",
     "audience": [
@@ -335,6 +368,17 @@
     "last_verified": "2026-12-14 portal@4161fd39",
     "summary": "In the portal, open Settings and find the card Privacy & data. Download saves a JSON file of your account data to your computer at once. Request deletion starts an account deletion that only goes ahead after you confirm by email, and it runs 24 hours after you confirm. You can cancel until then.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/privacy/export-or-delete-your-data.md"
+  },
+  {
+    "path": "docs/privacy/see-and-change-who-has-your-data.md",
+    "title": "See and change who has your data",
+    "audience": [
+      "wear"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-21 portal@3949ddf",
+    "summary": "Apps on the platform get only what you allow. In the portal, Access shows who can see your data, lets you take access away, and lists every time someone looked. Your insoles measure movement, not video or sound.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/privacy/see-and-change-who-has-your-data.md"
   },
   {
     "path": "docs/privacy/what-apps-can-see.md",
@@ -469,6 +513,30 @@
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/errors.md"
   },
   {
+    "path": "docs/developers/first-api-call.md",
+    "title": "Make your first API call",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "api",
+    "last_verified": "2026-12-21 cloud_app@3949ddf",
+    "summary": "You register an app, get an API key, and call the API: first without the key (401), then with it (403 CONSENTREQUIRED, because a person has not said yes yet). That 403 is the API working as designed: a person's data is theirs, and your app reads it only after they consent.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/first-api-call.md"
+  },
+  {
+    "path": "docs/developers/how-apps-share-one-pair-of-insoles.md",
+    "title": "How apps share one pair of insoles",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "hub",
+    "last_verified": "2026-12-21 cloud_app@3949ddf",
+    "summary": "Several apps can use one pair of insoles at the same time, because your app never talks to an insole directly. It asks the hub, and the hub hands it only what the person allowed. The hub is the BrilliantWear app on the person's phone.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/how-apps-share-one-pair-of-insoles.md"
+  },
+  {
     "path": "docs/developers/ingest-recordings.md",
     "title": "Ingest recordings",
     "audience": [
@@ -527,6 +595,18 @@
     "last_verified": "2026-12-14 brilliantwear@0.0.10 @brilliantwear/sdk@0.1.0 cloud_app@4161fd39",
     "summary": "You can get BrilliantWear sensor data into your own app in four ways: straight from a device over Web Bluetooth, through the phone app and the cloud relay, from the REST API, or as a webhook. Pick by where your code runs and whether you need a BrilliantWear account. The shortest path, Web Bluetooth, needs only a device and a Chromium browser.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/overview.md"
+  },
+  {
+    "path": "docs/developers/publish-your-app-to-the-app-store.md",
+    "title": "Publish your app to the App store",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "portal",
+    "last_verified": "2026-12-21 cloud_app@3949ddf",
+    "summary": "You publish an app in the portal by creating a listing, testing it with your own phone, submitting it for review and pressing Publish to App Store once it is approved. A listing is not an API registration: it has no API key. For a key, see Register an app.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/publish-your-app-to-the-app-store.md"
   },
   {
     "path": "docs/developers/quickstart-web-bluetooth.md",
@@ -599,6 +679,42 @@
     "last_verified": "2026-12-14 cloud_app@4161fd39",
     "summary": "A scope names a kind of access your app may ask for. Consent is a person's own yes to your app for a scope. To read a person's data your app needs both, and consent is checked on every request, so a withdrawal takes effect on the next call.",
     "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/scopes-and-consent.md"
+  },
+  {
+    "path": "docs/developers/send-a-recorded-walk-to-the-cloud.md",
+    "title": "Send a recorded walk to the cloud and verify a webhook",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "api",
+    "last_verified": "2026-12-21 cloud_app@3949ddf",
+    "summary": "A Node script can create a recording, upload sensor frames in batches, close the recording and read rows back. A second script checks the signature on a webhook before you trust it. Both use a person's access token, not an API key.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/send-a-recorded-walk-to-the-cloud.md"
+  },
+  {
+    "path": "docs/developers/sign-people-in-with-a-local-script.md",
+    "title": "Sign people in with Continue with BrilliantWear from a script",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "api",
+    "last_verified": "2026-12-21 cloud_app@3949ddf",
+    "summary": "A short Node script can run the whole \"Continue with BrilliantWear\" sign-in: it sends the person to BrilliantWear, catches the redirect, swaps the one-time code for a token and reads who signed in. This is the standard OAuth 2.0 authorization code flow with PKCE (Proof Key for Code Exchange). Continue with BrilliantWear is the full reference.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/sign-people-in-with-a-local-script.md"
+  },
+  {
+    "path": "docs/developers/stream-pressure-and-rotation-in-a-page.md",
+    "title": "Stream pressure and rotation in a web page",
+    "audience": [
+      "build",
+      "ai"
+    ],
+    "product": "sdk",
+    "last_verified": "2026-12-21 brilliantwear@0.0.11",
+    "summary": "A single HTML file can connect to a BrilliantWear insole over Web Bluetooth and print pressure and rotation live. The page loads the brilliantwear device SDK from a URL, so you need no install and no account.",
+    "url": "https://raw.githubusercontent.com/brilliantsole/BrilliantWear-Developer-Forum/main/docs/developers/stream-pressure-and-rotation-in-a-page.md"
   },
   {
     "path": "docs/developers/webhooks.md",
